@@ -1922,7 +1922,7 @@ function tipsHTML(d){
     ${METHOD_NOTE[d.method] ? `<div class="mnote"><b>「${d.method}」的通用要领</b>${METHOD_NOTE[d.method]}</div>` : ''}</div>`;
 }
 const DISH_BY_NAME = new Map(DISHES.map(d=>[d.name, d]));
-// 菜的图片（自动生成，别手改）：菜名 → [文件名, 作者, 授权, 原图页面]，图片都来自维基共享资源
+// 菜的图片（自动生成，别手改）：菜名 → [文件名, 作者, 授权, 原图页面]，图片来自维基共享资源、Openverse、Pixabay
 const DISH_IMG = /*IMG-DATA*/{"宫保鸡丁":["d000.webp","Steven G. Johnson","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Kung-pao-shanghai.jpg"],
 "辣子鸡":["d001.webp","N509FZ","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Laziji_at_Beijing_Yibin_Hostel_(20210625111300).jpg"],
 "小炒黄牛肉":["d002.webp","Liuxingy","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:%E6%B9%98%E8%8F%9C%E9%A6%86%E4%B9%8B%E5%B0%8F%E7%82%92%E9%BB%84%E7%89%9B%E8%82%89.jpg"],
@@ -1940,6 +1940,7 @@ const DISH_IMG = /*IMG-DATA*/{"宫保鸡丁":["d000.webp","Steven G. Johnson","C
 "口水鸡":["d014.webp","Liu Nan","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Koushuiji.jpg"],
 "椒盐虾":["d015.webp","未知Unknown author","CC0","https://commons.wikimedia.org/wiki/File:%E6%A4%92%E7%9B%90%E7%9A%AE%E7%9A%AE%E8%99%BE.jpg"],
 "白切鸡":["d016.webp","Benjwong","Public domain","https://commons.wikimedia.org/wiki/File:Whitecutchicken.jpg"],
+"干煎带鱼":["d017.webp","JuPi2011","Pixabay 许可","https://pixabay.com/photos/fish-meal-carp-asia-thailand-7581019/"],
 "蚝油牛肉":["d018.jpg","debbietingzon","CC BY 2.0","https://www.flickr.com/photos/32031278@N03/16162188658"],
 "金汤肥牛":["d019.jpg","Dana L. Brown","CC BY-SA 2.0","https://www.flickr.com/photos/13612227@N02/51925313775"],
 "京酱肉丝":["d020.webp","gigijin","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Jing_Jiang_Rou_Si_01.jpg"],
@@ -1956,10 +1957,12 @@ const DISH_IMG = /*IMG-DATA*/{"宫保鸡丁":["d000.webp","Steven G. Johnson","C
 "干锅鸡":["d032.webp","avlxyz","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:%E9%94%85%E5%B7%B4%E8%82%89_Crispy_Fried_Pork_with_Sweet_and_Sour_Sauce_-_Original_Taste.jpg"],
 "干锅虾":["d033.webp","Zhou Yuji1028","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Dry_pot_shrimp.jpg"],
 "红烧狮子头":["d034.webp","MCB (Michael C. Berch)","CC BY 3.0","https://commons.wikimedia.org/wiki/File:Lions-head-MCB.jpg"],
+"孜然烤羊排":["d035.webp","sharonang","Pixabay 许可","https://pixabay.com/photos/resort-yummy-delicious-lamb-chop-921933/"],
 "红烧黄鱼":["d036.jpg","alchen_x","CC BY-SA 2.0","https://www.flickr.com/photos/33997420@N00/8704167342"],
 "油焖大虾":["d037.webp","Zheng Zhou","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Shandong-Style_Braised_Prawns.jpg"],
 "梅菜扣肉":["d038.webp","Brücke-Osteuropa","Public domain","https://commons.wikimedia.org/wiki/File:Cuisine_of_China_0074.JPG"],
-"黄焖鸡":["d040.webp","汮汐","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:%E9%BB%84%E7%84%96%E9%B8%A1%E7%B1%B3%E9%A5%AD.jpg"],
+"番茄牛腩":["d039.webp","RitaE","Pixabay 许可","https://pixabay.com/photos/goulash-beef-beef-goulash-specialty-3502510/"],
+"黄焖鸡":["d040p.webp","52600603","Pixabay 许可","https://pixabay.com/photos/filipino-food-chicken-adobo-10478921/"],
 "大盘鸡":["d041.webp","N509FZ","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Mid-size_Dapanji_at_Brother_Ali%27s_Roast_Chicken,_Kashi_City_(20230923140009).jpg"],
 "蒜蓉蒸扇贝":["d042.webp","lazy fri13th","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Minced_garlic_glass_noodle_scallops.jpg"],
 "剁椒鱼头":["d043.webp","N509FZ","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Steamed_Fish_Head_with_Diced_Chili_(20150726122046).jpg"],
@@ -1976,9 +1979,10 @@ const DISH_IMG = /*IMG-DATA*/{"宫保鸡丁":["d000.webp","Steven G. Johnson","C
 "蚝油生菜":["d056.jpg","T.Tseng","CC BY 2.0","https://www.flickr.com/photos/68147320@N02/25163223915"],
 "红烧茄子":["d058.webp","tak.wing","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:%E7%BA%A2%E7%83%A7%E8%8C%84%E5%AD%90-%E4%BA%91%E5%8D%97%E6%98%86%E6%98%8E.jpg"],
 "虎皮青椒":["d059.webp","bryan... from Taipei, Taiwan","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Food_%E8%92%9C%E9%A6%99%E7%B4%99%E5%8C%85%E9%AD%9A,_%E9%87%91%E7%89%8C%E6%B0%B4%E7%85%AE%E7%89%9B,_%E8%93%89%E5%9F%8E%E5%8F%A3%E6%B0%B4%E9%9B%9E,_%E9%85%B8%E8%BE%A3%E5%9C%9F%E8%B1%86%E7%B5%B2,_%E8%99%8E%E7%9A%AE%E9%9D%92%E6%A4%92%E7%9A%AE%E8%9B%8B,_%E8%80%81%E7%BD%88%E9%A6%99%E5%B7%9D%E5%91%B3%E5%85%92%E5%B7%9D%E8%8F%9C%E9%A4%A8,_%E5%8F%B0%E5%8C%97,_%E5%8F%B0%E7%81%A3,_Taipei,_Taiwan_(40452303753).jpg"],
-"凉拌海带丝":["d062.webp","Hyeon-Jeong Suk","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Dasima-salad.jpg"],
-"蒜蓉空心菜":["d063.webp","NeoBatfreak","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Stir-fry_spinach_with_tofu_-_Golden_white_jade_and_Green_Parrot_(%E8%8F%A0%E8%8F%9C%E7%82%92%E8%B1%86%E8%85%90_-_%E9%87%91%E9%91%B2%E7%99%BD%E7%8E%89%E6%9D%BF%EF%BC%8C%E7%B4%85%E5%98%B4%E7%B6%A0%E9%B8%9A%E5%93%A5)(2).jpg"],
+"凉拌海带丝":["d062p.webp","Mr1900","Pixabay 许可","https://pixabay.com/photos/china-food-seaweed-cold-dishes-1177660/"],
+"蒜蓉空心菜":["d063p.webp","cegoh","Pixabay 许可","https://pixabay.com/photos/water-spinach-kangkong-sambal-chilli-1628620/"],
 "凉拌苦瓜":["d065.webp","The Lives I lived","CC BY 2.0","https://www.flickr.com/photos/89059435@N00/3688771477"],
+"酸辣藕丁":["d066.webp","DannaCZ","Pixabay 许可","https://pixabay.com/photos/lotus-root-chinese-food-restaurant-5106174/"],
 "清炒荷兰豆":["d068.webp","HaJunkiyada","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Stir_Fried_Snow_Peas.jpg"],
 "家常豆腐":["d071.webp","naotakem","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Ji%C4%81ch%C3%A1ng_d%C3%B2uf%C7%94,_marinated_cucumbers,_miso_soup_with_wakame_seaweed_and_scallions,_and_rice_%E5%AE%B6%E5%B8%B8%E8%B1%86%E8%85%90%E3%80%81%E3%82%AD%E3%83%A5%E3%82%A6%E3%83%AA%E3%81%AE%E5%8D%B3%E5%B8%AD%E6%98%86%E5%B8%83%E6%BC%AC%E3%81%91%E3%80%81%E3%83%AF%E3%82%AB%E3%83%A1%E3%81%A8%E3%83%8D%E3%82%AE%E3%81%AE%E5%91%B3%E5%99%8C%E6%B1%81%E3%80%81%E7%99%BD%E7%B1%B3.jpg"],
 "皮蛋豆腐":["d072.webp","N509FZ","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Pidan_Doufu_at_Changranju,_Beijing_(20210627193105).jpg"],
@@ -1986,6 +1990,7 @@ const DISH_IMG = /*IMG-DATA*/{"宫保鸡丁":["d000.webp","Steven G. Johnson","C
 "清炒芦笋":["d074.webp","Naotake Murayama from Los Altos, CA, USA","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Abalone_%26_Asparagus,_Stir-Fried_with_Black_Bean_Sauce_(207804042).jpg"],
 "香菇油菜":["d075.webp","Vegan Feast Catering","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Veggie_Imitation_Shrimp_Stir_Fry_with_Shiitake_and_Bok_Choy_(3754464671).jpg"],
 "白灼秋葵":["d076.jpg","avlxyz","CC BY-SA 2.0","https://www.flickr.com/photos/10559879@N00/2930504008"],
+"清蒸南瓜":["d077.webp","w:en:User:Tadju","Public domain","https://commons.wikimedia.org/wiki/File:Sankya_lapov.jpg"],
 "姜汁芥蓝":["d080.webp","Takeaway","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Pak_kanaa_namman_hoi.jpg"],
 "凉拌腐竹":["d084.webp","Gary Soup","CC BY 2.0","https://www.flickr.com/photos/87117631@N00/14863573700"],
 "番茄炒蛋":["d085.webp","三島堂","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:%E7%95%AA%E8%8C%84%E7%82%92%E8%9B%8B2.PNG"],
@@ -2000,14 +2005,20 @@ const DISH_IMG = /*IMG-DATA*/{"宫保鸡丁":["d000.webp","Steven G. Johnson","C
 "蚂蚁上树":["d095.webp","Дмитрий Журавлев (dejur)","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:%E8%9A%82%E8%9A%81%E4%B8%8A%E6%A0%9101.jpg"],
 "肉末茄子":["d096.webp","Peachyeung316","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Hong_Kong_style_fired_Eggplant_with_minced_pork.jpg"],
 "苦瓜炒蛋":["d099.jpg","avlxyz","CC BY-SA 2.0","https://www.flickr.com/photos/10559879@N00/473450659"],
+"豇豆炒肉末":["d100.webp","cegoh","Pixabay 许可","https://pixabay.com/photos/eggplant-long-bean-vegetable-1317917/"],
+"莴笋炒肉片":["d101.webp","sharonang","Pixabay 许可","https://pixabay.com/photos/food-dinner-lunch-fried-pork-meat-835469/"],
 "香菇滑鸡":["d103.webp","Alpha from Melbourne, Australia","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:%E9%A6%99%E8%8F%87_%E8%85%8A%E8%82%A0_%E6%BB%91%E9%B8%A1_%E7%85%B2%E4%BB%94%E9%A5%AD_Chicken,_Shiitake_Mushroom_and_Chinese_Sausage_Hotpot_Rice_-_Soup,_Box_Hill_(2171035663).jpg"],
+"紫菜蛋花汤":["d105.webp","jeanteddy123","Pixabay 许可","https://pixabay.com/photos/egg-drop-soup-chinese-soup-9735931/"],
 "番茄蛋汤":["d106.webp","Gary Soup","CC BY 2.0","https://www.flickr.com/photos/87117631@N00/25675249200"],
 "萝卜牛腩汤":["d109.jpg","avlxyz","CC BY-SA 2.0","https://www.flickr.com/photos/10559879@N00/2202533503"],
 "酸辣汤":["d111.webp","BrokenSphere","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Ping_SJ_hot_%26_sour_soup.JPG"],
 "菠菜豆腐汤":["d113.webp","NeoBatfreak","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Spinach_Tofu_Soup_-_%E8%8F%A0%E8%8F%9C%E8%B1%86%E8%85%90%E6%B9%AF_(Emerald_%26_White_Jade_Soup_-_%E7%BF%A1%E7%BF%A0%E7%99%BD%E7%8E%89%E6%B9%AF).jpg"],
 "冬瓜丸子汤":["d114.jpg","hlin88","CC BY-SA 2.0","https://www.flickr.com/photos/52585373@N06/5587656173"],
+"鲫鱼豆腐汤":["d115.webp","Alexey_Hulsov","Pixabay 许可","https://pixabay.com/photos/ear-soup-fish-first-meal-food-1637260/"],
 "山药鸡汤":["d116.webp","Singzy","CC BY 2.0","https://commons.wikimedia.org/wiki/File:6%E6%9C%8819%E6%97%A5_%E5%A4%A9%E9%BA%BB%E5%B1%B1%E8%97%A5%E7%85%B2%E9%9B%9E%EF%BC%8C%E9%82%84%E5%8A%A0%E4%BA%86%E8%8A%B1%E7%94%9F%E8%9C%9C%E6%A3%97%E7%B4%85%E6%A3%97%E6%9E%B8%E6%9D%9E%E5%92%8C%E7%B4%85%E8%85%B0%E8%B1%86.jpg"],
+"花甲丝瓜汤":["d118.webp","leecine","Pixabay 许可","https://pixabay.com/photos/seafood-noodles-daebudo-island-food-458853/"],
 "海带豆腐汤":["d119.jpg","avlxyz","CC BY-SA 2.0","https://www.flickr.com/photos/10559879@N00/3217935984"],
+"金针菇肥牛汤":["d120.webp","Vu_Pham","Pixabay 许可","https://pixabay.com/photos/beef-noodle-soup-pho-bo-6729018/"],
 "榨菜肉丝汤":["d121.webp","Andy Li","CC0","https://commons.wikimedia.org/wiki/File:Noodle_soup_in_Asia_Bowl_2025-07-26.jpg"],
 "罗宋汤":["d122.webp","liz west from Boxborough, MA","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Borscht_served.jpg"],
 "荠菜豆腐羹":["d124.jpg","Gary Soup","CC BY 2.0","https://www.flickr.com/photos/87117631@N00/5040294281"],
@@ -2016,11 +2027,11 @@ const DISH_IMG = /*IMG-DATA*/{"宫保鸡丁":["d000.webp","Steven G. Johnson","C
 "南瓜浓汤":["d127.webp","jeffreyw","CC BY 2.0","https://www.flickr.com/photos/7927684@N03/5058084454"],
 "番茄鸡蛋面":["d129.webp","Zhuo1221","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Tomato_and_egg_noodles.jpg"],
 "蛋炒饭":["d130.webp","Geoffreyrabbit","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Homemade_fried_rice_at_home.jpg"],
-"红烧牛肉面":["d131.webp","茅野ふたば","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:%E7%BA%A2%E7%83%A7%E7%89%9B%E8%82%89%E9%9D%A2%EF%BC%882025%E5%B9%B46%E6%9C%8818%E6%97%A5%EF%BC%89.jpg"],
+"红烧牛肉面":["d131p.webp","直树桑","Pixabay 许可","https://pixabay.com/photos/noodle-hand-pulled-noodle-lanzhou-6896277/"],
 "葱油拌面":["d132.webp","Suginami","CC0","https://commons.wikimedia.org/wiki/File:%E8%91%B1%E8%8A%B1%E8%91%B1%E6%B2%B9%E6%8B%8C%E9%9D%A2.jpg"],
 "麻婆豆腐饭":["d133.webp","Alpha from Melbourne, Australia","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:%E9%BA%BB%E5%A9%86%E8%B1%86%E8%85%90%E9%A5%AD_Mapo_Tofu_on_Rice_-_Ramen_Kingdom_(2920680725).jpg"],
 "酸辣粉":["d134.webp","Jpatokal","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Hot_and_sour_noodles_with_pork_intestines.jpg"],
-"炸酱面":["d135.webp","Zheng Zhou","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Noodles_with_soy_bean_paste.jpg"],
+"炸酱面":["d135p.webp","kps7942","Pixabay 许可","https://pixabay.com/photos/bibim-noodles-non-beam-if-2395808/"],
 "咖喱鸡肉饭":["d136.webp","Banej","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Hainanese_Curry_Rice_by_Banej.jpg"],
 "卤肉饭":["d137.webp","Jzest","CC BY-SA 2.5","https://commons.wikimedia.org/wiki/File:Lurou_fan(Taiwanese_cuisine).jpg"],
 "腊肠煲仔饭":["d138.webp","Alpha from Melbourne, Australia","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:%E9%A6%99%E8%8F%87_%E8%85%8A%E8%82%A0_%E6%BB%91%E9%B8%A1_%E7%85%B2%E4%BB%94%E9%A5%AD_Chicken,_Shiitake_Mushroom_and_Chinese_Sausage_Hotpot_Rice_-_Soup,_Box_Hill_(2171035663).jpg"],
@@ -2030,12 +2041,16 @@ const DISH_IMG = /*IMG-DATA*/{"宫保鸡丁":["d000.webp","Steven G. Johnson","C
 "皮蛋瘦肉粥":["d142.webp","Pokman817","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Pork_preserved_duck_egg_congee.jpg"],
 "蛋包饭":["d143.webp","Kanesue","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Omurice_by_Taimeiken.jpg"],
 "阳春面":["d145.webp","Jun","CC BY 2.0","https://commons.wikimedia.org/wiki/File:ChineseNoodles.jpg"],
+"酸豆角肉末饭":["d146.webp","Dow","Pixabay 许可","https://pixabay.com/photos/rice-with-minced-pork-and-fried-egg-908333/"],
 "蒜香排骨":["d148.webp","WorldwrestlingfederationVKM","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:BBQ_RIBS_pork_side_ribs.jpg"],
 "豉汁蒸排骨":["d150.jpg","bryan...","CC BY-SA 2.0","https://www.flickr.com/photos/91049143@N00/21531923392"],
 "红烧鸡块":["d151.webp","Faisal Ahammad","CC0","https://commons.wikimedia.org/wiki/File:Fried_chicken_pieces_coated_in_sauce_with_sesame_seeds_2025.jpg"],
-"三杯鸡":["d152.webp","Archon6812","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Sanbeiji.jpg"],
+"三杯鸡":["d152p.webp","timokefoto","Pixabay 许可","https://pixabay.com/photos/chili-chicken-indian-food-5471407/"],
 "柠檬鸡翅":["d153.webp","Elsie Hui","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Lemon_Pepper_Chicken_Wings.jpg"],
 "奥尔良烤翅":["d154.webp","Fumikas Sagisavas","CC0","https://commons.wikimedia.org/wiki/File:Freshippo_Orleans-style_grilled_wings_(1).jpg"],
+"茄汁大虾":["d155.webp","j_lloa","Pixabay 许可","https://pixabay.com/photos/food-sea-foods-shrimps-964862/"],
+"糖醋带鱼":["d156.webp","sharonang","Pixabay 许可","https://pixabay.com/photos/colorful-food-yummy-delicious-921902/"],
+"清蒸鳕鱼":["d157.webp","Huahom","Pixabay 许可","https://pixabay.com/photos/thai-food-barramundi-fish-tom-yum-3550007/"],
 "香煎三文鱼":["d158.webp","Daderot","CC0","https://commons.wikimedia.org/wiki/File:Salmon,_pan-seared_and_glazed,_with_Brussels_sprouts_and_root_vegetables_-_Massachusetts.jpg"],
 "爆炒鱿鱼":["d159.webp","Ralff Nestor Nacor","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Stir_Fried_Squid_(Taiwan).jpg"],
 "辣炒花甲":["d160.jpg","pointnshoot","CC BY 2.0","https://www.flickr.com/photos/18244673@N00/542823292"],
@@ -2043,12 +2058,14 @@ const DISH_IMG = /*IMG-DATA*/{"宫保鸡丁":["d000.webp","Steven G. Johnson","C
 "辣椒炒肉":["d162.webp","N509FZ","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Saut%C3%A9ed_pork_with_chili_pepper_at_Yinxiang_Restaurant_(20210522180012).jpg"],
 "锅包肉":["d163.webp","N509FZ","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Liaoning-style_Guobaorou_at_Handsome_Cooking_Guys,_Hopson_One_(20230306162321).jpg"],
 "红烧排骨":["d164.jpg","D11xzj","CC BY 2.0","https://www.flickr.com/photos/76958594@N04/7213519188"],
+"子姜炒鸭":["d165.webp","hidepose","Pixabay 许可","https://pixabay.com/photos/food-delicious-korean-food-4452838/"],
 "水煮牛肉":["d166.webp","Liu Nan","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Shuizhuniurou.jpg"],
 "凉拌鸡丝":["d167.webp","phototram","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Chinesechickensalad.jpg"],
 "卤牛肉":["d168.webp","xyzx124","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:%E5%8D%A4%E7%89%9B%E8%82%89.jpg"],
 "宫保虾球":["d169.webp","Wade Armstrong","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Kung_pao_shrimp.jpg"],
 "煎猪排":["d170.webp","BAIZEAKITOIU Mingdym","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E7%BE%85%E6%B9%96_Luohu_%E7%BE%85%E8%8A%B3%E8%B7%AF_Luofang_Road_shop_%E8%8C%B6%E7%B2%BE%E9%9D%88_%E5%B0%8F%E9%A3%9F%E5%BA%97_Tea_Elves_food_%E7%85%8E%E8%B1%AC%E6%8E%92%E7%82%B8%E9%86%AC%E9%BA%B5_pan_fried_pork_chop_noodle_April_2023_Px3_09.jpg"],
 "椒麻鸡":["d171.webp","bryan... from Taipei, Taiwan","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Food_%E6%A4%92%E9%BA%BB%E9%9B%9E,_%E6%B3%B0%E9%84%89%E9%9B%B2%E9%A4%90%E5%BB%B3,_%E5%8F%B0%E5%8C%97_(16734421003).jpg"],
+"小鸡炖蘑菇":["d172.webp","webandi","Pixabay 许可","https://pixabay.com/photos/meal-chicken-flesh-healthy-cook-4795656/"],
 "香辣蟹":["d173.jpg","unknown","CC 0 1.0","https://www.rawpixel.com/image/6037444/stir-fried-crab-free-public-domain-cc0-photo"],
 "毛血旺":["d174.webp","Alpha","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Mao_Xuewang_1.jpg"],
 "东坡肉":["d175.webp","superturtle","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Dongpo_pork_by_superturtle.jpg"],
@@ -2067,21 +2084,28 @@ const DISH_IMG = /*IMG-DATA*/{"宫保鸡丁":["d000.webp","Steven G. Johnson","C
 "拔丝地瓜":["d189.webp","Richard923888","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Basi_potato.jpeg"],
 "上汤娃娃菜":["d190.webp","Scott Teresi","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Simple_vegetable_soup_2009.jpg"],
 "西芹百合":["d191.webp","Alpha from Melbourne, Australia","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:%E5%87%89%E7%B2%89_Cold_bean_noodles_Y4,_%E7%99%BE%E5%90%88%E8%A5%BF%E8%8A%B9_Lily_bulb_and_celery_Y4_-_%E9%BE%99%E6%8A%84%E6%89%8B%E9%A4%90%E5%8E%85_Long_Chao_Shou_Canting_(1483871052).jpg"],
+"雪菜毛豆":["d193.webp","McDrok_the_RhythmDoc","Pixabay 许可","https://pixabay.com/photos/bacon-edamame-japanese-pan-4635901/"],
 "盐水毛豆":["d194.webp","Daderot","CC0","https://commons.wikimedia.org/wiki/File:Edamame_with_salt,_citrus,_and_chilli_-_Picton,_New_Zealand.jpg"],
 "腐乳空心菜":["d195.jpg","Andrea_Nguyen","CC BY 2.0","https://www.flickr.com/photos/41993463@N08/5451994077"],
 "素炒三丝":["d196.webp","chomjong","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Yusanseul-deopbap.jpg"],
+"芦蒿炒香干":["d199.webp","sontung57","Pixabay 许可","https://pixabay.com/photos/meal-food-tofu-rice-dish-cooked-5921491/"],
 "清炒蒜薹":["d202.webp","행복한 초록개구리","CC BY 4.0","https://commons.wikimedia.org/wiki/File:Maneul-jong-bokkeum.jpg"],
+"干锅土豆片":["d203.webp","Hans","Pixabay 许可","https://pixabay.com/photos/potatoes-fried-potatoes-meal-yummy-610002/"],
 "清炒藕片":["d204.webp","Luoywo Huandgaum 663","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:HK_SYP_%E8%A5%BF%E7%92%B0_Sai_Ying_Pun_%E6%98%8E%E6%98%9F%E6%B5%B7%E9%AE%AE%E9%85%92%E5%AE%B6_Star_Seafood_Restaurant_%E6%99%9A%E9%A4%90_diner_food_%E4%B9%B3%E9%A6%99%E8%93%AE%E8%97%95%E7%89%87_Fried_lotus_root_slice_July_2023_Px3_03.jpg"],
 "松仁玉米":["d205.jpg","Augapfel","CC BY 2.0","https://www.flickr.com/photos/47038415@N00/223727178"],
+"蚝油香菇":["d206.webp","sendywulandh","Pixabay 许可","https://pixabay.com/photos/mushroom-black-mushroom-soup-2708243/"],
+"香椿炒鸡蛋":["d207.webp","Hans","Pixabay 许可","https://pixabay.com/photos/scrambled-eggs-breakfast-fried-meal-6128/"],
 "蒜薹炒肉":["d209.jpg","Laurel Fan","CC BY-SA 2.0","https://www.flickr.com/photos/18295242@N00/3639030060"],
 "客家酿豆腐":["d211.webp","Royal Sailor","CC BY 4.0","https://commons.wikimedia.org/wiki/File:Yong_tau_foo_in_Huizhou,_April_2026.jpg"],
 "苦瓜酿肉":["d212.webp","HungryHuy","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Soup_made_from_stuffed_bitter_melon,_Canh_Kho_Qua.jpg"],
 "黄瓜炒肉片":["d213.webp","Alpha","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:%E8%92%9C%E6%B3%A5%E7%99%BD%E8%82%89_Sliced_Belly_Pork_and_Cucumber_Rolls_with_Garlic_Sauce.jpg"],
 "西葫芦炒蛋":["d214.webp","Chuck Harmston","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Zucchini_Pad_Thai_(164359215).jpeg"],
 "豆角土豆炖排骨":["d215.webp","Dinkun Chen","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Jiefang_Road,_Shenzhen_(254).jpg"],
+"芥蓝炒牛肉":["d218.webp","ReinhardThrainer","Pixabay 许可","https://pixabay.com/photos/wangerl-almochse-cauliflower-4530100/"],
 "炸藕盒":["d219.webp","Fumikas Sagisavas","CC0","https://commons.wikimedia.org/wiki/File:Freshippo_fried_lotus_root_sandwiches.jpg"],
 "豌豆炒虾仁":["d221.webp","Daderot","CC0","https://commons.wikimedia.org/wiki/File:Shrimp,_steamed_,_with_soy_sauce_and_yuzu_kosh%C5%8D,_on_peas_and_wild_rice_-_Massachusetts.jpg"],
 "蛋饺":["d222.webp","N509FZ","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Danjiao_in_a_railway_meal_(20240615105257).jpg"],
+"土豆烧鸡块":["d224.webp","RitaE","Pixabay 许可","https://pixabay.com/photos/mediterranean-chicken-dish-food-8178024/"],
 "西湖牛肉羹":["d227.jpg","stu_spivack","CC BY-SA 2.0","https://www.flickr.com/photos/35034346243@N01/126726258"],
 "绿豆汤":["d231.webp","bryan... from Taipei, Taiwan","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Food_%E7%B6%A0%E8%B1%86%E6%B9%AF,_%E5%86%B0%E7%B3%96%E9%8A%80%E8%80%B3,_%E9%98%BF%E7%8C%9C%E5%AC%A4,_%E7%94%9C%E6%B9%AF%E9%B9%B9%E5%9C%93,_%E5%8F%B0%E5%8C%97_(17296663148).jpg"],
 "番茄豆腐汤":["d232.webp","Andy Li","CC0","https://commons.wikimedia.org/wiki/File:Tom_Yum_(Hot_%26_Sour_Soup)_with_Tofu_-_Thai_Pad_Thai_2025-12-03.jpg"],
@@ -2095,6 +2119,8 @@ const DISH_IMG = /*IMG-DATA*/{"宫保鸡丁":["d000.webp","Steven G. Johnson","C
 "热干面":["d245.webp","ZhengZhou","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Hot_Dry_Noodles.jpg"],
 "鸡蛋炒面":["d246.webp","Walter Grassroot","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:%E9%B8%A1%E8%9B%8B%E7%82%92%E9%9D%A2.jpg"],
 "鸭血粉丝汤":["d247.webp","Berthe","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Duck_blood_and_green_bean_noodle_Soup_2010.JPG"],
+"南瓜小米粥":["d248.webp","kkppwoshizhu","Pixabay 许可","https://pixabay.com/photos/pumpkin-porridge-food-diet-328922/"],
+"香菇鸡肉粥":["d249.webp","YEES","Pixabay 许可","https://pixabay.com/photos/congee-preserved-egg-982895/"],
 "荠菜馄饨":["d250.jpg","insatiablemunch","CC BY 2.0","https://www.flickr.com/photos/48041244@N05/20083085051"],
 "猪肉白菜饺子":["d251.webp","avlxyz","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:%E9%85%B8%E8%8F%9C%E7%8C%AA%E8%82%89%E9%A5%BA%E5%AD%90_Preserved_Vegetable_and_Pork_Dumplings_-_Original_Taste.jpg"],
 "韭菜盒子":["d252.webp","N509FZ","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Jiucai_Hezi_at_Dongsi_Minfang_Restaurant,_Chongwenmen_(20220215114852).jpg"],
@@ -2103,8 +2129,11 @@ const DISH_IMG = /*IMG-DATA*/{"宫保鸡丁":["d000.webp","Steven G. Johnson","C
 "炒年糕":["d255.webp","by jetalone (flickr)","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Korean.snacks-Tteokbokki-08.jpg"],
 "番茄米线":["d256.webp","GoToVan","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Pho_An_Nam_Restaurant_-_Beef_Brisket_Pasted_Tomato_with_Rice_Noodles_(4425948653).jpg"],
 "剩饭泡饭":["d257.webp","Alpha from Melbourne, Australia","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Spring_Vegetable_and_Rice_Minestrone_Soup_(2903961824).jpg"],
+"饺子抱蛋":["d260.webp","cegoh","Pixabay 许可","https://pixabay.com/photos/gyoza-dumplings-fried-japanese-760510/"],
 "剩菜炒饭":["d261.jpg","avlxyz","CC BY-SA 2.0","https://www.flickr.com/photos/10559879@N00/3061206332"],
-"剩菜烩面":["d262.jpg","elsie.hui","CC BY 2.0","https://www.flickr.com/photos/91188380@N05/16479866370"]}/*END-IMG-DATA*/;
+"剩菜烩面":["d262.jpg","elsie.hui","CC BY 2.0","https://www.flickr.com/photos/91188380@N05/16479866370"],
+"剩鸡肉拌黄瓜":["d263.webp","Heribertoaguirrefotograf","Pixabay 许可","https://pixabay.com/photos/food-vegetables-avocados-healthy-7044634/"],
+"红烧肉焖土豆":["d264.webp","phamkhanhquynhtrang","Pixabay 许可","https://pixabay.com/photos/food-pork-dish-asian-food-meal-6714959/"]}/*END-IMG-DATA*/;
 
 /* ===================================================================== */
 /* 5. 状态                                                               */
@@ -2727,7 +2756,7 @@ function miniCard(it, i, animate){
         <button class="pa" data-act="block" data-i="${i}" title="不想再看到这道菜" aria-label="不想再看到">${ICO('ban')}</button>
         <button class="pa" data-i="${i}" title="只换这一道" aria-label="换一道">${ICO('refresh')}</button></span></div></div></div>`;
 }
-/* 菜的图片：来自维基共享资源（Wikimedia Commons）的自由授权照片，按授权要求标出作者和授权
+/* 菜的图片：来自维基共享资源（Wikimedia Commons）、Openverse、Pixabay 的免费授权照片，标出作者和授权
  * DISH_IMG：菜名 → [图片文件, 作者, 授权, 原图页面]；没有图片的菜显示类型图标 */
 function picHTML(d){
   const im = DISH_IMG[d.name];
@@ -3909,7 +3938,7 @@ renderRegion(); syncChips(); renderAvoid(); renderStats();
 renderFridgeInput();
 buildWheel(wheelLabels('', 0));
 
-$('footer').innerHTML = `吃了么？· 菜品库共 ${DISHES.filter(d=>!d.leftover).length} 道菜 + ${DISHES.filter(d=>d.leftover).length} 道剩菜改造<br>菜品照片来自 Wikimedia Commons、Flickr（经 Openverse）等自由授权图库，点开菜品可看作者和授权 · 天气来自 Open-Meteo`;
+$('footer').innerHTML = `吃了么？· 菜品库共 ${DISHES.filter(d=>!d.leftover).length} 道菜 + ${DISHES.filter(d=>d.leftover).length} 道剩菜改造<br>菜品照片来自 Wikimedia Commons、Flickr（经 Openverse）、Pixabay 等免费授权图库，点开菜品可看作者和授权 · 天气来自 Open-Meteo`;
 initWeather();
 
 // 发布成网站后注册离线缓存（没网也能打开）；本地文件或安卓 App 里会自动跳过
