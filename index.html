@@ -434,9 +434,36 @@
     transition:background .2s var(--ease),color .2s,box-shadow .2s}
   .seg button small{font-size:11px;font-weight:600;margin-left:1px}
   .seg button.on{background:var(--card);color:var(--orange-d);box-shadow:0 2px 8px rgba(80,40,10,.1)}
-  .conds{gap:6px;margin-top:10px}
+  /* 人数小胶囊（在声音按钮左边）和它的弹出框 */
+  .pplbtn{position:absolute;top:14px;right:58px;z-index:3;height:36px;padding:0 12px;border-radius:999px;border:none;background:var(--cream);color:var(--text2);
+    font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:3px}
+  .pplbtn .i{width:15px;height:15px} .pplbtn b{color:var(--orange-d);font-size:15px} .pplbtn .caret{font-size:10px;opacity:.7}
+  .pplpop{position:absolute;top:56px;right:14px;left:14px;z-index:4;background:var(--card);border-radius:18px;padding:6px;box-shadow:0 12px 30px rgba(80,40,10,.22)}
+  .pplpop .seg{background:var(--cream)}
+  /* 口味：一排五个，选中变橙色 */
+  .hflav{display:flex;gap:6px;position:relative;z-index:1}
+  .hflav button{flex:1 1 0;min-width:0;border:none;border-radius:14px;background:var(--cream);color:var(--text2);padding:8px 0 7px;font-size:13px;font-weight:700;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;gap:3px;min-height:56px;transition:background .2s var(--ease),color .2s,transform .15s}
+  .hflav button:active{transform:scale(.95)}
+  .hflav .em{font-size:19px;line-height:1} .hflav .i{width:19px;height:19px}
+  .hflav button.on{background:var(--orange-d);color:#fff;box-shadow:0 4px 12px rgba(240,86,42,.3)}
+  /* 当季 / 健康低脂：两个大开关，打开后变色带勾 */
+  .hpref{display:flex;gap:8px;margin-top:8px;position:relative;z-index:1}
+  .hpref button{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:8px;text-align:left;border:1.5px solid transparent;border-radius:16px;background:var(--cream);
+    color:var(--text2);padding:9px 10px;cursor:pointer;transition:background .2s var(--ease),border-color .2s,transform .15s}
+  .hpref button:active{transform:scale(.97)}
+  .hpref .ic{width:22px;height:22px;flex:none} .hpref .ok{width:16px;height:16px;flex:none;margin-left:auto;opacity:0}
+  .hpref span{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+  .hpref b{font-size:14px;font-weight:800;color:var(--brown)} .hpref small{font-size:11px;font-weight:600;color:var(--muted)}
+  .hpref .season .ic{color:#4d7a12} .hpref .light .ic{color:#1f7a6b}
+  .hpref .season.on{background:#eaf6d8;border-color:#5f9418;color:#3d6410} .hpref .season.on b,.hpref .season.on small{color:#3d6410}
+  .hpref .light.on{background:#d9f2ee;border-color:#2b9a87;color:#17665a} .hpref .light.on b,.hpref .light.on small{color:#17665a}
+  .hpref button.on .ok{opacity:1}
+  /* 右下角：预算 · 难度 · 忌口（设过的话前面小字提示） */
+  .conds{gap:6px;margin-top:10px;justify-content:flex-end;align-items:center}
   .cond{font-size:12px;padding:5px 10px;border-radius:999px;background:var(--cream);color:var(--text2);font-weight:600;white-space:nowrap;border:none}
   .cond .i{width:13px;height:13px;vertical-align:-.15em}
+  .cond.sum{background:none;padding:5px 2px;color:var(--muted);white-space:normal;text-align:right}
   .cond.edit{background:var(--tint);color:var(--orange-d);cursor:pointer;font-weight:700}
   .sec b{font-size:18px} .sec span{color:var(--orange-d);font-weight:700}
   /* 灵感：上图下字 */
@@ -520,6 +547,10 @@
     :root{ --cream:#17120f; --page:#0f0b09; }
     .hero,.idea,.st,.sharebtn,.rb,.actbar{background:var(--card)}
     .seg button.on{background:#3a2a20;color:#ffa766;box-shadow:none}
+    .hflav button.on{color:#fff}
+    .hpref .season.on{background:#24311a;border-color:#7fb33a} .hpref .season.on b,.hpref .season.on small,.hpref .season.on .ic{color:#b5dc7e}
+    .hpref .light.on{background:#163029;border-color:#3fb39e} .hpref .light.on b,.hpref .light.on small,.hpref .light.on .ic{color:#8fdccd}
+    .pplpop{box-shadow:0 12px 30px rgba(0,0,0,.5)}
     .hub{border-color:#241c17}
     .rbadge{background:#241c17;color:#ffa766}
     .actbar{box-shadow:0 -8px 28px rgba(0,0,0,.5)}
@@ -731,7 +762,24 @@
         <svg id="wheel" class="wheel" viewBox="-150 -150 300 300" aria-hidden="true"></svg>
         <button id="goBtn" class="hub" aria-label="转一转">转</button>
       </div>
-      <div class="seg" id="peopleSeg" role="radiogroup" aria-label="几个人吃"><button data-v="1" role="radio">1<small>人</small></button><button data-v="2" role="radio">2<small>人</small></button><button data-v="3" role="radio">3<small>人</small></button><button data-v="4" role="radio">4<small>人</small></button><button data-v="5" role="radio">5<small>人</small></button><button data-v="6" role="radio">6<small>人</small></button></div>
+      <!-- 人数：右上角小胶囊，点开选 1–6 人 -->
+      <button class="pplbtn" id="pplBtn" aria-haspopup="true" aria-expanded="false"><svg class="i" aria-hidden="true"><use href="#i-users"/></svg> <b id="pplNum">1</b> 人 <span class="caret">▾</span></button>
+      <div class="pplpop" id="pplPop" hidden>
+        <div class="seg" id="peopleSeg" role="radiogroup" aria-label="几个人吃"><button data-v="1" role="radio">1<small>人</small></button><button data-v="2" role="radio">2<small>人</small></button><button data-v="3" role="radio">3<small>人</small></button><button data-v="4" role="radio">4<small>人</small></button><button data-v="5" role="radio">5<small>人</small></button><button data-v="6" role="radio">6<small>人</small></button></div>
+      </div>
+      <!-- 口味：一排直接点（可多选），「不限」清空 -->
+      <div class="hflav" id="heroFlavors" role="group" aria-label="口味（可多选）">
+        <button data-v="不限"><svg class="i" aria-hidden="true"><use href="#i-smile"/></svg>不限</button>
+        <button data-v="辣"><span class="em">🌶️</span>辣</button>
+        <button data-v="清淡"><span class="em">🥬</span>清淡</button>
+        <button data-v="酸甜"><span class="em">🍅</span>酸甜</button>
+        <button data-v="重口"><span class="em">🍖</span>重口</button>
+      </div>
+      <!-- 当季 / 健康低脂：两个大开关 -->
+      <div class="hpref" id="heroPrefs">
+        <button data-v="当季" class="season" aria-pressed="false"><svg class="i ic" aria-hidden="true"><use href="#i-leaf"/></svg><span><b>当季</b><small>吃应季菜</small></span><svg class="i ok" aria-hidden="true"><use href="#i-check"/></svg></button>
+        <button data-v="低卡" class="light" aria-pressed="false"><svg class="i ic" aria-hidden="true"><use href="#i-pulse"/></svg><span><b>健康低脂</b><small>少油低卡</small></span><svg class="i ok" aria-hidden="true"><use href="#i-check"/></svg></button>
+      </div>
       <div class="conds" id="conds"></div>
     </section>
 
@@ -826,7 +874,7 @@
   <div class="row"><span class="label">难易程度</span>
     <div class="chips" id="levelChips"><button class="chip active" data-v="不限">不限</button><button class="chip" data-v="简单"><svg class="i" aria-hidden="true"><use href="#i-zap"/></svg> 简单快手</button><button class="chip" data-v="中等"><svg class="i" aria-hidden="true"><use href="#i-pot"/></svg> 家常中等</button><button class="chip" data-v="挑战"><svg class="i" aria-hidden="true"><use href="#i-chef"/></svg> 想挑战</button></div></div>
   <div class="row"><span class="label">更多偏好（可多选）</span>
-    <div class="chips" id="prefChips"><button class="chip" data-v="当季"><svg class="i" aria-hidden="true"><use href="#i-leaf"/></svg> 当季食材</button><button class="chip" data-v="低卡"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg> 低卡</button></div></div>
+    <div class="chips" id="prefChips"><button class="chip" data-v="当季"><svg class="i" aria-hidden="true"><use href="#i-leaf"/></svg> 当季食材</button><button class="chip" data-v="低卡"><svg class="i" aria-hidden="true"><use href="#i-pulse"/></svg> 健康低脂</button></div></div>
   <div class="row"><span class="label">每人预算（一餐）<span id="regionTag"></span></span><div class="chips" id="budgetChips"></div></div>
   <div class="row"><span class="label">忌口：选了就不再推荐含这些东西的菜（只是调料的话，会提示你不放）<span id="moreSum"></span></span>
     <div class="chips" id="avoidChips"></div>
@@ -1535,6 +1583,8 @@ function estimateKcal(d){
   if(d.flavors.includes('酸甜')) k += 40;
   return Math.round(k/10)*10;
 }
+// 「低卡」偏好在界面上叫「健康低脂」（存的值还是「低卡」，旧设置不受影响）
+const prefName = p => p==='低卡' ? '健康低脂' : p;
 // 低卡标准（每人份，按类型不同）：低于这个数就算「低卡」
 const LOWCAL_MAX = {素:150, 汤:150, 荤素:280, 荤:330, 饭面:480};
 const isLowCal = d => d.kcal <= LOWCAL_MAX[d.type];
@@ -2543,7 +2593,7 @@ function pickForSlot(slot, chosen, notes, extraExclude=[]){
     const tn = slot.type==='饭面' ? '饭面' : slot.type+'菜';
     if(!lv.req && slot.req) notes.add(`符合「${FLAVOR_LABEL[slot.req]}」的${tn}不够了，这一道适当放宽了口味条件`);
     if(!lv.hard && slot.hard) notes.add(`有挑战的${tn}不够了，这一道换成了家常做法`);
-    if(!lv.pref && state.prefs.size) notes.add(`「${[...state.prefs].join('」「')}」的${tn}不够了，这一道放宽了条件`);
+    if(!lv.pref && state.prefs.size) notes.add(`「${[...state.prefs].map(prefName).join('」「')}」的${tn}不够了，这一道放宽了条件`);
     if(!lv.diff) notes.add(`「${LEVELS[state.level].label}」的${tn}不够了，这一道稍微难一点`);
     if(!lv.noSpicy) notes.add('清淡的菜不够，这次放进了一道带辣的菜');
     // 权重 = 分数的 1.5 次方（原来是平方，高分的几道菜占得太多）× 最近抽到过的降权
@@ -3115,23 +3165,23 @@ function syncChips(){
   const set = (id, f) => [...$(id).children].forEach(c=>c.classList.toggle('active', f(c.dataset.v)));
   set('peopleChips', v=>+v===state.people);
   [...$('peopleSeg').children].forEach(c=>{ const on = +c.dataset.v===state.people; c.classList.toggle('on', on); c.setAttribute('aria-checked', on); });
+  $('pplNum').textContent = state.people; $('pplBtn').setAttribute('aria-label', `${state.people} 个人吃，点一下改人数`);
   set('flavorChips', v=>v==='不限' ? state.flavors.size===0 : state.flavors.has(v));
+  [...$('heroFlavors').children].forEach(c=>{ const on = c.dataset.v==='不限' ? state.flavors.size===0 : state.flavors.has(c.dataset.v); c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); });
+  [...$('heroPrefs').children].forEach(c=>{ const on = state.prefs.has(c.dataset.v); c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); });
   set('levelChips',  v=>v===state.level);
   set('prefChips',   v=>state.prefs.has(v));
   set('weekDaysChips', v=>+v===state.weekDays);
   set('budgetChips', v=>v===state.budget);
   renderConds();
 }
-/* 首页卡片上的条件小标签：一眼看到当前条件，点「调整」打开面板 */
-const FLAVOR_SHOW = {辣:'🌶️ 辣', 清淡:'🥬 清淡', 酸甜:'🍅 酸甜', 重口:'🍖 重口'};
-const LEVEL_SHOW = {简单:ICO('zap')+' 简单', 中等:ICO('pot')+' 家常', 挑战:ICO('chef')+' 挑战'};
+/* 首页右下角：口味、当季、低脂已经在按钮上了；这里只用小字提示设过的预算 / 难度 / 忌口，点链接打开面板 */
+const LEVEL_SHOW = {简单:'简单快手', 中等:'家常中等', 挑战:'想挑战'};
 function renderConds(){
   const b = region().b, m = money;
   const bud = ({经济:`${m(b[0])} 以下`, 普通:`${m(b[0])}–${m(b[1]).replace(region().sym,'')}`, 丰富:`${m(b[1])}–${m(b[2]).replace(region().sym,'')}`})[state.budget];
-  const bits = [...(state.flavors.size ? [...state.flavors].map(f=>FLAVOR_SHOW[f]) : [ICO('smile')+' 口味不限']),
-    ...(LEVEL_SHOW[state.level] ? [LEVEL_SHOW[state.level]] : []), ...[...state.prefs].map(p=>p==='当季'?ICO('leaf')+' 当季':ICO('pulse')+' 低卡'),
-    ...(bud ? [`${ICO('wallet')} ${bud}`] : []), ...(store.avoid.length ? [`${ICO('ban')} 忌口 ${store.avoid.length}`] : [])];
-  $('conds').innerHTML = bits.map(t=>`<span class="cond">${t}</span>`).join('') + '<button class="cond edit" id="condEdit">口味 · 预算 · 忌口 ›</button>';
+  const bits = [...(bud ? [`预算 ${bud}`] : []), ...(LEVEL_SHOW[state.level] ? [LEVEL_SHOW[state.level]] : []), ...(store.avoid.length ? [`忌口 ${store.avoid.length}`] : [])];
+  $('conds').innerHTML = (bits.length ? `<span class="cond sum">${bits.join(' · ')}</span>` : '') + '<button class="cond edit" id="condEdit">预算 · 难度 · 忌口 ›</button>';
 }
 /* 今天的灵感：按季节、天气、收藏挑几道有照片的菜，点开直接看做法 */
 function renderIdeas(){
@@ -3229,21 +3279,23 @@ $('goBtn').addEventListener('click', draw);
 ['peopleChips','peopleSeg'].forEach(id=>$(id).addEventListener('click', e=>{
   const b = e.target.closest('button[data-v]'); if(!b || +b.dataset.v===state.people) return;
   state.people = +b.dataset.v; syncChips(); saveSettings();
-  if(id==='peopleSeg') toast(`${state.people} 个人吃：${setStruct(TEMPLATES[state.people][0].slots.map(type=>({type})))}左右`);
+  if(id==='peopleSeg'){ showPplPop(false); toast(`${state.people} 个人吃：${setStruct(TEMPLATES[state.people][0].slots.map(type=>({type})))}左右`); }
 }));
-$('flavorChips').addEventListener('click', e=>{
-  const b = e.target.closest('.chip'); if(!b) return;
-  const v = b.dataset.v;
+/* 人数小胶囊：点开 / 点别处收起 */
+function showPplPop(on){ $('pplPop').hidden = !on; $('pplBtn').setAttribute('aria-expanded', on); }
+$('pplBtn').addEventListener('click', e=>{ e.stopPropagation(); showPplPop($('pplPop').hidden); });
+document.addEventListener('click', e=>{ if(!$('pplPop').hidden && !e.target.closest('#pplPop')) showPplPop(false); });
+/* 口味（面板里和首页一排）、当季 / 低脂（面板里和首页两个大开关）：改了两边同步 */
+function toggleFlavor(v){
   if(v==='不限') state.flavors.clear();
   else state.flavors.has(v) ? state.flavors.delete(v) : state.flavors.add(v);
   syncChips(); saveSettings();
-});
-$('prefChips').addEventListener('click', e=>{
-  const b = e.target.closest('.chip'); if(!b) return;
-  const v = b.dataset.v;
-  state.prefs.has(v) ? state.prefs.delete(v) : state.prefs.add(v);
-  syncChips(); saveSettings();
-});
+}
+function togglePref(v){ state.prefs.has(v) ? state.prefs.delete(v) : state.prefs.add(v); syncChips(); saveSettings(); }
+$('flavorChips').addEventListener('click', e=>{ const b = e.target.closest('.chip'); if(b) toggleFlavor(b.dataset.v); });
+$('heroFlavors').addEventListener('click', e=>{ const b = e.target.closest('button[data-v]'); if(b) toggleFlavor(b.dataset.v); });
+$('prefChips').addEventListener('click', e=>{ const b = e.target.closest('.chip'); if(b) togglePref(b.dataset.v); });
+$('heroPrefs').addEventListener('click', e=>{ const b = e.target.closest('button[data-v]'); if(b) togglePref(b.dataset.v); });
 $('levelChips').addEventListener('click', e=>{
   const b = e.target.closest('.chip'); if(!b) return;
   state.level = b.dataset.v; syncChips(); saveSettings();
@@ -3691,7 +3743,7 @@ function renderWeek(flip){
     const cnt = {}; all.forEach(i=>cnt[i.dish.name]=(cnt[i.dish.name]||0)+1);
     const reps = Object.entries(cnt).filter(([,n])=>n>1).map(([k,n])=>`${k}×${n}`);
     const tight = [...state.flavors].map(f=>'「'+f+'」')
-      .concat([...state.prefs].map(p=>'「'+p+'」'), store.avoid.length?[`${store.avoid.length} 样忌口`]:[], state.level!=='不限'?[`「${LEVELS[state.level].label}」`]:[]);
+      .concat([...state.prefs].map(p=>'「'+prefName(p)+'」'), store.avoid.length?[`${store.avoid.length} 样忌口`]:[], state.level!=='不限'?[`「${LEVELS[state.level].label}」`]:[]);
     html += `<div class="whyrep"><b>为什么有重样？</b>${reps.join('、')} 出现了不止一次。
       ${tight.length?`现在选了 ${tight.join('、')}，符合条件的菜不多，排满 ${w.days.length} 天只好重复几道。`:`排的天数多，有几类菜（比如汤、主食）本来就不多。`}
       <br>想更丰富：${tight.length?'在首页「调整条件」里去掉一两个口味或偏好，或':''}点某天的「换一套」单独换，也可以少排几天。</div>`;
