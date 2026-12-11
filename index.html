@@ -3530,7 +3530,11 @@ window.onUpdateProgress = p => {
   else { updState.msg = `正在下载… ${p}%`; const m = document.querySelector('.updmsg'); if(m) m.textContent = updState.msg; else setUpd({}); }
 };
 // 页面内容取到了网站的新版本
+// 打开 App 后还没碰过屏幕时取到新内容：直接换上，不用再重启一次；已经在用了才弹提示条
+let touchedPage = false;
+['pointerdown','touchstart','keydown'].forEach(t => addEventListener(t, () => { touchedPage = true; }, {once:true, capture:true, passive:true}));
 window.onPageUpdate = () => {
+  if(!touchedPage && performance.now() < 20000 && window.Android && Android.reloadPage){ Android.reloadPage(); return; }
   if(document.getElementById('pageUpd')) return;
   const d = document.createElement('div'); d.id = 'pageUpd';
   d.innerHTML = `<span>菜谱内容有更新</span><button>现在刷新</button><button class="x" aria-label="以后再说">${ICO('x')}</button>`;
