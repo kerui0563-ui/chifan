@@ -778,6 +778,35 @@
   body.grown,body.grown .wrap{transition:none} body.grown #result .rphoto>img,body.grown #result .rsheet{animation:none!important} body.grown #result .rtxt{animation:rtxtin .5s var(--ease) both} @keyframes rtxtin{from{opacity:0;transform:translateY(18px)}}
   @media (min-width:960px){ .rflav{justify-content:center;gap:26px} .rpref{max-width:420px;width:100%;margin-left:auto;margin-right:auto} }
 
+  /* ===== 清冰箱：大图标、少字 ===== */
+  .fzhd{display:flex;align-items:center;justify-content:space-between;padding:24px 2px 18px} .fzhd h2{margin:0;font-size:30px;font-weight:800;letter-spacing:-.01em;line-height:1.2}
+  .fztxt{border:none;background:none;height:44px;padding:0 4px;font-size:15px;color:var(--muted);cursor:pointer} .fztxt[data-sure="1"]{color:var(--red);font-weight:700}
+  #fridgePage .search{border-radius:26px;box-shadow:none;background:var(--disc);padding:5px 5px 5px 20px} #fridgePage .search .plus{width:42px;height:42px;border-radius:50%;background:var(--tint);color:var(--orange-d)}
+  .fzcats{display:flex;gap:26px;margin:18px 2px 14px} .fzcats button{border:none;border-bottom:2.5px solid transparent;background:none;padding:0;height:44px;font-size:16px;color:var(--muted);cursor:pointer} .fzcats .on{color:var(--brown);font-weight:700;border-bottom-color:var(--go)}
+  .fzgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 6px}
+  .fzgrid button{border:none;background:none;padding:0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:14px;line-height:1.25;color:var(--text2);cursor:pointer}
+  .fzgrid .d{width:64px;height:64px;border-radius:50%;background:var(--disc);display:grid;place-items:center;font-size:29px;line-height:1;transition:box-shadow .2s,transform .15s} .fzgrid button:active .d{transform:scale(.93)}
+  .fzgrid .on{color:var(--orange-d);font-weight:700} .fzgrid .on .d{box-shadow:inset 0 0 0 2.5px var(--go)} .fzgrid .d .i{width:24px;height:24px;color:var(--muted)} .fzgrid .d .plusi{transform:rotate(45deg)}
+  .fzdone{display:block;width:100%;height:56px;margin-top:26px;border:none;border-radius:28px;background:var(--go);color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+  .fzdone:active{transform:scale(.98)}
+  /* 冰箱里的：外圈是新鲜度；只有快坏的才写字 */
+  .fzmine .d{position:relative;background:none} .fzmine .d::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)} .fzmine .d::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--disc)} .fzmine .d>span{position:relative;z-index:1}
+  .fzmine .add .d::before{background:none;border:1.5px dashed var(--muted);opacity:.55} .fzmine .add .d::after{display:none} .fzmine .add .d .i{position:relative;z-index:1}
+  .fzmine small{font-size:12px;font-weight:500;color:var(--c);margin-top:-4px} .fzmine .sel{font-weight:700;color:var(--brown)} .fzmine .sel .d{transform:scale(1.07)}
+  .fzedit{display:flex;align-items:center;gap:4px;margin-top:16px;padding:6px 8px 6px 18px;border-radius:28px;background:var(--disc);font-size:15px} .fzedit b{margin-right:auto;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fzedit button{border:none;background:none;height:44px;min-width:40px;font-size:20px;color:var(--orange-d);cursor:pointer} .fzedit button:disabled{opacity:.3} .fzedit .n{min-width:68px;text-align:center;color:var(--text2)} .fzedit .x{font-size:15px;font-weight:700;padding:0 10px;margin-left:4px}
+  /* 一顿清掉 */
+  .fzh{margin:38px 2px 0;font-size:22px;font-weight:800;line-height:1.25} .fzh+p{margin:5px 2px 0;font-size:15px;color:var(--muted)}
+  .fzcombo{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px} .fzcombo.two{grid-template-columns:repeat(2,minmax(0,150px));justify-content:center;gap:26px}
+  .fzcombo button{border:none;background:none;padding:0;min-width:0;color:var(--brown);font-size:15px;font-weight:700;line-height:1.3;cursor:pointer} .fzcombo .wth{display:flex;width:100%;height:auto;aspect-ratio:1/1;border-radius:50%;margin-bottom:10px;object-fit:cover}
+  /* 菜的清单：照片 + 菜名 + 一行字 */
+  .fzlist{margin-top:8px} .fzrow{display:flex;align-items:center;gap:16px;width:100%;padding:12px 2px;border:none;border-bottom:1px solid var(--line);background:none;text-align:left;color:var(--brown);cursor:pointer} .fzrow:last-of-type{border-bottom:none} .fzrow:active{opacity:.6}
+  .fzrow .wth{width:76px;height:76px;border-radius:16px;flex:none} .fzrow span{min-width:0;flex:1} .fzrow b{display:block;font-size:17px;font-weight:700} .fzrow small{display:block;margin-top:4px;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fzlist:not(.all) .xtra{display:none} .fzlist.all .fzmore{display:none} .fzmore{width:100%;height:48px;margin-top:8px;border:none;border-radius:24px;background:var(--disc);color:var(--text2);font-size:15px;font-weight:500;cursor:pointer}
+  .fznote{margin:28px 2px 0;font-size:13px;line-height:1.6;color:var(--muted)} .fznone{margin:40px 12px;text-align:center;font-size:16px;line-height:1.6;color:var(--muted)}
+  @media (max-height:700px){ .fzhd{padding:12px 2px 8px} .fzcats{margin:8px 2px 12px} .fzgrid{gap:12px 6px} .fzgrid button{gap:4px} .fzgrid .d{width:56px;height:56px;font-size:26px} .fzdone{margin-top:16px;height:52px} }
+  @media (min-width:960px){ .fzgrid{grid-template-columns:repeat(8,1fr)} .fzcombo{max-width:560px} .fzcombo.two{justify-content:start} .fzdone{max-width:360px} }
+
   /* ===== 结果页：一张大图。整页底色 --g 取自这道菜的照片（压得很暗），深浅色模式都一样 ===== */
   #result{--brown:#f7f4ec;--text2:#e8e2d5;--muted:rgba(247,244,236,.68);--muted2:rgba(247,244,236,.68);--line:rgba(247,244,236,.17);--card:transparent;--cream:transparent;
     --tint:rgba(247,244,236,.1);--ph:rgba(247,244,236,.09);--orange-d:#ffb98a;--sh-1:none;--sh-2:none;--sh-3:none;color:#f7f4ec;padding-bottom:104px}
@@ -911,10 +940,14 @@
 
   <!-- ============ 🧊 清冰箱 ============ -->
   <div id="fridgePage" class="page" hidden>
-    <header class="phd"><div><small id="fridgeCount">冰箱里有什么？</small><h2>清冰箱</h2></div><button class="hchip" id="fridgeClear" hidden><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg> 清空</button></header>
-    <form id="fridgeForm" class="search"><svg class="i muted" aria-hidden="true"><use href="#i-search"/></svg><input id="fridgeInput" placeholder="加点食材，如：鸡蛋 土豆" autocomplete="off" enterkeyhint="done"><button class="plus" type="submit" aria-label="添加"><svg class="i plusi" aria-hidden="true"><use href="#i-x"/></svg></button></form>
+    <header class="fzhd"><h2 id="fridgeTitle">冰箱里有什么？</h2><button class="fztxt" id="fridgeClear" hidden>清空</button></header>
     <div id="fridgeMine"></div>
-    <details class="quick" id="quickBox"><summary class="clear" style="text-decoration:none;color:var(--orange-d);font-weight:500;list-style:none;cursor:pointer">＋ 常用食材，点一下加入</summary><div id="fridgeQuick"></div></details>
+    <section id="fridgePick">
+      <form id="fridgeForm" class="search"><input id="fridgeInput" aria-label="输入食材" placeholder="输入食材，如 鸡蛋 土豆" autocomplete="off" enterkeyhint="done"><button class="plus" type="submit" aria-label="添加"><svg class="i plusi" aria-hidden="true"><use href="#i-x"/></svg></button></form>
+      <div class="fzcats" id="fridgeCats"></div>
+      <div class="fzgrid" id="fridgeQuick"></div>
+      <button class="fzdone" id="fridgeDone" hidden></button>
+    </section>
     <section id="fridgeResult"></section>
   </div>
 
@@ -4061,24 +4094,31 @@ const FRESH_C = {red:'#e8503a', yellow:'#e09a10', green:'#2f9e57'};
 const TIP_KEY = 'chifan-tips';
 const tipSeen = k => { try{ return (JSON.parse(localStorage.getItem(TIP_KEY))||[]).includes(k); }catch(e){ return false; } };
 function markTip(k){ try{ const a = JSON.parse(localStorage.getItem(TIP_KEY))||[]; if(!a.includes(k)){ a.push(k); localStorage.setItem(TIP_KEY, JSON.stringify(a)); } }catch(e){} }
+/* 页面有两个状态：选食材（冰箱空着，或点了「添加」）／看冰箱和能做的菜 */
+const FRIDGE_CAT = {'肉蛋海鲜':'肉蛋', '蔬菜菌菇':'蔬菜', '豆制品主食':'豆腐主食', '剩菜剩饭':'剩菜'};
+const fridgeUI = {pick:false, cat:'肉蛋海鲜', all:false, sel:''};
 function renderFridgeInput(){
-  const n = state.fridge.length;
-  $('fridgeCount').textContent = n ? `冰箱里有 ${n} 样` : '冰箱里有什么？';
-  $('fridgeClear').hidden = !n;
-  // 每样食材一个圆形图标，外圈颜色 = 新鲜度（红：尽快用，黄：这几天用，绿：还新鲜）
-  const sorted = state.fridge.map((it,i)=>({it, i, f:freshness(it)})).sort((a,b)=>a.f.left-b.f.left);
-  $('fridgeMine').innerHTML = n
-    ? `<div class="fgrid">${sorted.map(({it,i,f})=>{
-        const p = Math.min(100, Math.max(8, Math.round((f.age+0.6)/shelfDays(it)*100)));
-        const txt = f.left<=0 ? '该吃了' : f.level==='green' ? (f.age?`放了 ${f.age} 天`:'很新鲜') : f.left===1 ? '今天用' : `剩 ${f.left} 天`;
-        return `<div class="fi" style="--c:${FRESH_C[f.level]};--p:${p}"><button class="ring" data-age="${i}" title="点一下改「放了几天」">${foodIcon(it)}</button>
-          <button class="del" data-i="${i}" aria-label="删除${esc(it)}">${ICO('x')}</button><span class="nm">${esc(it)}</span><small>${txt}</small></div>`; }).join('')}</div>
-      ${tipSeen('age') ? '' : '<div class="tipbub" id="ageTip">点食材图标，可以改「放了几天」<button aria-label="知道了">知道了</button></div>'}
-      <div class="fr-sub legend">外圈：<b style="color:${FRESH_C.red}">● 尽快吃</b><b style="color:${FRESH_C.yellow}">● 这几天</b><b style="color:${FRESH_C.green}">● 还新鲜</b></div>`
-    : '<div class="fempty"><span>🧊</span>冰箱还空着。上面输入，或点下面的常用食材<br>我来帮你找能做的菜，快放坏的优先用掉</div>';
-  $('fridgeQuick').innerHTML = Object.entries(FRIDGE_QUICK).map(([g,list])=>`<div class="qlabel">${g}</div>
-      <div class="chips">${list.map(it=>`<button class="chip ${state.fridge.includes(it)?'active':''}" data-q="${it}">${foodIcon(it)} ${it}</button>`).join('')}</div>`).join('');
-  if(!n) $('quickBox').open = true;
+  const n = state.fridge.length, pick = fridgeUI.pick || !n;
+  if(!n) fridgeUI.pick = true;                                  // 从空的开始选：选完点按钮才去看结果
+  if(!state.fridge.includes(fridgeUI.sel)) fridgeUI.sel = '';
+  $('fridgeTitle').textContent = pick ? '冰箱里有什么？' : '清冰箱';
+  $('fridgeClear').hidden = !n; $('fridgePick').hidden = !pick; $('fridgeMine').hidden = pick; $('fridgeResult').hidden = pick;
+  if(pick){
+    $('fridgeCats').innerHTML = Object.entries(FRIDGE_CAT).map(([k,t])=>`<button data-cat="${k}" class="${k===fridgeUI.cat?'on':''}" aria-pressed="${k===fridgeUI.cat}">${t}</button>`).join('');
+    const list = FRIDGE_QUICK[fridgeUI.cat], cutAt = !fridgeUI.all && list.length>12 ? 11 : list.length;
+    $('fridgeQuick').innerHTML = list.slice(0, cutAt).map(it=>{ const on = state.fridge.includes(it); return `<button class="${on?'on':''}" aria-pressed="${on}" data-q="${it}"><span class="d">${foodIcon(it)}</span>${it}</button>`; }).join('')
+      + (cutAt<list.length ? `<button data-more="1"><span class="d">${ICO('x','plusi')}</span>更多</button>` : '');
+    $('fridgeDone').hidden = !n; $('fridgeDone').textContent = `选了 ${n} 样，看看能做什么`;
+    $('fridgeResult').innerHTML = '';
+    return;
+  }
+  // 每样一个圆图标，外圈颜色 = 新鲜度；只有快放坏的才写还剩几天，点一下可以改天数或拿掉
+  const sorted = state.fridge.map(it=>({it, f:freshness(it)})).sort((a,b)=>a.f.left-b.f.left);
+  const cell = ({it,f})=>{ const p = Math.min(100, Math.max(8, Math.round((f.age+0.6)/shelfDays(it)*100))), txt = f.level==='green' ? '' : f.left<=0 ? '该吃了' : f.left===1 ? '今天用' : `剩 ${f.left} 天`;
+    return `<button class="${fridgeUI.sel===it?'sel':''}" data-it="${esc(it)}" style="--c:${FRESH_C[f.level]};--p:${p}" aria-label="${esc(it)}，${txt||'还新鲜'}，点一下修改"><span class="d"><span>${foodIcon(it)}</span></span>${esc(it)}${txt?`<small>${txt}</small>`:''}</button>`; };
+  const sel = fridgeUI.sel, age = sel ? freshness(sel).age : 0;
+  $('fridgeMine').innerHTML = `<div class="fzgrid fzmine">${sorted.map(cell).join('')}<button class="add" data-add="1"><span class="d">${ICO('x','plusi')}</span>添加</button></div>`
+    + (sel ? `<div class="fzedit"><b>${esc(sel)}</b><button data-d="-1" aria-label="少放一天" ${age?'':'disabled'}>−</button><span class="n">${age?`放了 ${age} 天`:'今天买的'}</span><button data-d="1" aria-label="多放一天">＋</button><button class="x" data-del="1">吃完了</button></div>` : '');
   renderFridgeResult(true);
 }
 
@@ -4137,68 +4177,62 @@ function fridgeDetail(r){
     + r.miss.map(b=>`<li class="miss"><span class="k">${ICO('cart')} 还缺</span>${q(b)} <small>约 ${money(ingCost(b, scaleQty(b,n)))}</small></li>`).join('');
   return dishDetail(r.d, ing, `<div class="badges"><span class="badge use">用掉 ${r.used.map(esc).join('、')}</span> ${fridgeBadges(r)}</div>`);
 }
-const recRow = (r, k) => `<div class="rec flip" data-rec="${k}" style="animation-delay:${Math.min(k,8)*0.04}s">${thumb(r.d)}
-  <div class="rn"><b>${r.d.name}</b><small>用掉 ${r.used.map(esc).join(' · ')}${r.d.leftover?' · 剩菜改造':''}</small>${fridgeBadges(r)}</div><span class="go">›</span></div>`;
+const recRow = (r, k, extra) => `<button class="fzrow ${extra?'xtra':''}" data-rec="${k}">${thumb(r.d)}<span><b>${r.d.name}</b><small>${r.miss.length ? `还缺${r.miss.map(b=>esc(b.name)).join('、')}，约 ${money(r.missCost)}` : `用掉${r.used.map(esc).join('、')}`}</small></span></button>`;
+/* 先露 4 道，其余点「再看 N 道」 */
+const recList = (rows, off) => `<div class="fzlist">${rows.map((r,k)=>recRow(r, k+off, k>=4)).join('')}${rows.length>4?`<button class="fzmore">再看 ${rows.length-4} 道</button>`:''}</div>`;
 
 function renderFridgeResult(silent){
   const box = $('fridgeResult');
   if(!state.fridge.length){ if(!silent) toast('先告诉我冰箱里有什么吧'); box.innerHTML=''; return; }
   const res = fridgeAnalyze();
   if(!res.length){
-    box.innerHTML = `<div class="fempty" style="margin-top:18px"><span>🤔</span>这几样暂时没找到合适的搭配，再多加几样食材试试？</div>`;
+    box.innerHTML = '<p class="fznone">这几样还凑不出一道菜<br>再添一两样试试</p>';
     return;
   }
-  const ready = res.filter(r=>!r.miss.length).slice(0,8);
-  const near  = res.filter(r=>r.miss.length).slice(0,8);
+  const {combo, covered} = fridgeCombo(res), rest = combo.length>=2 ? res.filter(r=>!combo.includes(r)) : res;   // 搭配里有的，下面不再重复列
+  const ready = rest.filter(r=>!r.miss.length).slice(0,8);
+  const near  = rest.filter(r=>r.miss.length).slice(0,8);
   const unused = state.fridge.filter(it=>!res.some(r=>r.used.includes(it)));
   state.fridgeRows = [...ready, ...near];
   let html = '';
 
   // 最佳搭配：尽量多用掉（尤其是快坏的），少买
-  const {combo, covered} = fridgeCombo(res);
   if(combo.length>=2){
     const need = new Map();
     combo.forEach(r=>r.miss.forEach(b=>{ const e = need.get(b.name) || {...b, qty:0}; e.qty += scaleQty(b, state.people); need.set(b.name, e); }));
     const buyCost = [...need.values()].reduce((a,b)=>a+ingCost(b, b.qty), 0);
     state.fridgeRows.push(...combo.filter(r=>!state.fridgeRows.includes(r)));
-    html += `<div class="sec"><b>最佳搭配</b><span>一顿用掉 ${covered.size} / ${state.fridge.length} 样</span></div>
-      <section class="card-o combo"><h3>${need.size?ICO('cart')+' 只差一点点':ICO('check')+' 一样都不用买'}</h3>
-      <div class="cl">${combo.map(r=>`<button class="ci" data-rec="${state.fridgeRows.indexOf(r)}">${thumb(r.d)}${r.d.name}</button>`).join('')}</div>
-      <div class="cn">${need.size?`再买 ${[...need.values()].map(b=>`${b.name} ${b.qty}${b.unit}`).join('、')}，约 ${money(buyCost)}`:'冰箱里的就够了，直接开做！'}</div></section>`;
+    html += `<h3 class="fzh">一顿清掉 ${covered.size} 样</h3><p>${need.size?`再买${[...need.values()].map(b=>b.name).join('、')}，约 ${money(buyCost)}`:'什么都不用买'}</p>
+      <div class="fzcombo ${combo.length===2?'two':''}">${combo.map(r=>`<button data-rec="${state.fridgeRows.indexOf(r)}">${thumb(r.d)}${r.d.name}</button>`).join('')}</div>`;
   }
-  if(ready.length) html += `<div class="sec"><b>现在就能做</b><span>按能用掉多少排</span></div>${ready.map((r,k)=>recRow(r, k)).join('')}`;
-  if(near.length) html += `<div class="sec"><b>再买一两样</b><span>缺的不多</span></div>${near.map((r,k)=>recRow(r, k+ready.length)).join('')}`;
-  html += `<div class="notes" style="margin-top:10px">用量按 ${state.people} 人份（在「吃什么」页右上角改人数）· 保鲜天数按冷藏粗略估算 · ${region().name}价格估算，非实时报价${unused.length?`<br>「${unused.map(esc).join('」「')}」暂时没找到能搭配的菜`:''}</div>`;
+  if(ready.length) html += `<h3 class="fzh">现在就能做</h3>${recList(ready, 0)}`;
+  if(near.length) html += `<h3 class="fzh">再买一两样</h3>${recList(near, ready.length)}`;
+  html += `<p class="fznote">按 ${state.people} 人份算，价格和保鲜天数都是估算。${unused.length?`<br>${unused.map(esc).join('、')}暂时没找到搭配。`:''}</p>`;
   box.innerHTML = html;
 }
 
 $('fridgeForm').addEventListener('submit', e=>{
   e.preventDefault(); const v=$('fridgeInput').value; if(!v.trim()) return;
-  addFridge(v); $('fridgeInput').value='';
+  addFridge(v); $('fridgeInput').value=''; toast(`加好了，现在有 ${state.fridge.length} 样`);
 });
 $('fridgeClear').addEventListener('click', e=>{       // 点两次才清空，免得误点
-  const b = e.currentTarget;
-  if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='再点一次清空'; setTimeout(()=>{ b.dataset.sure=''; b.innerHTML=ICO('trash')+' 清空'; }, 3000); return; }
-  b.dataset.sure=''; b.innerHTML=ICO('trash')+' 清空';
-  state.fridge=[]; saveFridge(); renderFridgeInput();
+  const b = e.currentTarget, reset = () => { b.dataset.sure = ''; b.textContent = '清空'; };
+  if(b.dataset.sure!=='1'){ b.dataset.sure = '1'; b.textContent = '再点一次清空'; setTimeout(reset, 3000); return; }
+  reset(); state.fridge = []; saveFridge(); renderFridgeInput();
 });
 $('fridgeMine').addEventListener('click', e=>{
-  if(e.target.closest('#ageTip')){ markTip('age'); $('ageTip').remove(); return; }
-  const a = e.target.closest('[data-age]');
-  if(a) markTip('age');
-  if(a){                                       // 切换「放了几天」
-    const it = state.fridge[+a.dataset.age], age = freshness(it).age;
-    const next = AGE_STEPS.find(s=>s>age) ?? 0;
-    const dt = new Date(); dt.setDate(dt.getDate()-next); state.fridgeDates[it] = todayStr(dt);
-    saveFridge(); renderFridgeInput();
-    toast(`「${it}」${next?`放了 ${next} 天`:'今天刚买'}`);
-    return;
-  }
-  const b = e.target.closest('button[data-i]'); if(!b) return;
-  state.fridge.splice(+b.dataset.i,1); saveFridge(); renderFridgeInput();
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.add){ fridgeUI.pick = true; fridgeUI.sel = ''; renderFridgeInput(); window.scrollTo({top:0}); return; }
+  if(b.dataset.it){ fridgeUI.sel = fridgeUI.sel===b.dataset.it ? '' : b.dataset.it; renderFridgeInput(); return; }
+  const it = fridgeUI.sel; if(!it) return;
+  if(b.dataset.del){ state.fridge = state.fridge.filter(x=>x!==it); }
+  else if(b.dataset.d){ const dt = new Date(); dt.setDate(dt.getDate() - Math.max(0, freshness(it).age + +b.dataset.d)); state.fridgeDates[it] = todayStr(dt); }
+  saveFridge(); renderFridgeInput();
 });
-$('fridgeQuick').addEventListener('click', e=>{ const b=e.target.closest('[data-q]'); if(b) toggleFridge(b.dataset.q); });
-$('fridgeResult').addEventListener('click', e=>{ const r = e.target.closest('[data-rec]'); if(r) openDish(fridgeDetail(state.fridgeRows[+r.dataset.rec])); });
+$('fridgeCats').addEventListener('click', e=>{ const b = e.target.closest('[data-cat]'); if(b){ fridgeUI.cat = b.dataset.cat; fridgeUI.all = false; renderFridgeInput(); } });
+$('fridgeQuick').addEventListener('click', e=>{ if(e.target.closest('[data-more]')){ fridgeUI.all = true; renderFridgeInput(); return; } const b = e.target.closest('[data-q]'); if(b) toggleFridge(b.dataset.q); });
+$('fridgeDone').addEventListener('click', ()=>{ fridgeUI.pick = false; renderFridgeInput(); window.scrollTo({top:0}); });
+$('fridgeResult').addEventListener('click', e=>{ const m = e.target.closest('.fzmore'); if(m){ m.parentNode.classList.add('all'); return; } const r = e.target.closest('[data-rec]'); if(r) openDish(fridgeDetail(state.fridgeRows[+r.dataset.rec])); });
 state.fridge = loadFridge(); state.fridgeDates = loadFridgeDates();
 loadSettings();          // 上次的人数、口味、难度、偏好、忌口、收藏…
 if(!env.region) env.region = guessRegionByTimezone();
