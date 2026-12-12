@@ -873,6 +873,23 @@
   .mydata{display:flex;align-items:center;gap:8px;margin:0 2px 16px;font-size:14px;line-height:1.5;color:var(--muted)} .mydata .i{color:#2f9e57;width:18px;height:18px}
   .fzempty{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:14px 16px;border:1.5px dashed var(--muted);border-radius:20px} .fzempty>.i{width:30px;height:30px;color:var(--muted)} .fzempty b{display:block;font-size:16px} .fzempty small{display:block;font-size:14px;line-height:1.5;color:var(--muted)}
   #fridgePage .search .plus{width:auto;padding:0 16px;border-radius:21px;font-size:15px;background:#c2410c;color:#fff}
+  /* 结果页：菜图 → 菜名 → 推荐的话 → 今天的情况 → 按钮 → 一起吃 */
+  #result .rhero{height:56vh;height:56svh;min-height:410px} #result .rphoto{height:74%}
+  #result .rtxt .rwhy{margin:10px 0 0;font-size:20px;line-height:1.45;font-weight:600;color:#f7f4ec;word-break:keep-all;overflow-wrap:anywhere;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+  #result .rtxt .rctx{margin:4px 0 0;font-size:15px;color:rgba(247,244,236,.82)}
+  #result .sec#pairSec{margin:26px 6px 4px} #result .rsheet{margin-top:20px}
+  .rrows{padding:0 6px} .rrow{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer} .rrow:last-child{border-bottom:none} .rrow .wth{width:62px;height:62px;border-radius:14px}
+  .rrt p{text-wrap:balance} .rrt{flex:1;min-width:0} .rrn{display:flex;align-items:baseline;gap:8px} .rrn b{font-size:17px;font-weight:700} .rrn i{flex:1;min-width:8px;border-bottom:1.5px dotted currentColor;opacity:.35} .rrn span{flex:none;font-size:14px;color:var(--muted)} .rrt p{margin:3px 0 0;font-size:14px;line-height:1.45;color:var(--text2)}
+  .rrs{flex:none;width:44px;height:44px;margin-right:-10px;border:none;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer} .rrs .i{width:20px;height:20px}
+  /* 做法页：推荐的话、适合、先说一声、我的备注 */
+  #dishBody .dwhy{margin:14px 0 12px;font-size:19px;line-height:1.5;font-weight:600;word-break:keep-all;overflow-wrap:anywhere}
+  .dsay{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:0 0 16px;font-size:15px;line-height:1.5} .dsay dt{font-weight:700;color:var(--orange-d)} .dsay dd{margin:0}
+  .memo{margin:0 0 18px} .mbox{background:var(--tint);border-radius:18px;padding:12px 16px 14px} .mh{display:flex;justify-content:space-between;align-items:center;font-size:15px} .memo button{min-height:44px;border:none;background:none;color:var(--orange-d);font-size:15px;font-weight:600;cursor:pointer;padding:0 4px} .mh button{margin:-10px 0}
+  .mbox p{margin:6px 0;font-size:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere} .memo small{font-size:14px;color:var(--muted)}
+  .madd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px} .madd button{padding:0}
+  .mbox textarea{display:block;width:100%;box-sizing:border-box;margin:8px 0 10px;padding:10px 12px;border:1.5px solid var(--muted);border-radius:12px;background:var(--card);color:inherit;font:inherit;font-size:16px;line-height:1.5;resize:none}
+  .mbtn{display:flex;justify-content:flex-end;gap:8px} .memo .mbtn button{padding:0 18px} .memo .mbtn .ok{background:#c2410c;color:#fff;border-radius:22px}
+  .dacts{display:flex;gap:10px;margin-top:16px} .dacts button{flex:1;height:46px;display:flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--line);border-radius:23px;background:none;color:inherit;font-size:15px;cursor:pointer}
   .sndme{width:auto;display:flex;align-items:center;gap:6px;padding:0 14px;border-radius:22px;font-size:14px;color:var(--text2)}
 </style>
 </head>
@@ -928,14 +945,13 @@
    <!-- 抽完之后：结果页 -->
    <section id="result" hidden>
      <div class="rhero" id="rhero"></div>
+     <div class="sec" id="pairSec"><b>一起吃</b><span id="pairSub"></span></div>
+     <div id="dishes" class="rrows"></div>
      <div class="rsheet">
        <div class="stats" id="rstats"></div>
        <div id="costLine" class="costline"></div>
-       <div id="headline" class="headline"></div>
        <div id="notes" class="notes"></div>
      </div>
-     <div class="sec" id="pairSec"><b>搭配</b><span id="pairSub"></span></div>
-     <div id="dishes" class="pair"></div>
      <details class="fold shop" id="shopFold"><summary><span class="bi"><svg class="i" aria-hidden="true"><use href="#i-cart"/></svg></span><div><b>购物清单</b><small id="shopSum"></small></div><span class="arr">›</span></summary>
        <div class="foldbody"><button class="btn" id="copyBtn" style="margin-bottom:8px">复制清单</button><div id="shopList"></div></div></details>
      <details class="fold plan"><summary><span class="bi"><svg class="i" aria-hidden="true"><use href="#i-timer"/></svg></span><div><b>做菜顺序</b><small id="planSum"></small></div><span class="arr">›</span></summary>
@@ -2311,6 +2327,341 @@ function tipsHTML(d){
     ${d.tips.length ? `<ol class="tipsl">${d.tips.map(([k,v])=>`<li>${k?`<b>${k}</b>`:''}<span>${v}</span></li>`).join('')}</ol>` : ''}
     ${METHOD_NOTE[d.method] ? `<div class="mnote"><b>「${d.method}」的通用要领</b>${METHOD_NOTE[d.method]}</div>` : ''}</div>`;
 }
+/* 私人菜单的话：菜名|为什么推荐|适合什么时候|先说一声（麻烦、容易失手的地方，没有就空着）|当配菜时的一句（空着就用「为什么推荐」）
+ * 写法：只写这道菜才有的理由，跟菜谱步骤对得上，不写套话，不编亲身经历。新加的菜还没写时，先用原来的短评 */
+const SAY_DATA = `
+番茄龙利鱼|没有刺，吃鱼不用专心，汤汁留着拌饭。|家里有小孩，或者下班晚了|鱼下锅后别翻，晃晃锅就好，一翻就碎|
+宫保鸡丁|先吃到甜，再吃到麻，最后咬到一颗花生。|想吃辣，又怕太辣|花生最后再放，早放就不脆了|有甜有麻，给一桌菜提提味。
+香煎鸡腿排|一只鸡腿，在家就能煎出一层脆皮。|一个人吃，也想吃得像样|要先腌 20 分钟，别等饿了才动手|
+蚝油牛肉|牛肉先腌上，再去洗菜，正好不耽误。|下班晚，又想吃肉|蚝油最后放，煮久了会发苦|
+辣椒炒肉|辣椒煸出虎皮，厨房先香起来。|米饭煮多了的那天|煸辣椒会呛，先开油烟机|
+红烧排骨|汤汁收浓以后，记得多盛一碗饭。|周末，或者家里来人|前后要 50 分钟，收汁时别走开|
+可乐鸡翅|一罐可乐顶了大半的调料，新手也不容易失手。|第一次下厨，或者有小孩一起吃|最后收汁要一直翻，糖多容易糊|
+番茄炒蛋|没主意的晚上就做它，十分钟，有菜有汤汁。|不知道吃什么的时候|鸡蛋七成熟就盛出来，回锅才嫩|谁都会夹一筷子。
+麻婆豆腐|一块豆腐，也能吃掉一整碗饭。|没买肉，又想吃点重口的|豆腐下锅后轻轻推，别翻炒|
+小葱拌豆腐|烧点水，切把葱，就有一道菜。|天热，不想站在灶台前|拌好就吃，放久了会出水|不用炒，先端上桌垫垫肚子。
+蒜蓉红薯叶|叶子炒软以后滑滑的，蒜要舍得放。|桌上缺一个绿叶菜|变软就出锅，炒久会发黑|留到最后炒，趁热吃最滑。
+手撕包菜|包菜不用切，撕一撕就能下锅。|冰箱里只剩半棵包菜|锅要烧到冒烟，不够热就炒不脆|
+白灼菜心|会烧水就会做。|前面的菜太油，想清清口|只焯 1 分钟，别走开|
+肉末蒸蛋|拿勺子挖着吃，盖在饭上一拌就好。|家里有老人或小孩|火大会蒸出蜂窝，中小火就好|
+番茄蛋汤|番茄炒出汁再加水，汤才是红的。|桌上都是干的菜，想喝口汤|蛋液淋下去先别搅，等蛋花浮起来|
+羊肉萝卜汤|前面忙十分钟，后面交给火。|天冷的周末|要炖一个多小时，饿了再做就晚了|
+玉米排骨汤|玉米自己会甜，最后放点盐就够。|家里有人不吃辣|水要一次加够，中途加冷水汤会浑|
+葱油拌面|一把小葱，熬出来香一屋子。|一个人，懒得买菜|葱要小火慢慢熬，火大了会发苦|
+滑蛋牛肉饭|菜和饭在一个碗里，少洗一个盘子。|一个人吃晚饭|鸡蛋半凝固就关火，余温会把它焖好|
+饺子抱蛋|昨晚剩的饺子，今天看着像特意做的。|一个人的早午饭||
+辣子鸡|在一盘辣椒里翻鸡块，翻到的都是香的。|几个人边聊边吃|要炸两次，厨房收拾起来费点事|
+小炒黄牛肉|牛肉只炒十几秒，辣椒一呛，饭就下去了。|能吃辣，又不想等太久|锅没冒烟先别下肉，不然会出水|
+回锅肉|肉片煸到卷起来，油出去了，香留下了。|家里有剩蒜苗，想吃顿扎实的|肉要先煮 20 分钟，放凉才切得薄|
+糖醋里脊|咬下去先脆后嫩，酸甜汁裹得满满的。|桌上有小孩，或者爱吃甜口的人|要炸两次，裹好汁马上吃才脆|
+白灼虾|虾新鲜的话，这样做最不浪费。|买到了好虾，又不想折腾|虾变红卷起就捞，多煮一分钟就老|剥着吃，蘸点蒜汁就够了。
+葱爆羊肉|大葱炒到微软带甜，正好压住羊肉的膻。|天冷，想快点吃上热菜|羊肉要先吸干水，不然炒着炒着就成煮的了|
+孜然牛肉|孜然一撒，就有烧烤摊的味道。|天冷，懒得下楼吃烧烤|孜然留一半，出锅前再撒|
+酱爆鸡丁|甜面酱裹着鸡丁，黄瓜在里面脆一下。|不吃辣，又想要下饭的|酱要小火炒到冒泡，急了会糊|
+蒜蓉粉丝蒸虾|虾好吃，底下吸饱汤汁的粉丝更抢手。|请人吃饭，又不想一直守着锅|水开再上锅，蒸 6 分钟就好|粉丝垫在底下，汤汁一点没浪费。
+黑椒牛柳|黑胡椒放足，嚼着有点冲，很过瘾。|配饭、配面都行的晚上|牛柳变色就盛出来，最后再回锅|
+水煮肉片|最后那勺热油浇下去，香味一下就起来了。|想吃川菜馆的味道|泼热油时离远一点，别溅到手|
+口水鸡|鸡肉是凉的，红油是香的，适合提前做好。|天热，又想吃点辣的|鸡腿要泡冰水，皮才会紧|提前拌好，上桌时不用忙。
+椒盐虾|壳都炸酥了，可以连壳一起嚼。|看球、喝两杯的晚上|虾一定擦干再下锅，不然会溅油|
+白切鸡|没什么调料，全靠鸡本身和那碟姜葱。|买到了好鸡腿|关火焖的 10 分钟别省，中间才熟透|
+干煎带鱼|外面焦香，中间一根大刺，好挑。|一碗白粥，缺个咸香的菜|一面煎定型再翻，急着翻会碎|
+金汤肥牛|汤是酸辣的，喝两口胃口就开了。|没胃口，又想吃肉|肥牛煮半分钟就关火，久了会老|
+京酱肉丝|肉丝咸甜，葱丝冲一点，拌在一起刚刚好。|买得到豆皮的话，卷着吃更有意思|酱里已经有咸味，不用再加盐|
+照烧鸡腿|煎到皮上发亮，自己都想先偷吃一块。|做便当，或者哄小孩吃饭|收汁时要一直看着，有糖容易糊|
+滑蛋虾仁|蛋还带点软的时候关火，滑得不用怎么嚼。|牙口不好的人，或者刚吃完几顿重口的|七成熟就关火，等全熟就晚了|
+咕咾肉|菠萝的酸甜把炸肉的腻解掉了。|家里有菠萝，或者想吃点开胃的|肉要炸两次，下酱汁前一定是脆的|
+蒜泥白肉|肉切得越薄越不腻，蒜泥要多。|大热天，桌上缺个像样的荤菜|肉在汤里泡凉再切，热着切会散|
+红烧肉|一个多小时的小火，换一锅入口就化的肉。|周末不出门，家里有人惦记这一口|炒糖色用小火，颜色一深就要下肉|
+糖醋排骨|酱汁挂在骨头上，吃完手指也想舔。|家里来人，想要一道谁都爱吃的|最后收汁要不停翻，糖多容易粘锅|
+清蒸鲈鱼|一条鱼、几根葱，桌上就像过节。|逢年过节，或者想吃得清爽|蒸出来的汤汁要倒掉，那个腥|看着隆重，其实只蒸了 8 分钟。
+啤酒鸭|用啤酒代替水来焖，肉里带点麦香。|人多的周末，一锅端上桌|鸭肉先干煸出油，这步省了会腻|
+水煮鱼|鱼片嫩，豆芽脆，辣油在上面咕嘟响。|几个能吃辣的人凑一桌|鱼片变白就关火，别来回翻|
+酸菜鱼|酸菜越炒越香，汤可以拿来泡饭。|下雨天，想喝点酸辣的汤|酸菜本身咸，盐最后再加|
+干锅鸡|鸡块焦香，底下的洋葱芹菜也沾满了味。|人多，想边吃边聊|全程不加水，火候要盯着|
+干锅虾|一锅里有虾有藕有土豆，不用再想配菜。|想一道菜管饱|土豆和藕先煎好，再和虾一起炒|
+红烧狮子头|大肉丸一夹就散，白菜吸了肉汁最好吃。|家里有老人，咬不动硬的|肉馅朝一个方向搅到粘手，才不会散|
+孜然烤羊排|交给烤箱，端出来满屋都是香味。|请客，又想腾出手陪人说话|至少腌 2 小时，得早点准备|
+红烧黄鱼|鱼肉一瓣一瓣的，汤汁拿来拌饭。|米饭煮好了，就差一道有汤汁的|鱼要擦干再煎，锅热了才不粘|
+油焖大虾|虾油压出来，汤汁都是红亮的。|过节，或者犒劳一下自己|盖上锅焖 3 分钟就好，久了肉会紧|
+梅菜扣肉|肥的部分化在梅菜里，梅菜比肉先吃完。|愿意花半天做一道大菜|要蒸一个半小时，中途记得看锅里的水|
+番茄牛腩|番茄炖化了，汤酸甜，牛腩软得不用使劲嚼。|冬天的周末，想多煮一点留到明天|牛腩不炖够时间会塞牙|
+黄焖鸡|一锅里有鸡有土豆有香菇，汤汁专门拌饭。|平时总点这道外卖的人|青椒最后放，早放就蔫了|
+大盘鸡|土豆炖得面面的，剩的汤汁再下一把宽面。|人多，盛一大盘放中间|土豆先切大块，小了会炖化|
+蒜蓉蒸扇贝|一口一个，粉丝里全是鲜味。|想在家吃顿海鲜|蒸 6 分钟就好，再久会缩|
+剁椒鱼头|鱼头嫩，剁椒咸辣，剩汁拌面正好。|爱吃鱼头又能吃辣的人|剁椒已经很咸，不用再放盐|
+青椒肉丝|青椒还带点脆，是最家常的那种下饭。|冰箱里剩两个青椒|青椒断生就停，炒软就没脆劲了|
+鱼香肉丝|没有鱼，酸甜咸辣却都到了。|一桌人口味不一样的时候|料汁先调好，下锅后来不及|
+木须肉|鸡蛋、木耳、黄瓜都有，一盘颜色很热闹。|想一道菜里多吃几样|木耳要提前泡|
+韭菜炒鸡蛋|韭菜下锅十几秒就好，香得很直接。|只剩几分钟做饭|韭菜洗完要沥干，不然会出一盘水|
+土豆烧牛肉|土豆边上炖得起沙，用勺子压进饭里吃。|天冷，想吃点厚实的|土豆晚点放，早了会全化掉|
+蒜苗炒腊肉|腊肉的油拿来炒蒜苗，一点都不浪费。|年前年后，家里有腊肉|腊肉本身很咸，别再放盐|
+芹菜炒牛肉|芹菜的清气让牛肉不腻。|想吃肉，也想多吃点菜|牛肉横着纹路切，不然嚼不动|
+西兰花炒虾仁|一盘绿一盘红，清清爽爽不油。|最近想吃得轻一点|虾仁变色就盛，最后再合到一起|
+荷兰豆炒腊肠|腊肠自己出油，锅里不用再放多少油。|懒得调味的晚上|荷兰豆一定要炒熟，两边的筋先撕掉|
+蚂蚁上树|一把粉丝、一点肉末，就能炒出一大盘。|月底，又想吃得下饭|汤汁收干就关火，久了会糊成团|
+肉末茄子|茄子软得像酱，直接舀到饭上。|刚煮好一大锅饭|茄子很吸油，先蒸软再烧会省不少|
+虾皮冬瓜|虾皮一炒，冬瓜就不寡淡了。|天热，不想吃油腻的|虾皮咸，尝过再决定放不放盐|冬瓜水分足，配肉菜正好。
+丝瓜炒蛋|丝瓜自己会出汁，不用加水也是润的。|夏天，没什么胃口|丝瓜切好就下锅，放久会变黑|
+苦瓜炒蛋|先是蛋香，后面才有一点苦。|刚开始学着吃苦瓜的人|先用盐抓一抓，苦味会轻一些|
+豇豆炒肉末|豇豆煸到起皱，肉末都钻进褶子里。|想做一道配粥也配饭的菜|豇豆要炒到熟透，没熟不能吃|
+莴笋炒肉片|莴笋一炒还是脆的，颜色也干净。|春天，菜场里莴笋正嫩|莴笋只炒一分钟，叶子别扔，可以另炒|
+白菜猪肉炖粉条|一锅连菜带汤，粉条最后被抢光。|东北味的冷天，一家人围着吃|粉条很能喝汤，水要多放一点|
+香菇滑鸡|拌好上锅蒸，自己就出一层汤汁。|想少点油烟|鸡块要平铺，堆着蒸不匀|
+冬笋炒肉片|冬笋清脆，肉片只是来添点味。|冬天见到新鲜的笋|冬笋先焯水，不然会发涩|
+蒜香排骨|蒜味腌进肉里，啃到骨头边还是香的。|看电视时想啃点什么|要腌 2 小时，早上就可以先腌上|
+粉蒸排骨|米粉裹着肉汁，垫底的红薯又甜又糯。|不想闻油烟的周末|要蒸 50 分钟，中途给锅里添水|
+豉汁蒸排骨|小小一碟，像茶楼里端出来的。|想吃早茶那种味道|豆豉有咸味，生抽少放一点|
+红烧鸡块|没有花样，就是一锅踏实的肉和汤汁。|一家人随便吃顿饭|收汁留一点，拌饭要用|
+三杯鸡|九层塔一下锅，整个味道就对了。|想换个口味，不吃辣也行|九层塔最后放，翻两下就出锅|
+柠檬鸡翅|柠檬一挤，煎过的鸡翅一点也不腻。|夏天的晚上，配一杯冰的|柠檬片别煮久，会发苦|
+奥尔良烤翅|腌料一抓，剩下的是烤箱的事。|小孩来家里玩|前一晚就腌上，味道才进得去|
+茄汁大虾|酱汁红亮，吃完还能拿馒头擦盘子。|家里人爱吃酸甜口|番茄酱要先炒开，生的会发酸|
+糖醋带鱼|炸酥的带鱼裹上糖醋汁，小刺都变脆了。|想把带鱼做出点新意|汁熬浓再下鱼，动作要快|
+清蒸鳕鱼|肉是一片一片的，几乎没有刺。|给老人和孩子做|要完全化冻擦干，不然会出很多水|清淡，几筷子就没了。
+香煎三文鱼|皮煎脆了，肉还是嫩的，十几分钟的事。|一个人想吃好一点|皮朝下先煎 3 分钟，中间别翻|
+爆炒鱿鱼|鱿鱼卷起来带着弹劲，越嚼越香。|喝一杯的时候|下锅 30 秒就出，多炒就咬不动|
+辣炒花甲|汤汁沾在壳上，嗦着吃最有意思。|夏天晚上，三两个人|没开口的别吃，吐沙要留够一小时|
+牙签牛肉|一根牙签一口肉，不用筷子。|朋友来，边站边吃|油炸要两次，牙签签尖小心扎手|
+锅包肉|咬开脆响，醋味先冲上来，再是甜。|想在家试试东北馆子的菜|汁熬好马上下肉，等一下就软了|
+子姜炒鸭|子姜脆辣，正好对付鸭肉的腥。|夏天子姜上市的时候|鸭肉先煸出油，姜才香得起来|
+水煮牛肉|牛肉滑，生菜脆，一碗里又烫又辣。|冷天，想出点汗|牛肉一变色就倒出来，别煮久|
+凉拌鸡丝|一块鸡胸肉，撕着撕着就有一大盘。|午饭带去上班，凉着吃|鸡肉放凉再撕，热的会碎|
+卤牛肉|卤一锅，冷藏着，接下来几天随时切几片。|提前给一周备点菜|要在卤汁里泡一夜，当天吃不上|切好就能端，不占灶台。
+宫保虾球|虾比鸡丁熟得更快，花生还是那颗花生。|宫保鸡丁做过好几回了|料汁提前调好，虾一变色就倒|
+煎猪排|一大块肉切开，汤汁流出来，很满足。|一个人想大口吃肉|先用刀背拍松，不然会卷会硬|
+椒麻鸡|花椒的麻清清的，不是那种重油的辣。|天热，想吃点凉的|鸡腿最厚的地方要确认熟了再泡冰水|
+小鸡炖蘑菇|榛蘑的香味进了汤里，粉条也跟着香。|下雪天，或者就是想吃顿热乎的|榛蘑多洗几遍，里面常有沙|
+香辣蟹|蟹不多，土豆条沾了辣油一样好吃。|愿意动手慢慢啃的晚上|切口沾点淀粉再炸，蟹肉才不掉|
+毛血旺|什么都有一点，一大碗够几个人捞。|聚餐，爱吃火锅的人|毛肚最后烫 10 秒，早放就老了|
+东坡肉|黄酒慢慢炖，肉皮颤颤的，筷子一夹就开。|空出一个下午，专门做它|要三个小时，急不来|
+松鼠鳜鱼|热汁浇上去会响，端上桌先听一声。|想露一手的时候|花刀别切破皮，炸的时候油温要够|
+盐焗鸡|抹上料，按下煮饭键，别的不用管。|不太会做饭，又想做只鸡|鸡要擦干再腌，2 小时起|
+蜜汁叉烧|边上烤得有点焦，那几片最好吃。|做多一点，明天配面配饭|腌一夜才入味，烤的时候勤刷蜜|
+清蒸大闸蟹|什么都不用加，蘸点姜醋就够。|秋天，蟹正肥的时候|肚子朝上蒸，蟹黄才不会流掉|
+干锅牛蛙|肉细得像鸡，又比鸡更入味。|能吃辣的几个人|牛蛙要彻底炒熟，别图嫩|
+烤鱼|鱼吃完了，盘底的土豆和豆芽还能再战一轮。|不想出门排队吃烤鱼|前后烤两次，要一个小时|
+彩椒炒鸡丁|红的黄的一炒，看着就有胃口。|水煮鸡胸吃怕了的时候|彩椒炒一分钟就好，久了会软塌|
+蘑菇炒鸡片|口蘑的鲜味够了，调料放一点点就行。|家里有一盒蘑菇快放不住|盐最后放，早放蘑菇一直出水|
+柠檬手撕鸡|酸、辣、凉，鸡胸肉也能吃得很开胃。|夏天，或者想提前做好带走|柠檬别泡太久，皮会发苦|
+香煎鸡胸肉|外面微焦，里面还有汁水，不像想的那么柴。|在控制饮食，又想吃得香|厚的地方要切开看看熟没熟|
+白灼鱿鱼|烫到卷起来，淋点热油，鲜味就出来了。|吃海鲜不爱重口的人|大约 40 到 60 秒就捞，超时会硬|
+香干炒肉|香干煎过以后，边上带点焦，比肉还香。|不太想买很多肉的时候|豆豉用小火炒，大火会苦|
+木耳炒肉片|木耳爽脆，和滑嫩的肉片一软一脆。|想做个不容易出错的家常菜|木耳泡一小时就够，别泡过夜|
+莲藕炒肉片|藕片脆生生的，滴几滴醋更清爽。|秋天，藕正新鲜|藕片泡在水里等着，不然会发黑|
+农家一碗香|煎蛋吸满了肉汁，一口下去比肉还过瘾。|就着米饭，想吃点带锅气的|蛋要煎得老一点，才吸得住汤|
+包菜炒五花肉|五花肉煸出的油，正好把包菜炒香。|半棵包菜加一小块肉，凑一盘菜|包菜沥干再下锅，全程别关小火|
+洋葱炒牛肉|洋葱炒软了会甜，牛肉也跟着嫩。|家里总有洋葱的人|牛肉刚变色就盛出来，最后再回锅|
+葱爆牛肉|大葱半生半熟时最香，带点甜和冲。|想吃点爽快的，不想等|火要够大，中途别停手|
+沙茶牛肉|沙茶酱有点海味，底下的空心菜也沾了光。|总吃老三样，想换个味|沙茶酱小火炒，大火容易粘底|
+咖喱土豆鸡|汤汁浓得能挂在勺上，小孩也能多吃半碗。|想煮一锅，吃两顿|关了火再放咖喱块，不然会结团|
+麻辣香锅|想放什么就放什么，冰箱里剩的都能来。|清一清冰箱，又想吃得热闹|食材都要沥干，有水就不香了|
+夫妻肺片|牛肉切薄，红油一淋，越放越入味。|提前一天准备，第二天宴客|卤牛肉要 90 分钟，放凉了才好切|
+红焖羊肉|羊肉炖软，萝卜吸了汤，一锅都暖。|冬天的晚饭，人多更好|水要一次加够热的，中途别加冷水|
+手抓羊肉|清水煮，蘸椒盐，吃的是羊肉本来的味。|买到了新鲜的羊排|浮沫要撇干净，盐最后 10 分钟再放|
+红烧猪蹄|皮软糯，黄豆也炖得面面的，嘴唇会粘。|喜欢慢慢啃的人|要炖一个半小时，收汁时多翻动|
+梅子排骨|话梅的酸让排骨不腻，又不用放多少醋。|喜欢酸甜，又嫌糖醋太普通|话梅有咸味，盐要少放|
+芋头蒸排骨|芋头接住了排骨滴下来的汁，糯得很香。|想蒸一锅，少洗一个锅|削芋头戴手套，手会痒|
+花雕醉鸡|冰凉的，有酒香，切片就能上桌。|请客前一天就能做好|有酒，开车的人、孕妇和小孩别吃|
+避风塘炒虾|蒜粒和面包糠炒得又干又酥，会忍不住单吃。|想复刻港式小炒|蒜炒到浅黄就行，再深就苦了|
+葱姜炒蟹|葱姜一炒，蟹的鲜味全逼出来了。|买到活蟹的那天|蟹要焖透再吃，别急着揭盖|
+剩鸡肉拌黄瓜|昨天剩的鸡，撕一撕就换了个样子。|前一天的鸡没吃完|鸡肉从冰箱拿出来先确认没变味|
+红烧肉焖土豆|剩的红烧肉汤汁，拿来养土豆最合适。|前一天做多了红烧肉|汤汁已经有咸味，生抽少放|
+土豆烧鸡块|土豆吸了鸡汁，边上有点化，最下饭。|想一锅搞定肉和菜|鸡块先煎出油，汤汁才香|
+芹菜香干炒肉丝|肉丝、香干、芹菜切一样粗，一筷子全夹到。|想在一盘里吃到三样|芹菜一分钟就好，别炒塌|
+花菜炒腊肉|花菜边上有点焦，沾着腊肉的油。|冬天，家里挂着腊肉|腊肉先尝一片，太咸就少放生抽|
+蒜薹炒肉|蒜薹炒到起皱，甜味就出来了。|春天，蒜薹正嫩|蒜薹要多炒一会儿，没熟会冲|
+黄瓜炒肉片|黄瓜只炒半分钟，还是脆的。|夏天不想吃太厚重的|黄瓜久炒会出水|
+杏鲍菇炒肉|杏鲍菇煸干了，嚼着像在吃肉。|想少放点肉，又不显得寡淡|先干煸出水，再放油|
+芥蓝炒牛肉|芥蓝带一点苦，衬得牛肉更香。|爱吃粤菜的人|牛肉和芥蓝合炒半分钟就够|
+芦笋炒牛肉|芦笋脆嫩，配黑胡椒牛肉很利落。|春天，或者想做得精致点|芦笋根部要削皮，不然会有渣|
+春笋炒肉|一年就这几周，笋还是脆甜的。|三四月，见到春笋就买|笋要先焯水，省了会涩嘴|
+豌豆炒虾仁|绿的圆、红的弯，小孩会一颗颗挑着吃。|给孩子做饭|虾仁别炒老，变色就倒豌豆|
+黄瓜炒虾仁|清清淡淡，十来分钟就有一盘。|刚吃过几顿油腻的|黄瓜去籽再炒，不然一盘水|
+番茄炒虾仁|虾仁裹着番茄汁，比番茄炒蛋多了点惊喜。|想把番茄做出新花样|虾仁最后再放回去，早了会老|
+丝瓜炒虾仁|丝瓜软、虾仁弹，汤汁自己就够鲜。|夏天的晚饭，配白粥也行|丝瓜切好就炒，放着会变黑|
+鲜虾豆腐煲|虾头先煎出红油，汤就鲜了一大半。|天凉下来的第一个周末|豆腐别搅，晃锅就好|
+肉末豆腐|豆腐煮进肉味，不辣，老人小孩都能吃。|家里有人不吃辣，麻婆豆腐做不成|豆腐先用盐水焯，不容易碎|
+肉末粉丝煲|热热一锅，粉丝滑溜，先捞的人有福。|冷天，懒得炒几个菜|粉丝越放越吸汤，煮好马上吃|
+肉末酸豆角|酸豆角炒干了才香，一勺就能配半碗饭。|配粥、拌面、夹馒头|先泡 10 分钟去咸，不然会齁|
+豆角土豆炖排骨|菜和肉都在一口锅里，土豆炖得边上起沙。|一家人的晚饭，只想洗一个锅|豆角一定炖到熟透|
+炸茄盒|外面酥，里面的茄子已经软成汁了。|过年过节，或者有人帮忙的时候|夹刀片别切断，油温别太高|
+炸藕盒|藕是脆的，肉是香的，凉了也好吃。|年前备年货，炸一大盘|复炸一次才脆，油锅边别走开|
+客家酿豆腐|每块豆腐里都藏着一口肉。|想让孩子多吃点豆腐|肉馅那面先煎，不容易掉出来|
+苦瓜酿肉|肉汁把苦瓜的苦盖掉了大半。|夏天，想试试苦瓜但怕苦|瓤要刮干净，肉馅塞满蒸不会缩太多|
+蛋饺|金黄的小元宝，包起来像在做手工。|年夜饭，或者煮火锅前|蛋皮没全干时就要对折，不然粘不住|
+香椿炒鸡蛋|只有春天那几天能吃到，错过等明年。|香椿刚上市的时候|一定先焯水再炒，这步不能省|
+洋葱炒蛋|洋葱炒出甜味，裹着蛋，比想的好吃。|冰箱里只剩洋葱和鸡蛋|洋葱要炒到发软，生的会冲|
+西葫芦炒蛋|西葫芦软软的，没什么脾气，配什么都行。|想吃点清淡的家常|西葫芦切薄，炒软就好|
+菠菜炒鸡蛋|绿的黄的一盘，十分钟不到的事。|想赶快补个绿叶菜|菠菜焯完要挤干水|
+尖椒炒蛋|辣椒一呛，鸡蛋就变得特别下饭。|没买菜，家里有辣椒有蛋|不吃辣就挑不辣的青椒|
+蛤蜊蒸蛋|蛋是用煮花甲的汤蒸的，鲜味藏在里面。|想让蒸蛋升一级|汤要放温再兑蛋液，烫了会结块|一人一勺，很快见底。
+干锅土豆片|土豆片边上焦脆，中间还是面的。|没买肉，也想吃得香辣|土豆要泡水擦干再煎，不然粘锅|
+番茄花菜|花菜吸了番茄汁，酸甜又软和。|小孩不爱吃花菜的时候|花菜先焯水，酱汁才进得去|
+番茄烧茄子|茄子和番茄煮在一起，像一碗浓酱。|夏天番茄茄子都多的时候|茄子已经用盐腌过，尝了再加盐|
+红烧日本豆腐|一咬就化，外面有层薄薄的壳。|给牙口不好的人做|沾粉后马上下锅，定型再翻|
+香煎豆腐|两面煎黄，再淋点酱汁，素菜也有嚼头。|今天不吃肉的日子|老豆腐要擦干，急着翻会烂|
+家常豆腐|豆腐煎过再烧，孔里全是汤汁。|冰箱里有块老豆腐|先煎到两面金黄，后面才不碎|
+地三鲜|茄子、土豆、青椒，三样家常菜凑出一盘香。|一桌人里有吃素的|三样要分开过油，稍微费点事|
+鱼香茄子|茄子吸饱了鱼香汁，比肉还下饭。|能吃一点辣，饭量又好|茄子先撒淀粉再煎，省油|
+干煸四季豆|煸到皮皱，又干又香，可以当零嘴。|想吃有点焦香的素菜|必须炒到熟透，没熟会不舒服|
+红烧茄子|咸甜的酱汁裹着，茄子入口就没了。|没买肉的晚饭|先用盐腌出水，煎的时候少吸油|
+酸辣土豆丝|一个土豆也能炒一大盘，脆得嘎吱响。|家里什么都没有，总还有土豆|切好要冲水，洗掉淀粉才脆|有它在，饭总不够吃。
+干锅花菜|花菜边上煸焦一点，比炒肉先吃完。|点外卖总点它的人|不焯水，洗完要彻底沥干|
+虎皮青椒|青椒煎出一身皱皮，吸了酱油醋就很有味。|能吃一点辣，想做个简单素菜|先不放油干煎，皮才会起泡|
+醋溜白菜|白菜帮脆，叶子软，醋味提着神。|冬天囤的白菜吃不完|菜帮先下，叶子后下|
+椒盐杏鲍菇|炸过以后外酥里嫩，像在吃炸鸡。|看电影时，手边来一盘|出锅趁热吃，放凉就软了|
+咸蛋黄焗南瓜|外面一层咸香的沙，里面是甜的。|请客想来道讨喜的素菜|蛋黄炒到起泡再下南瓜，动作要快|
+拔丝地瓜|夹起来能拉出长丝，小孩会先玩一会儿。|饭后想来点甜的|糖浆很烫，蘸过凉水再入口|
+蚝油香菇|香菇划个十字，酱汁就钻进去了。|想让素菜有点肉香|香菇焯完要挤掉水|
+红烧冬瓜|冬瓜烧得半透明，颜色像肉，吃着却清爽。|买了大半个冬瓜，煮汤喝腻了|小火烧 8 分钟，别煮成泥|
+素什锦|香菇、木耳、腐竹凑一锅，各有各的嚼劲。|初一十五，或者想吃顿素的|木耳和腐竹要提前泡|
+花生拌菠菜|花生脆，菠菜软，一小碟很快见底。|桌上有硬菜，需要个爽口的|花生放凉再撒，热的不脆|
+蒜蓉西兰花|焯一下再炒，翠绿的，看着就清爽。|菜太素或太油，都能配它|焯水 1 分钟就捞，别煮黄了|
+蒜蓉菠菜|菠菜软软滑滑的，蒜香正好。|想快点加个绿叶菜|先焯 10 秒再炒，口感不涩|
+拍黄瓜|拍几下，拌一拌，听着声音就解气。|菜都太油，想来口凉的|腌 5 分钟倒掉水，味道才不会淡|脆脆凉凉的，吃两口解解腻。
+老醋木耳|木耳脆，醋劲足，喝酒配它正好。|提前做好放冰箱的凉菜|木耳现泡现吃，别泡过夜|酸酸的，肉吃多了就夹它。
+蒜蓉油麦菜|炒半分钟就行，梗还是脆的。|晚回家，又想吃点绿的|叶子一软就关火|
+蚝油生菜|烫 10 秒，淋点蚝油汁，跟餐馆端的差不多。|招待人，临时加个菜|生菜捞出要沥干，不然汁会淡|
+清炒山药|山药脆脆的，有点粘，配胡萝卜颜色好看。|胃口不好，想吃点温和的|削山药戴手套，手会痒|
+凉拌海带丝|咸酸辣都有，嚼着咯吱响。|想来点开胃小菜|海带丝洗干净，煮 2 分钟就够|
+蒜蓉空心菜|夏天最便宜的青菜，火大就好吃。|夏天，什么菜都不想琢磨|梗先下、叶后下，火别小|
+清炒丝瓜|软软的、甜甜的，汤汁泡饭也好。|天热，想吃点好咽的|丝瓜切完马上炒，放着会发黑|
+凉拌苦瓜|过了冰水，苦味收敛，脆感留着。|夏天，桌上肉菜偏多|白瓤要刮干净，苦味多半在那|
+酸辣藕丁|藕丁脆生生的，酸味一冲就开胃。|没胃口的日子|藕切完泡水，炒的时候别停手|
+蒜蓉粉丝蒸娃娃菜|娃娃菜甜，粉丝吸了蒜汁，蒸锅替你做。|一边炒别的，一边让它蒸着|蒸 8 分钟就好，久了会塌|
+清炒荷兰豆|绿得发亮，咬着有响声。|桌上缺点颜色|两边的筋要撕，炒到熟透|
+油焖春笋|笋块吸了酱汁，颜色油亮，又脆又甜。|春天，笋价正好的时候|先焯 3 分钟去涩|
+醋溜绿豆芽|豆芽大火 30 秒，酸酸脆脆。|冰箱里只剩一把豆芽|火要大，慢一点就出水|
+皮蛋豆腐|冰凉的豆腐配皮蛋，不用开火。|天热得不想进厨房|豆腐会出水，倒掉再淋汁|不用开火，切好就上桌。
+清炒西葫芦|没什么味道，也就没什么负担。|肠胃想歇一歇的时候|切薄一点，炒到微软就关火|
+清炒芦笋|清清脆脆，几乎不用调味。|吃西式主菜，也能配它|老根要削皮，不然咬不动|
+香菇油菜|一圈青菜，中间一堆香菇，摆出来挺像样。|逢年过节，要一道绿的|青菜焯水 1 分钟就够|
+白灼秋葵|切开有点滑滑的丝，蘸着吃很爽口。|晚饭吃得晚，不敢吃太重|整根焯水，别先切开|
+清蒸南瓜|南瓜自己就甜，连糖都可以不放。|早饭、夜宵，或者带孩子吃|选老一点的南瓜，更粉更甜|甜甜的，小孩先挑走。
+剁椒金针菇|金针菇吸了剁椒汁，又鲜又辣。|灶台占满了，只剩蒸锅有空|剁椒够咸，别放盐|
+姜汁芥蓝|姜的辛辣压住芥蓝的苦，很清爽。|天凉，想吃点暖口的青菜|芥蓝焯完沥干再炒|
+凉拌莴笋丝|脆、绿、带点清香，拌完就能吃。|春天，想来口凉的|加盐腌 5 分钟，水要挤干|清清脆脆的一小碟。
+蒜蓉茼蒿|一股清香，喜欢的人特别喜欢。|吃火锅剩下一把茼蒿|炒软就出锅，它缩水很厉害|
+葱油芋艿|芋艿又糯又滑，葱油一浇香得很。|秋天，芋头上市的时候|剥芋头戴手套，手会痒|
+凉拌腐竹|嚼着有豆香，吸了酱汁越放越好吃。|想提前做好放着的凉菜|用冷水慢慢泡，热水泡会外烂里硬|
+清炒豆苗|嫩得几乎不用嚼，20 秒就熟。|春天，豆苗正嫩|锅要够热，别等它出水|
+糖拌西红柿|番茄出了汁，碗底那口最甜。|夏天，来不及做菜|熟透的番茄才好吃，冷藏一会儿更好|冰冰甜甜，能当饭后水果。
+蒜蓉蒸茄子|茄子蒸软撕开，蒜汁浇下去，油很少。|不想开大火炒菜的晚上|蒸出来的水要倒掉|
+凉拌金针菇|细细一把，咬着脆，辣油挂得住。|喝酒、配粥的小碟|焯完要挤干，不然没味|
+上汤娃娃菜|皮蛋煮出来的汤是奶白的，菜也跟着鲜。|懒得另外煮汤，一道当两道|蒜和皮蛋先炒香，再加水|
+西芹百合|西芹脆，百合糯，颜色干干净净。|家里来了吃得清淡的客人|百合最后放，30 秒就够|
+桂花糖藕|藕孔里塞满糯米，切开一片一片真好看。|过节，或者想做点慢工的|糯米要泡 4 小时，煮 90 分钟|甜的，放到最后吃。
+雪菜毛豆|咸鲜的小菜，配粥能吃掉一整碟。|早饭配粥，晚饭配面|雪菜先切碎挤干，盐看情况再放|
+盐水毛豆|一颗颗剥着吃，手停不下来。|夏天看球，喝啤酒|剪掉两头，味道才进得去|先端上来，等菜的时候剥着吃。
+腐乳空心菜|腐乳化在菜汁里，咸香得能拌饭。|蒜蓉吃腻了，换个味|腐乳已经够咸，不放盐|
+素炒三丝|三样切丝一起炒，红黄绿都有。|冰箱里每样都剩一点|土豆丝冲过水再炒才脆|
+凉拌豆干|豆干有嚼劲，芹菜提味，拌完更香。|提前做好，第二天带饭|豆干和芹菜都先焯一下|
+芦蒿炒香干|芦蒿的清香很特别，一闻就是春天。|春天，见到就买一把|只要嫩茎，一分钟就出锅|
+清炒萝卜丝|萝卜炒软了会甜，几乎不用调料。|冬天，萝卜正甜的时候|萝卜切细，炒到透明就好|
+清炒蒜薹|蒜薹炒到发皱，有甜味又不辣。|想炒个简单的素菜|中火慢一点，没熟会辣嘴|
+清炒藕片|藕片薄薄的，咬下去有响声。|想来点清爽、解腻的|藕切完泡醋水，不会变黑|
+松仁玉米|甜的玉米，香的松子，小孩拿勺子吃。|桌上有孩子|松子小火炒，颜色一变就关火|
+木耳炒山药|脆的、滑的、糯的，一盘里都有。|换季，想吃点清爽的|山药和荷兰豆要焯到位|
+麻酱豇豆|长长的豇豆，裹着麻酱，凉凉的也香。|夏天，想吃点凉菜|豇豆要煮到熟透，大约 6 到 8 分钟|
+老虎菜|切得细细的，又辣又清爽，肉菜旁边放一碟。|烤肉、炖肉的时候|吃之前再拌，不然会出水|辣辣的，解肉的腻。
+紫菜蛋花汤|水一开就有了，是最快的一碗汤。|菜都做好了，忽然想喝汤|蛋液慢慢淋，别马上搅|
+冬瓜排骨汤|冬瓜把排骨的油吸走了，汤反而清。|夏天也想喝口热汤|冬瓜晚点放，早了会煮化|
+萝卜牛腩汤|萝卜炖得透明，一口下去都是牛肉汤。|冬天的周末|牛腩要先炖够，萝卜后放|
+莲藕排骨汤|藕炖得粉粉的，咬断还拉丝。|秋冬，锅在炉子上炖一下午|想要软糯，就挑粉藕|
+酸辣汤|胡椒一冲，鼻子就通了。|外面冷，进门想先暖一暖|醋和胡椒关火后再放，香味不跑|
+丝瓜蛋汤|清清的，有点甜，十分钟一碗。|夏天的晚饭，配几个热菜|丝瓜炒软再加水，汤更有味|
+菠菜豆腐汤|绿的白的，喝着很舒服。|前一顿吃得太油|菠菜先焯一下再下锅|
+冬瓜丸子汤|丸子自己挤，大小不一才像家里做的。|陪孩子吃饭|水微微冒泡时下丸子，滚开会散|
+鲫鱼豆腐汤|鱼煎透了冲开水，汤就白得像牛奶。|时间宽裕，陪老人慢慢喝|一定加开水，鱼刺多，慢慢喝|
+山药鸡汤|山药炖软了，汤也有一点稠。|天冷，又没什么胃口|山药最后 20 分钟再放|
+花甲丝瓜汤|花甲一开口，汤就鲜了，盐都不用多放。|夏天，想喝点鲜的|花甲先吐沙一小时，没开口的别吃|
+海带豆腐汤|便宜、清淡，多喝两碗也没负担。|平常日子，随手煮一锅|海带本身有咸味，盐少放|
+金针菇肥牛汤|一把金针菇，几片肥牛，15 分钟的热汤。|下班想吃点热乎的|肥牛最后放，变色就关火|
+榨菜肉丝汤|一包榨菜就有了味道，不用再调。|冰箱空空，又想喝汤|榨菜够咸，不用加盐|
+罗宋汤|番茄和牛腩煮成红红一锅，包菜都带了甜味。|想煮一大锅，吃到明天|牛腩要先炖软，再放蔬菜|
+白菜豆腐汤|没有一样贵的，喝下去却很踏实。|月底，或者就是想吃清淡|菜帮先煮，叶子后放|
+荠菜豆腐羹|荠菜的清香是野的，豆腐是嫩的。|春天，荠菜刚冒头|勾芡要薄，豆腐别搅碎|
+腌笃鲜|咸肉、鲜肉、春笋，炖到汤白就不用调味。|春天的周末，慢慢等一锅汤|咸肉够咸，最后尝过再放盐|
+菌菇汤|三种菌子一起煮，汤自己就鲜。|秋天，菌子多的时候|菌子要煮熟透，水开后再下|
+南瓜浓汤|黄澄澄的，喝起来像甜品，又是一道菜。|配面包的早晚餐|加牛奶后用小火，别煮开|
+西湖牛肉羹|牛肉碎细细的，滑得不用嚼。|招待人，想端一碗像样的羹|蛋清最后慢慢淋，火要小|
+黄豆猪蹄汤|汤是稠的，喝完嘴唇会粘。|冬天，有时间慢慢炖|黄豆要提前泡一夜|
+酸萝卜老鸭汤|酸萝卜把鸭的油解掉了，汤喝着开胃。|秋天有点凉了，一家人都在|鸭肉先煸出油，酸萝卜后放|
+鱼头豆腐汤|鱼头煎过，汤煮得发白，豆腐也进了味。|天冷，想喝碗奶白的汤|鱼头要煎透，再冲开水|
+绿豆汤|放凉了喝，一碗下去汗都收了。|夏天，家里常备一锅|冰糖最后放，豆子开花再关火|
+番茄豆腐汤|酸酸的汤里有豆腐，简单但不单调。|想喝汤，又没什么菜|番茄炒出汁再加水，味道才够|
+冬瓜海带汤|清水煮的，喝着有点海味，不油。|夏天，吃完大餐的第二天|海带有咸味，盐要少|
+萝卜丝虾皮汤|萝卜煮软了会甜，虾皮添一点鲜。|冬天，临时想加个汤|虾皮咸，尝了再放盐|
+胡辣汤|胡椒够冲，喝完从胃里热起来。|早上起来，外面很冷|胡椒按自己能吃的量放|
+海带排骨汤|海带炖软了滑滑的，汤有股鲜甜。|想喝点不腻的排骨汤|海带后放，盐要少放|
+番茄鱼片汤|番茄汤底，鱼片嫩，比清汤鱼有味道。|小孩肯喝汤，却不肯吃鱼|鱼片变白就关火，别煮散|
+青菜肉片汤|青菜绿，肉片嫩，十来分钟的清汤。|一个人的晚饭，加一碗饭正好|青菜下锅一分钟就关火|
+香菇鸡汤|香菇的香味慢慢煮进汤里，满屋子都闻得到。|想喝点热的，又不赶时间|水要一次加够|
+猪肚鸡汤|胡椒的辣在汤里，喝到后面微微出汗。|冬天，想给家里人炖点好的|猪肚要反复搓洗，这步省不了|
+虾仁豆腐羹|虾丁弹，豆腐软，不用怎么嚼。|给老人孩子做|勾芡分两次，别一下倒完|
+黄瓜皮蛋汤|皮蛋煎过再煮，汤会变白，很意外。|天热，想喝点清汤|要加开水，黄瓜最后放|
+白菜粉丝丸子汤|丸子、白菜、粉丝，一碗里什么都有。|只想煮一个锅的晚上|粉丝最后放，久了会吸光汤|
+味噌豆腐汤|味噌一化开，厨房就是日式的香味。|配饭团、配烤鱼|关火再放味噌，煮开香味会跑|
+泡菜豆腐汤|泡菜越酸，汤越好喝。|下雪天，或者想吃点韩式的|泡菜咸度不同，最后尝了再调|
+冬阴功汤|酸、辣、香一起冲上来，很醒神。|想吃点和平时不一样的|椰奶别大滚，柠檬汁关火后再挤|
+青椒肉丝盖饭|汤汁渗进米饭里，一个碗就够。|一个人，赶时间|肉丝留点汤汁，干了不好拌|
+番茄鸡蛋面|番茄炒出汁再煮面，汤是酸甜的，面也滑。|没胃口，或者就是想吃简单的|番茄先炒出汁，汤才红|
+蛋炒饭|剩饭最好的去处，粒粒分开就赢了。|深夜饿了，冰箱有饭有蛋|用隔夜饭，热饭会粘成团|
+红烧牛肉面|一碗面，前面要炖一锅牛肉，值得。|周末，想在家吃顿馆子味|牛肉多炖点，剩的明天还能下面|
+麻婆豆腐饭|豆腐铺在饭上，辣油慢慢往下渗。|一个人，又想吃辣|留点汤汁，别收太干|
+酸辣粉|酸辣热一起上来，吃到最后还想喝汤。|下雨天，没精神的时候|红薯粉要提前泡软|
+炸酱面|酱炒得又香又干，黄瓜丝在旁边解腻。|周末中午，一人拌一大碗|酱小火炒，火大会糊|
+咖喱鸡肉饭|一锅煮完，浇在饭上，汤汁比肉多才好。|想做一次吃两顿|关火后再放咖喱块，慢慢搅开|
+卤肉饭|肥的部分化开了，拌在饭里每粒都有味。|空闲的下午，先卤上一锅|肉切小丁，煸出油才不腻|
+腊肠煲仔饭|锅底那层焦脆的锅巴，最先被抢走。|冬天，想吃点热烘烘的|水干后转小火，再焖 15 分钟|
+四川凉面|凉凉的面，红油香，芝麻一撒就够。|夏天的午饭|面过凉后拌点油，不会粘|
+干炒牛河|河粉沾着锅气，豆芽还是脆的。|半夜馋大排档的时候|河粉要先抖散，翻的时候别铲碎|
+雪菜肉丝面|汤清清的，雪菜咸鲜，肉丝铺在上面。|早饭、午饭都合适|雪菜先尝咸淡，再决定放多少盐|
+皮蛋瘦肉粥|皮蛋在粥里化开一点，有股特别的香。|早上想吃点软和的|要熬 40 分钟，记得常搅|
+蛋包饭|蛋皮一划开，热气冒出来，小孩最爱这一刻。|陪孩子吃午饭|蛋液小火摊，颜色别煎深|
+阳春面|只有一碗清汤面，香油和葱花就够了。|半夜，或者懒得做饭|面煮好马上捞，别坨在汤里|
+酸豆角肉末饭|酸豆角炒得干干的，一口饭一口它。|夏天胃口差的时候|酸豆角要先泡，去掉多余的盐|
+番茄肥牛饭|汤汁红红的浇在饭上，肥牛嫩。|下班想吃点热乎的盖饭|肥牛变色就关火|
+酱油炒饭|一勺酱油、一个蛋，白饭就有了颜色。|冰箱空了，饭还有|酱油沿锅边淋，别一次倒太多|
+菠萝炒饭|菠萝一热就甜，配虾仁有点度假的感觉。|周末中午，想玩一玩|菠萝别炒久，会出水|
+豆角焖面|面在豆角上焖着，底下的汤汁全被吸走。|想一锅端，不想再炒菜|豆角一定焖到熟透，盖上锅别急着揭|
+油泼面|滋啦一声，辣椒和蒜就香了。|一个人的中午，肚子很饿|油要够热，泼的时候离远点|
+担担面|芝麻酱拌开，辣油一搅，面又滑又香。|能吃辣，想来一小碗|肉末炒干一点，才有嚼劲|
+重庆小面|碗里先把料调好，热汤一冲就香。|早上想吃点有精神的|辣椒油按自己能吃的量放|
+热干面|芝麻酱裹着每根面，吃完嘴角都是香的。|早饭，赶着出门也能做|芝麻酱一点点加水调，别一次倒|
+鸡蛋炒面|面、蛋、包菜一锅炒，用不着再配菜。|一个人，不想动脑筋|面煮八成熟，再炒才不断|
+鸭血粉丝汤|粉丝滑，油豆腐吸汤，暖暖的一大碗。|冬天的早晚餐|粉丝最后放，煮一分钟就好|
+南瓜小米粥|金黄的一锅，甜度刚好，小米熬得起油。|早上，或者晚上不想吃太多|要时不时搅，底下容易粘|
+香菇鸡肉粥|香菇香、鸡丝嫩，咸粥里最舒服的一种。|没胃口，只想喝点咸粥|鸡丝最后放，滚开就熟|
+荠菜馄饨|荠菜剁得细细的，一咬就是春天的味道。|春天，一家人一起包|多包一些冻起来，省得下次做|
+猪肉白菜饺子|包的时候热闹，煮出来更热闹。|过年、冬至，或者有人陪着包|白菜要挤干水，不然会破皮|
+韭菜盒子|外面脆，里面韭菜鸡蛋冒着热气。|早饭，或者想吃点面食|韭菜最后拌，早了会出水|
+葱油饼|一层一层撕开，葱香一直在里面。|早上配粥，半夜配茶|面要醒够 30 分钟，擀的时候别用力压死|
+番茄肉酱意面|酱熬得浓，挂在面上，每口都有肉。|换换口味，或者小孩点名要|煮面的水留一勺，拌的时候加|
+炒年糕|年糕软软糯糯，吸了酱汁又有嚼头。|冬天，家里有年糕|火别太大，容易粘锅底|
+番茄米线|酸甜的汤，米线吸得饱饱的。|没胃口，只有酸的能提起劲|米线泡软再煮，时间别太长|
+番茄疙瘩汤|面疙瘩大大小小才对，太整齐就不像家里做的。|天冷，家里没米没面条了|水要一点点滴进面粉里搅|
+扬州炒饭|料多饭少，每一勺都能挖到不同的东西。|冰箱里零零碎碎的料想清掉|用冷的剩饭，炒的时候火要大|
+虾仁炒饭|虾一颗一颗藏在饭里，吃到就高兴。|想让剩饭吃得好一点|虾先炒好盛出来，最后再放|
+泡菜炒饭|泡菜汁也倒进去，饭染成红色。|半夜，或者下雨天|泡菜本身咸，盐最后再说|
+石锅拌饭|锅巴在底下滋滋响，用力拌开最香。|周末午饭，想吃得热闹|菜要挤干水，锅巴才脆|
+照烧鸡腿饭|鸡腿皮煎脆了，汁一浇，饭也甜甜的。|带饭，或者周末的中午|酱汁最后小火收，别煮糊|
+海南鸡饭|饭是用鸡汤煮的，光吃饭也香。|想吃点清爽但不寡淡的|鸡腿中间要确认熟了，再泡冰水|
+鸡丝凉面|麻酱裹着凉面，鸡丝拌进去，很顶饱。|夏天中午，不想开大火|面过凉水后拌点香油，不会粘|
+鲜虾云吞面|云吞皮滑，虾是整颗的，汤要清。|周末早午餐，想吃点港式的|面和云吞要分锅煮|
+新疆拌面|番茄青椒羊肉一炒，直接盖在面上。|运动完，饿得能吃一大盘|菜码留点汤汁，面才拌得开|
+桂林米粉|先干拌吃几口，再冲点汤，一碗两吃。|周末，不赶时间|牛腱子要卤 90 分钟，提前一天做更好|
+星洲炒米粉|咖喱香，米粉干爽，带点虾和蛋。|想吃点南洋风味|用筷子挑散，别用铲子压断|
+泰式炒河粉|酸、甜、咸都有，花生碎一撒就对了。|想在家吃顿泰餐|酱汁先调好，下锅后没时间|
+生滚鱼片粥|鱼片在滚粥里一烫就熟，嫩得要小心夹。|早上，或者胃口不好的晚上|粥要滚着下鱼片，煮到全白再吃|
+剩饭泡饭|剩饭加水一煮，淋个蛋花，十分钟有热的吃。|早上起来，或者夜里饿了|剩饭先打散，再下锅|
+煎饭团|剩饭捏成小团，煎得外面焦脆。|小孩放学，想垫垫肚子|捏紧一点，煎的时候别急着翻|
+鸡蛋煎馒头片|外面一层蛋，里面软软的，早上最快。|早饭来不及，或者馒头放硬了|小火煎，大火外面先焦|
+剩菜炒饭|昨天的菜切碎一炒，今天又是新的一顿。|冰箱里剩菜不多不少|汤汁多的菜先沥一沥|
+剩菜烩面|剩菜煮成汤底，面下进去，什么味都有。|懒得做饭，又不想扔菜|剩菜已经有味，盐最后再尝|
+`;
+const SAY = new Map(SAY_DATA.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{ const [n,...x] = l.split('|'); return [n, x]; }));
+DISHES.forEach(d=>{ const [why, fit, warn, side] = SAY.get(d.name) || []; d.why = why || d.reason; d.fit = fit || ''; d.warn = warn || ''; d.side = side || d.why; });
 const DISH_BY_NAME = new Map(DISHES.map(d=>[d.name, d]));
 // 菜的图片（自动生成，别手改）：菜名 → [文件名, 作者, 授权, 原图页面]，图片来自维基共享资源、Openverse、Pixabay
 const DISH_IMG = /*IMG-DATA*/{"宫保鸡丁":["d000.webp","Steven G. Johnson","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Kung-pao-shanghai.jpg"],
@@ -2653,7 +3004,8 @@ const state = { people:1, flavors:new Set(), level:'不限', prefs:new Set(), cu
 
 /* ---------- 记在本机的东西：选项、忌口、收藏、屏蔽、吃过的记录 ---------- */
 const SETTINGS_KEY = 'chifan-settings';
-const store = { avoid:[], favs:[], blocked:[], history:[], region:'auto' };   // history: [{d:'2026-12-10', names:[…]}]，最新的在前
+const store = { avoid:[], favs:[], blocked:[], history:[], memo:{}, made:{}, region:'auto' };   // memo：菜名 → 我的备注；made：菜名 → [做过几次, 最近一次的日期]
+   // history: [{d:'2026-12-10', names:[…]}]，最新的在前
 function loadSettings(){
   let s = {}; try{ s = JSON.parse(localStorage.getItem(SETTINGS_KEY)) || {}; }catch(e){}
   if(s.people>=1 && s.people<=MAX_PEOPLE) state.people = s.people|0;
@@ -2663,6 +3015,8 @@ function loadSettings(){
   if([3,5,7].includes(s.weekDays)) state.weekDays = s.weekDays;
   if(BUDGETS.includes(s.budget)) state.budget = s.budget;
   for(const k of ['avoid','favs','blocked','history']) if(Array.isArray(s[k])) store[k] = s[k];
+  for(const k of ['memo','made']) if(s[k] && typeof s[k]==='object' && !Array.isArray(s[k])) store[k] = s[k];
+  if(!s.made) store.history.forEach(h=>h.names.forEach(n=>countMade(n, h.d)));   // 第一次用：按以前的记录补上
   if(s.region==='auto' || REGIONS[s.region]) store.region = s.region;
   if(s.autoRegion && REGIONS[s.autoRegion]) env.region = s.autoRegion;   // 上次定位到的地区，先用着
 }
@@ -2730,8 +3084,10 @@ function shownSpices(d){                                     // 调料里去掉�
 const todayStr = (dt=new Date()) => `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
 const daysAgo = ds => Math.round((new Date(todayStr()) - new Date(ds)) / 86400000);
 const eatenWithin = (name, days) => store.history.some(h=>h.names.includes(name) && daysAgo(h.d) < days);
+function countMade(n, day){ const m = store.made[n] || [0, '']; store.made[n] = [m[0]+1, day > m[1] ? day : m[1]]; }
 function addHistory(names){
   const t = todayStr(), h = store.history.find(x=>x.d===t);
+  names.forEach(n=>{ if(!h || !h.names.includes(n)) countMade(n, t); });   // 同一天重复点只算一次
   if(h) names.forEach(n=>{ if(!h.names.includes(n)) h.names.push(n); });
   else store.history.unshift({d:t, names:[...names]});
   store.history = store.history.filter(x=>daysAgo(x.d)<=60).sort((a,b)=>a.d<b.d?1:-1);   // 只留 60 天
@@ -3225,19 +3581,55 @@ function dishDetail(d, ingHTML, badges='', pf=1){
   return `<div class="card">
     ${picHTML(d)}
     <h3>${d.name}</h3><div class="en">${d.en}</div>
+    ${metaLine(d)}
     ${badges}
-    <div class="tags">${tags.map(t=>`<span class="tag ${t}">${t}</span>`).join('')}</div>
-    <div class="reason">“${d.reason}”</div>
+    <p class="dwhy">${d.why}</p>
+    ${d.fit||d.warn ? `<dl class="dsay">${d.fit?`<dt>适合</dt><dd>${d.fit}</dd>`:''}${d.warn?`<dt>先说一声</dt><dd>${d.warn}</dd>`:''}</dl>` : ''}
+    <div class="memo" data-memo="${d.name}">${memoHTML(d.name)}</div>
     <div class="label">食材（${state.people} 人份${pf<1?' · 按这一桌的分量':''}）</div>
     <ul class="ing">${ingHTML}</ul>
     ${spiceLine(d)}
-    ${metaLine(d)}
     ${tipsHTML(d)}
     ${dyVideo(d)}
     ${d.steps.length ? `<details class="steps" open><summary>${ICO('book')} 做法（${d.steps.length} 步）</summary>${stepsList(d)}</details>` : ''}
     ${douyinBtn(d)}
+    <div class="tags">${tags.map(t=>`<span class="tag ${t}">${t}</span>`).join('')}</div>
+    <div class="dacts"><button data-dfav="${d.name}">${favLabel(d.name)}</button><button data-dblock="${d.name}">${ICO('ban')} 不想再看到</button></div>
   </div>`;
 }
+/* 我的备注 + 做过几次：只存在这台设备上 */
+const favLabel = n => store.favs.includes(n) ? ICO('heart','fill') + ' 已收藏' : ICO('heart') + ' 收藏';
+function madeLine(n){
+  const m = store.made[n]; if(!m) return '';
+  const [y, mo, da] = m[1].split('-').map(Number), ago = daysAgo(m[1]);
+  return `做过 ${m[0]} 次，${ago<=0 ? '今天刚记下' : ago===1 ? '上次是昨天' : `上次是 ${y!==new Date().getFullYear() ? y+' 年 ' : ''}${mo} 月 ${da} 日`}`;
+}
+function memoHTML(n, edit){
+  const t = store.memo[n] || '', made = madeLine(n), line = made ? `<small>${made}</small>` : '';
+  if(edit) return `<div class="mbox"><label class="mh" for="memoIn"><b>我的备注</b></label><textarea id="memoIn" maxlength="100" rows="3" placeholder="比如：上次盐放多了，少半勺">${esc(t)}</textarea>
+    <div class="mbtn"><button data-m="cancel">取消</button><button class="ok" data-m="save">保存</button></div></div>`;
+  return t ? `<div class="mbox"><div class="mh"><b>我的备注</b><button data-m="edit">修改</button></div><p>${esc(t)}</p>${line}</div>`
+    : `<div class="madd"><button data-m="edit">＋ 写一句我的备注</button>${line}</div>`;
+}
+$('dishBody').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.m){
+    const box = b.closest('.memo'), n = box.dataset.memo;
+    if(b.dataset.m==='save'){ const t = $('memoIn').value.trim().slice(0, 100); if(t) store.memo[n] = t; else delete store.memo[n]; saveSettings(); toast(t ? '记下了，只存在这台设备上' : '备注已清空'); }
+    box.innerHTML = memoHTML(n, b.dataset.m==='edit');
+    if(b.dataset.m==='edit') $('memoIn').focus();
+  }else if(b.dataset.dfav){
+    const n = b.dataset.dfav, on = !store.favs.includes(n);
+    store.favs = on ? [...store.favs, n] : store.favs.filter(x=>x!==n);
+    b.innerHTML = favLabel(n); saveSettings(); renderMyList(); if(!$('result').hidden) render(-1);
+    toast(on ? `收藏了「${n}」，以后更容易转到它` : `取消收藏「${n}」`);
+  }else if(b.dataset.dblock){
+    const n = b.dataset.dblock; if(!store.blocked.includes(n)) store.blocked.push(n);
+    saveSettings(); renderMyList(); $('dishClose').click();
+    const i = $('result').hidden || !state.current ? -1 : state.current.items.findIndex(x=>x.dish.name===n); if(i>=0) swapDish(i);
+    toast(`以后不再推荐「${n}」，可以在「我的」页恢复`);
+  }
+});
 /* 去抖音看做法：搜「菜名 做法」，总能找到最新的教程视频（不绑定某一条视频，免得被删后失效）
  * App 里优先打开抖音 App，没装就用浏览器打开抖音网页版 */
 /* 抖音高赞教程：热门菜提前在抖音按「最多点赞」挑好一条（2026-12），菜详情里小窗口直接播放
@@ -3280,16 +3672,25 @@ const HEART = on => on ? ICO('heart','fill') : ICO('heart');
 const thumb = (d, cls='wth') => DISH_IMG[d.name]
   ? `<img class="${cls} dimg" style="--dc:${DC(d.name)}" src="img/${DISH_IMG[d.name][0]}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'${cls}',textContent:'${TYPE_ICON[d.type]}'}))">`
   : `<span class="${cls}">${TYPE_ICON[d.type]}</span>`;
-/* 结果页「搭配」里的照片小卡 */
-function miniCard(it, i, animate){
-  const d = it.dish, im = DISH_IMG[d.name], fav = store.favs.includes(d.name);
-  return `<div class="pc ${animate?'flip':''}" data-open="${i}" style="animation-delay:${animate?0.15+i*0.1:0}s">
-    <div class="pimg ${im?'':'none t-'+d.type}" style="--dc:${DC(d.name)}">${im?`<img class="dimg" src="img/${im[0]}" alt="${d.name}" loading="lazy" onerror="this.parentNode.classList.add('none','t-${d.type}');this.replaceWith(Object.assign(document.createElement('span'),{className:'plate',textContent:'${TYPE_ICON[d.type]}'}))">`:`<span class="plate">${TYPE_ICON[d.type]}</span>`}</div>
-    <div class="pb"><b>${d.name}</b><small>${d.time} 分钟 · ${DIFF_W[d.diff]}</small>
-      <div class="prow"><span class="tag ${typeTagOf(d)}">${typeTagOf(d)}</span><span class="pacts">
-        <button class="pa ${fav?'on':''}" data-act="fav" data-i="${i}" title="收藏" aria-label="收藏">${HEART(fav)}</button>
-        <button class="pa" data-act="block" data-i="${i}" title="不想再看到这道菜" aria-label="不想再看到">${ICO('ban')}</button>
-        <button class="pa" data-i="${i}" title="只换这一道" aria-label="换一道">${ICO('refresh')}</button></span></div></div></div>`;
+/* 结果页「一起吃」：照片 + 菜名 + 一句话，像菜单上的一行；收藏和不想看在点开的做法里 */
+const sideRow = ({dish:d}, i, animate) => `<div class="rrow ${animate?'fadein':''}" data-open="${i}">${thumb(d)}
+    <div class="rrt"><div class="rrn"><b>${d.name}</b><i></i><span>${d.time} 分钟</span></div><p>${d.side}</p></div>
+    <button class="rrs" data-i="${i}" title="只换这一道" aria-label="换掉${d.name}">${ICO('refresh')}</button></div>`;
+/* 推荐语下面的小字：今天的情况。只说真的：冰箱里有、天气对得上、正当季、周末有空，都没有就说多久能开饭 */
+function ctxLine(m, ds, plan){
+  const own = m.buy.find(b=>state.fridge.some(it=>ingMatches(b.name, it)));
+  if(own) return `冰箱里的${own.name}正好用上`;
+  const hot = m.type==='汤' || ['炖','红烧','焖','煮','干锅'].includes(m.method), light = m.flavors.includes('清淡') || ['凉拌','白灼'].includes(m.method);
+  if(env.weather){
+    const w = env.snow ? '外面下雪' : env.rain ? '外面下雨' : env.wClass==='冷' ? '今天有点冷' : '';
+    if(w && hot) return w + '，吃点热乎的';
+    if(env.wClass==='热' && light) return '今天有点热，吃点清爽的';
+    if(env.wClass==='热' && m.flavors.includes('酸甜')) return '今天有点热，酸甜的开胃';
+  }
+  const s = m.buy.find(b=>isSeasonal(b.name)); if(s) return `现在是${env.season}天，${s.name}正当季`;
+  const day = new Date().getDay();
+  if((day===0 || day===6) && (m.big || m.time>=50)) return '周末有空，慢慢做正好';
+  return ds.length>1 ? `${setStruct(ds)}，约 ${plan.total} 分钟开饭` : `约 ${plan.total} 分钟开饭`;
 }
 /* 菜的图片：来自维基共享资源（Wikimedia Commons）、Openverse、Pixabay 的免费授权照片，标出作者和授权
  * DISH_IMG：菜名 → [图片文件, 作者, 授权, 原图页面]；没有图片的菜显示类型图标 */
@@ -3397,21 +3798,19 @@ function render(animateIdx){   // animateIdx: 'all' 全部翻转；数字 只翻
       ${!im ? '' : im[3] ? `<a class="credit" href="${im[3]}" target="_blank" rel="noopener">${ICO('camera')} ${esc(im[1]||'佚名')} · ${esc(im[2])}</a>`
         : `<span class="credit">${ICO('camera')} ${esc(im[1]||'佚名')} · ${esc(im[2])}</span>`}</div>
     <div class="rtxt"><h2 class="${m.name.length>7?'l8':m.name.length>6?'l7':''}">${m.name}</h2>
-      <p>${[m.big?'大菜':TYPE_NAME[m.type], `${items.length>1?'这道 ':''}${m.time} 分钟`, DIFF_W[m.diff], `${state.people} 人份`].join('，')}</p>
-      <div class="rlinks"><button data-open="${mi}">食材做法</button>${DY_VIDS[m.name] ? `<button data-open="${mi}" data-tovid="1">抖音视频</button>` : `<a href="${douyinURL(m)}" target="_blank" rel="noopener" data-dy="${esc(m.name)}">抖音视频</a>`}${items.length>1?'<button data-jump="pairSec">搭配</button>':''}<button data-jump="shopFold">买菜清单</button></div></div>`;
+      <p class="rwhy">${m.why}</p><p class="rctx">${ctxLine(m, ds, plan)}</p>
+      <div class="rlinks"><button data-open="${mi}">食材做法</button>${DY_VIDS[m.name] ? `<button data-open="${mi}" data-tovid="1">抖音视频</button>` : `<a href="${douyinURL(m)}" target="_blank" rel="noopener" data-dy="${esc(m.name)}">抖音视频</a>`}<button data-jump="shopFold">买菜清单</button></div></div>`;
   groundFromPhoto(m.name);
 
   $('rstats').innerHTML = `<div class="st"><b>${plan.total}</b>${items.length>1?'整套 · 分钟':'分钟'}</div><div class="st"><b>${kcal}</b>千卡 / 人</div><div class="st"><b>${money(per)}</b>每人</div>`;
   $('costLine').innerHTML = costLineHTML(ds);
-  $('headline').textContent = headline(set);
   $('notes').innerHTML = set.notes.map(t=>`<div>${t}</div>`).join('');
 
   // 搭配：除主菜以外的菜
   const others = items.map((it,i)=>[it,i]).filter(([,i])=>i!==mi);
   $('pairSec').hidden = !others.length;
   $('pairSub').textContent = setStruct(ds);
-  $('dishes').classList.toggle('one', others.length===1);      // 只有一道：整行横卡
-  $('dishes').innerHTML = others.map(([it,i])=>miniCard(it, i, animateIdx==='all'||animateIdx===i)).join('');
+  $('dishes').innerHTML = others.map(([it,i])=>sideRow(it, i, animateIdx==='all'||animateIdx===i)).join('');
 
   renderShopFold();
   $('planSum').textContent = `总共约 ${plan.total} 分钟 · ${plan.steps.length} 步`;
@@ -3628,7 +4027,7 @@ function growResult(done){
   const im = $('ringImg'), plain = () => { showResult(true); done(); };
   if(calm() || !im.animate || !im.naturalWidth || $('drawPage').hidden) return plain();
   const c = im.getBoundingClientRect(), w = document.querySelector('.wrap').getBoundingClientRect(), W = w.width, r = c.width/2, cx = c.left + r - w.left, cy = c.top + r;
-  const H = Math.max(430, innerHeight-100)*.76, nw = im.naturalWidth, nh = im.naturalHeight, s0 = 2*r/Math.min(nw,nh), s1 = Math.max(W/nw, H/nh);
+  const H = Math.max(410, innerHeight*.56)*.74, nw = im.naturalWidth, nh = im.naturalHeight, s0 = 2*r/Math.min(nw,nh), s1 = Math.max(W/nw, H/nh);
   const veil = document.createElement('div'), g = document.createElement('div'), p = new Image();
   veil.className = 'veil'; g.className = 'grow'; g.style.cssText = `left:${w.left}px;width:${W}px;height:${H}px`;
   p.src = im.src; p.alt = ''; p.style.cssText = `width:${nw}px;height:${nh}px`; g.append(p); document.body.append(veil, g);
@@ -3882,8 +4281,8 @@ const WEEK = ['周日','周一','周二','周三','周四','周五','周六'];
 const dateLabel = (dt=new Date()) => `${dt.getMonth()+1}月${dt.getDate()}日 ${WEEK[dt.getDay()]}`;
 function shareText(){
   const set = state.current, ds = set.items.map(i=>i.dish), plan = cookPlan(set.items);
-  return `【吃了么？】${dateLabel()} · ${state.people}人份\n${$('headline').textContent}\n\n`
-    + ds.map(d=>`${TYPE_ICON[d.type]} ${d.name}　${d.reason}`).join('\n')
+  return `【吃了么？】${dateLabel()} · ${state.people}人份\n${headline(state.current)}\n\n`
+    + ds.map(d=>`${TYPE_ICON[d.type]} ${d.name}　${d.why}`).join('\n')
     + `\n\n⏱ 约 ${plan.total} 分钟 · 🔥 每人约 ${setKcal(ds, plan.needRice)} 千卡 · 💰 每人约 ${money(setCost(ds, plan.needRice))}\n今天就吃这些，行不行？👍 / 👎\n—— ${SITE_URL}`;
 }
 $('shareBtn').addEventListener('click', async ()=>{
@@ -3929,7 +4328,7 @@ async function makeMenuImage(){
   // 先量高度
   const HERO = 470, ROW = 150;
   ctx.font = `22px ${SANS}`;
-  const reasons = ds.map(d=>wrapLines(ctx, d.reason, W-2*P-150).slice(0, 2));
+  const reasons = ds.map(d=>wrapLines(ctx, d.why, W-2*P-150).slice(0, 2));
   const rowH = ds.map((d,i)=>Math.max(ROW, 64 + reasons[i].length*32 + 18));
   const H = HERO + 110 + rowH.reduce((a,b)=>a+b, 0) + 40 + 130 + 150;
   c.width = W*S; c.height = H*S; ctx.scale(S, S);
@@ -4233,7 +4632,7 @@ $('statsPage').addEventListener('click', e=>{
   if(t.dataset.day){ statDay = statDay===t.dataset.day ? null : t.dataset.day; renderStats(); return; }
   if(t.id==='histClear'){
     if(t.dataset.sure!=='1'){ t.dataset.sure = '1'; t.textContent = '再点一次确认清空'; return; }
-    store.history = []; _taste = null;
+    store.history = []; store.made = {}; _taste = null;
   }
   else if(t.dataset.unfav){ store.favs = store.favs.filter(n=>n!==t.dataset.unfav); }
   else if(t.dataset.unblock){ store.blocked = store.blocked.filter(n=>n!==t.dataset.unblock); }
