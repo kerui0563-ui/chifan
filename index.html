@@ -4420,6 +4420,23 @@ function restoreState(){
 }
 addEventListener('pagehide', keepState);
 addEventListener('popstate', ()=>{ const p = pageNow(); applyRoute(); if(pageNow()!==p) Track.page(PAGE_NAME[pageNow()]); });
+/* 安卓 App 的返回键：App 会先问这里。退掉最上面的一层就返回 true；已经在首页、没有可退的，返回 false，App 才退出 */
+window.onAppBack = () => {
+  const open = id => !$(id).hidden;
+  if(open('imgModal')) $('imgModal').hidden = true;
+  else if(open('dishSheet')) $('dishClose').click();
+  else if(open('citySheet')) $('cityClose').click();
+  else if(open('condSheet')) $('condDone').click();
+  else if(open('pplPop')) showPplPop(false);
+  else if(pageNow()==='drawPage'){
+    if(state.busy) return true;                              // 正在转：先不动，免得转到一半退出
+    if($('result').hidden) return false;
+    showResult(false);
+  }
+  else if(pageNow()==='fridgePage' && fridgeUI.pick && state.fridge.length){ fridgeUI.pick = false; renderFridgeInput(); window.scrollTo({top:0}); }
+  else document.querySelector('.tab[data-page="drawPage"]').click();
+  return true;
+};
 /* 只有图标的按钮：鼠标停上去显示它是干什么的 */
 document.addEventListener('mouseover', e=>{ const b = e.target.closest && e.target.closest('button[aria-label]:not([title])'); if(b) b.title = b.getAttribute('aria-label'); });
 
