@@ -18,11 +18,11 @@
 <style>
   /* ================= 配色：暖橙 + 奶油白（2026-12 改版） ================= */
   :root{
-    --orange:#ff7a3a; --orange-d:#f0562a; --orange-l:#ffe0c8; --orange-t:#fff0e4;
-    --cream:#fff8f0; --card:#ffffff; --brown:#3b2414; --muted:#8c6c52; --muted2:#946f52;
+    --orange:#ff7a3a; --orange-d:#c2410c; --orange-l:#ffe0c8; --orange-t:#fff0e4;
+    --cream:#fff8f0; --card:#ffffff; --brown:#3b2414; --muted:#6b4e39; --muted2:#6b4e39;
     --green:#2f9e57; --red:#e8503a; --yellow:#e09a10; --blue:#2468a0;
     --shadow:0 8px 20px rgba(90,45,10,.08); --shadow2:0 12px 28px rgba(90,45,10,.14);
-    --grad:linear-gradient(150deg,#ffa95e 0%,#ff7a3a 55%,#f0562a 100%);
+    --grad:linear-gradient(150deg,#d2510f 0%,#c2410c 60%,#a83208 100%);
     --ph:#f5ede4; --line:#f1e4d8; --tint:#fff2e6; --text2:#5b3a22; --navbg:rgba(255,255,255,.94); --page:#efe6da;
     --r-s:12px; --r-m:18px; --r-l:24px; --r-xl:32px;
     --sh-1:0 2px 8px rgba(90,45,10,.07); --sh-2:0 8px 22px rgba(90,45,10,.09); --sh-3:0 16px 36px rgba(90,45,10,.16);
@@ -48,14 +48,14 @@
 
   /* ---------- 页头 ---------- */
   .phd{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;padding:26px 2px 14px;position:relative}
-  .phd small{display:block;font-size:13px;color:var(--muted);letter-spacing:1px}
+  .phd small{display:block;font-size:14px;color:var(--muted);letter-spacing:1px}
   .phd h1,.phd h2{margin:0;font-size:28px;font-weight:700;line-height:1.2}
   h1{display:flex;align-items:center;gap:8px;font-size:30px !important;letter-spacing:1px}
   h1 .logo{width:38px;height:38px;flex:none}
   .wx{background:rgba(255,255,255,.8);border-radius:var(--r-m);padding:7px 12px;text-align:center;flex:none;
-    box-shadow:var(--sh-2);font-size:12px;color:var(--muted);line-height:1.3;border:none;cursor:pointer}
+    box-shadow:var(--sh-2);font-size:13px;color:var(--muted);line-height:1.3;border:none;cursor:pointer}
   .wx b{display:block;font-size:19px;color:var(--brown)}
-  .hchip{background:var(--card);border:none;border-radius:var(--r-s);padding:8px 12px;font-size:13px;color:var(--muted);flex:none;
+  .hchip{background:var(--card);border:none;border-radius:var(--r-s);padding:8px 12px;font-size:14px;color:var(--muted);flex:none;
     box-shadow:var(--sh-1);cursor:pointer;min-height:36px}
 
   /* ---------- 首页：橙色大卡片 + 转盘 ---------- */
@@ -79,13 +79,13 @@
   @keyframes breath{0%,100%{box-shadow:0 6px 16px rgba(120,40,0,.3)}50%{box-shadow:0 6px 26px rgba(255,255,255,.75)}}
   @media (prefers-reduced-motion:reduce){ .wheel{transition-duration:.8s} .hub{animation:none} }
   .conds{display:flex;flex-wrap:wrap;gap:7px;position:relative;z-index:1}
-  .glass{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);border-radius:var(--r-xl);padding:6px 11px;font-size:13px;font-weight:500;color:#fff;white-space:nowrap}
+  .glass{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);border-radius:var(--r-xl);padding:6px 11px;font-size:14px;font-weight:500;color:#fff;white-space:nowrap}
   button.glass{cursor:pointer}
   .glass.edit{background:var(--card);color:var(--orange-d);border-color:#fff}
 
   /* 小节标题 */
   .sec{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:22px 4px 10px}
-  .sec b{font-size:18px;font-weight:700} .sec span{font-size:13px;color:var(--muted2)}
+  .sec b{font-size:18px;font-weight:700} .sec span{font-size:14px;color:var(--muted2)}
   /* 今天的灵感：横向滑动的照片卡 */
   .ideas{display:flex;gap:12px;overflow-x:auto;margin:0 -18px;padding:2px 18px 10px;scroll-padding:0 18px;scroll-snap-type:x mandatory;scrollbar-width:none}
   .ideas::-webkit-scrollbar{display:none}
@@ -93,14 +93,14 @@
     border:none;padding:0;cursor:pointer;scroll-snap-align:start;background:var(--ph);text-align:left}
   .idea img{width:100%;height:100%;object-fit:cover;display:block}
   .idea div{position:absolute;inset:auto 0 0 0;padding:30px 10px 10px;background:linear-gradient(transparent,rgba(30,15,5,.78));color:#fff}
-  .idea small{font-size:12px;opacity:.88;display:block} .idea strong{font-size:15px}
+  .idea small{font-size:13px;opacity:.88;display:block} .idea strong{font-size:15px}
 
   /* ---------- 底部悬浮导航 ---------- */
   .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom));width:min(calc(100% - 28px),520px);height:66px;
     border-radius:var(--r-l);background:var(--navbg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
     box-shadow:var(--sh-3);display:flex;justify-content:space-around;align-items:center;z-index:8;padding:0 6px}
   .tab{border:none;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 12px;border-radius:var(--r-m);
-    font-size:12px;color:var(--muted);cursor:pointer;min-width:64px}
+    font-size:13px;color:var(--muted);cursor:pointer;min-width:64px}
   .tab i{font-style:normal;font-size:21px;filter:grayscale(1);opacity:.6;line-height:1.2}
   .tab.active{background:var(--orange-t);color:var(--orange-d);font-weight:700} .tab.active i{filter:none;opacity:1}
 
@@ -116,22 +116,22 @@
   @keyframes fade{from{opacity:0}to{opacity:1}}
   .row{margin:6px 0 14px}
   .morec{border-top:1px solid var(--line);margin-bottom:10px} .morec summary{display:flex;align-items:center;gap:8px;padding:14px 0;font-size:14px;font-weight:500;cursor:pointer;list-style:none}
-  .morec summary::-webkit-details-marker{display:none} .morec summary small{font-size:12px;font-weight:400;color:var(--muted);margin-left:auto} .morec .arr{color:var(--muted);transition:transform .2s} .morec[open] .arr{transform:rotate(90deg)}
-  .label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}
+  .morec summary::-webkit-details-marker{display:none} .morec summary small{font-size:13px;font-weight:400;color:var(--muted);margin-left:auto} .morec .arr{color:var(--muted);transition:transform .2s} .morec[open] .arr{transform:rotate(90deg)}
+  .label{display:block;font-size:14px;color:var(--muted);margin-bottom:7px}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chip{border:1.5px solid var(--orange-l);background:var(--card);color:var(--brown);border-radius:var(--r-xl);
     padding:8px 15px;font-size:15px;cursor:pointer;min-height:42px;transition:all .15s}
   .chip.active{background:var(--orange-d);border-color:var(--orange-d);color:#fff;font-weight:500}
-  .chip small{display:block;font-size:12px;font-weight:400;opacity:.85;line-height:1.2}
+  .chip small{display:block;font-size:13px;font-weight:400;opacity:.85;line-height:1.2}
   .chip.sm{padding:6px 12px;font-size:14px;min-height:36px}
-  .info{font-size:12px;color:var(--muted);background:var(--card);border-radius:var(--r-s);padding:9px 12px;margin-top:4px;line-height:1.6}
+  .info{font-size:13px;color:var(--muted);background:var(--card);border-radius:var(--r-s);padding:9px 12px;margin-top:4px;line-height:1.6}
 
   /* ---------- 通用按钮 ---------- */
   .btn{border:none;background:var(--orange-d);color:#fff;border-radius:var(--r-s);padding:8px 15px;font-size:14px;cursor:pointer;min-height:40px;font-weight:500}
   .btn.ghost{background:var(--card);color:var(--orange-d);border:1.5px solid var(--orange-l)}
   .btn:disabled{opacity:.65;cursor:default}
   .bigbtn{width:100%;height:52px;border:none;border-radius:var(--r-m);color:#fff;font-size:17px;font-weight:700;cursor:pointer;
-    background:linear-gradient(135deg,#ff9a4d,#f0562a);box-shadow:0 10px 20px rgba(240,86,42,.32)}
+    background:var(--grad);box-shadow:0 10px 20px rgba(240,86,42,.32)}
   .bigbtn:active{transform:scale(.98)} .bigbtn:disabled{opacity:.75}
   [hidden]{display:none !important}
   /* 线条图标：跟随文字颜色和大小 */
@@ -147,36 +147,36 @@
   .eatbar{margin:22px 0 8px;padding:16px;border-radius:var(--r-l);background:var(--card);box-shadow:var(--sh-2)}
   .eatbar .acts{margin:0}
   .eatbar .bigbtn.eat{background:#2f9e57;box-shadow:0 8px 18px rgba(47,158,87,.28)}
-  .eatbar small{display:block;text-align:center;color:var(--muted);font-size:12px;margin-top:10px}
+  .eatbar small{display:block;text-align:center;color:var(--muted);font-size:13px;margin-top:10px}
   @media (prefers-reduced-motion:reduce){.bigbtn.again .dice{animation:none}}
-  .clear{border:none;background:none;color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline}
-  .fr-sub{font-size:12px;color:var(--muted);margin:4px 2px}
+  .clear{border:none;background:none;color:var(--muted);font-size:14px;cursor:pointer;text-decoration:underline}
+  .fr-sub{font-size:13px;color:var(--muted);margin:4px 2px}
   .fr-sub.legend{margin:10px 2px 0;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px}
   .fr-sub.legend b{white-space:nowrap;font-weight:700}
-  .tipbub{position:relative;margin:12px 4px 0;padding:10px 12px;border-radius:var(--r-s);background:var(--brown);color:#fff;font-size:13px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+  .tipbub{position:relative;margin:12px 4px 0;padding:10px 12px;border-radius:var(--r-s);background:var(--brown);color:#fff;font-size:14px;display:flex;align-items:center;gap:8px;justify-content:space-between}
   .tipbub::before{content:"";position:absolute;top:-6px;left:34px;border:6px solid transparent;border-top:0;border-bottom-color:var(--brown)}
-  .tipbub button{flex:none;border:none;border-radius:var(--r-xl);background:rgba(255,255,255,.2);color:#fff;font-size:12px;padding:5px 10px;cursor:pointer}
-  .notes{font-size:12px;color:var(--muted);margin:8px 2px 0}
-  .whyrep{margin:12px 0 0;padding:12px 14px;border-radius:var(--r-m);background:#fff6e6;border:1.5px dashed #f5c98a;font-size:13px;line-height:1.6;color:#6b4a30}
+  .tipbub button{flex:none;border:none;border-radius:var(--r-xl);background:rgba(255,255,255,.2);color:#fff;font-size:13px;padding:5px 10px;cursor:pointer}
+  .notes{font-size:13px;color:var(--muted);margin:8px 2px 0}
+  .whyrep{margin:12px 0 0;padding:12px 14px;border-radius:var(--r-m);background:#fff6e6;border:1.5px dashed #f5c98a;font-size:14px;line-height:1.6;color:#6b4a30}
   .whyrep b{display:block;color:var(--brown);margin-bottom:2px}
   /* 选城市 */
   .citybox .fridge-input{margin-top:4px}
   .cityres{display:flex;flex-direction:column;gap:6px;margin-top:10px}
   .cityres button{display:flex;justify-content:space-between;align-items:center;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:var(--r-s);padding:11px 14px;font-size:15px;color:var(--brown);cursor:pointer}
-  .cityres button small{color:var(--muted);font-size:12px;margin-left:8px}
-  .cityhint{font-size:13px;color:var(--muted);margin:8px 2px 0;line-height:1.6}
+  .cityres button small{color:var(--muted);font-size:13px;margin-left:8px}
+  .cityhint{font-size:14px;color:var(--muted);margin:8px 2px 0;line-height:1.6}
   .notes div::before{content:"ⓘ ";}
   .sel{font-size:15px;padding:9px 12px;border:1.5px solid var(--orange-l);border-radius:var(--r-s);background:var(--card);color:var(--brown);width:100%}
   .fridge-input{display:flex;gap:8px}
   .fridge-input input{flex:1;min-width:0;font-size:16px;padding:10px 14px;border:1.5px solid var(--orange-l);border-radius:var(--r-s);outline:none;color:var(--brown);background:var(--card)}
   .fridge-input input:focus{border-color:var(--orange)}
   .pill{background:var(--card);color:var(--brown);border:1.5px solid var(--orange-l);border-radius:var(--r-xl);padding:4px 6px 4px 12px;font-size:14px;display:inline-flex;align-items:center;gap:4px}
-  .pill button{border:none;background:var(--ph);color:var(--brown);border-radius:50%;width:24px;height:24px;cursor:pointer;font-size:12px;line-height:1}
-  .empty{font-size:13px;color:var(--muted)}
+  .pill button{border:none;background:var(--ph);color:var(--brown);border-radius:50%;width:24px;height:24px;cursor:pointer;font-size:13px;line-height:1}
+  .empty{font-size:14px;color:var(--muted)}
   .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:rgba(60,36,20,.92);
     color:#fff;padding:10px 18px;border-radius:var(--r-xl);font-size:14px;opacity:0;transition:all .25s;pointer-events:none;z-index:30;max-width:86vw;text-align:center}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-  footer{text-align:center;font-size:12px;color:var(--muted);margin-top:28px;line-height:1.6}
+  footer{text-align:center;font-size:13px;color:var(--muted);margin-top:28px;line-height:1.6}
   .flip{animation:flipIn .55s cubic-bezier(.2,.8,.3,1.2) both}
   @keyframes flipIn{from{transform:perspective(900px) rotateY(80deg) scale(.92);opacity:0}to{transform:none;opacity:1}}
   .fadein{animation:fade .5s}
@@ -204,18 +204,18 @@
     display:flex;align-items:center;justify-content:center;font-size:17px;border:1px solid rgba(255,255,255,.4);cursor:pointer;padding:0}
   .rb.back{font-size:26px;line-height:1;padding-bottom:3px}
   .rtxt{position:absolute;left:22px;right:22px;bottom:46px;color:#fff;z-index:1}
-  .rtxt small{font-size:12px;letter-spacing:2px;opacity:.88}
+  .rtxt small{font-size:13px;letter-spacing:2px;opacity:.88}
   .rtxt h2{font-size:34px;font-weight:700;margin:0 0 8px;line-height:1.2;text-shadow:0 2px 10px rgba(0,0,0,.3)}
   .rpills{display:flex;flex-wrap:wrap;gap:6px}
-  .rpills .glass{font-size:12px;padding:4px 10px}
+  .rpills .glass{font-size:13px;padding:4px 10px}
   .rtxt .more{margin-top:10px;background:var(--card);color:var(--orange-d);border:none}
   .rhero .credit{position:absolute;right:10px;top:calc(66px + var(--sat,env(safe-area-inset-top)));z-index:2}
   .rsheet{position:relative;margin:-30px -18px 0;background:var(--cream);border-radius:var(--r-l) 30px 0 0;padding:20px 18px 0}
   .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-  .st{border-radius:var(--r-m);padding:10px 6px;text-align:center;font-size:12px}
+  .st{border-radius:var(--r-m);padding:10px 6px;text-align:center;font-size:13px}
   .st b{display:block;font-size:18px;font-weight:700;margin:1px 0;line-height:1.3}
   .st.o{background:var(--tint);color:#b5541c} .st.p{background:#ffeaf0;color:#b8385f} .st.g{background:#e7f6ea;color:#2f7d46}
-  .costline{font-size:12px;margin:8px 2px 0;color:var(--muted);text-align:center}
+  .costline{font-size:13px;margin:8px 2px 0;color:var(--muted);text-align:center}
   .costline .ok{color:var(--green);font-weight:500} .costline .over{color:#c2410c;font-weight:500}
   .headline{font-size:14px;color:var(--muted);margin:12px 2px 0;line-height:1.6}
   .acts{display:flex;gap:10px;margin:14px 0 4px}
@@ -229,7 +229,7 @@
   .pimg.none{display:flex;align-items:center;justify-content:center;font-size:40px;background:linear-gradient(135deg,#fff1e2,#ffe0c4)}
   .pimg.none.t-素{background:linear-gradient(135deg,#eef8f0,#d6f0dc)} .pimg.none.t-汤{background:linear-gradient(135deg,#eef6fd,#d6eaf8)}
   .pimg.none.t-荤素{background:linear-gradient(135deg,#fffaea,#fff0c2)} .pimg.none.t-饭面{background:linear-gradient(135deg,#f6f0ff,#e8dcff)}
-  .pb{padding:9px 11px 10px} .pb b{font-size:15px;display:block} .pb small{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+  .pb{padding:9px 11px 10px} .pb b{font-size:15px;display:block} .pb small{display:block;font-size:13px;color:var(--muted);margin-top:1px}
   .prow{display:flex;align-items:center;justify-content:space-between;margin-top:6px;gap:4px}
   .pacts{display:flex;gap:4px}
   .pa{width:36px;height:36px;border-radius:var(--r-s);border:1.5px solid var(--line);background:var(--card);font-size:15px;cursor:pointer;padding:0}
@@ -239,11 +239,11 @@
   .fold>summary{display:flex;align-items:center;gap:12px;padding:13px 15px;cursor:pointer;list-style:none}
   .fold>summary::-webkit-details-marker{display:none}
   .fold .bi{width:38px;height:38px;border-radius:var(--r-s);background:var(--tint);display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
-  .fold b{font-size:15px;display:block} .fold summary small{display:block;font-size:12px;color:var(--muted)}
+  .fold b{font-size:15px;display:block} .fold summary small{display:block;font-size:13px;color:var(--muted)}
   .fold .arr{margin-left:auto;color:#d0b8a4;font-size:22px;transition:transform .2s}
   .fold[open] .arr{transform:rotate(90deg)}
   .foldbody{padding:0 15px 14px}
-  .credit{max-width:80%;font-size:11px;line-height:1.3;color:#fff;background:rgba(40,25,15,.55);
+  .credit{max-width:80%;font-size:13px;line-height:1.3;color:#fff;background:rgba(40,25,15,.55);
     padding:2px 7px;border-radius:8px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
   /* ---------- 菜的详情卡（弹出面板里） ---------- */
@@ -256,9 +256,9 @@
   .pic.none.t-素{background:linear-gradient(135deg,#eef8f0,#d6f0dc)} .pic.none.t-汤{background:linear-gradient(135deg,#eef6fd,#d6eaf8)}
   .pic.none.t-荤素{background:linear-gradient(135deg,#fffaea,#fff0c2)} .pic.none.t-饭面{background:linear-gradient(135deg,#f6f0ff,#e8dcff)}
   .card h3{margin:0;font-size:24px;font-weight:700}
-  .en{font-size:12px;color:var(--muted)}
+  .en{font-size:13px;color:var(--muted)}
   .tags{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 6px}
-  .tag{font-size:12px;padding:2px 8px;border-radius:var(--r-xl);background:var(--ph);color:var(--text2);font-weight:500;white-space:nowrap}
+  .tag{font-size:13px;padding:2px 8px;border-radius:var(--r-xl);background:var(--ph);color:var(--text2);font-weight:500;white-space:nowrap}
   .tag.荤{background:#ffe0d6;color:#c2410c}.tag.素{background:#e3f4e6;color:#2f7d46}
   .tag.汤{background:#e2f0fb;color:#2468a0}.tag.荤素{background:#fff1c7;color:#9a6a00}
   .tag.大菜{background:var(--red);color:#fff}.tag.辣{background:#ffd9d3;color:#c62828}
@@ -271,29 +271,29 @@
   .ing li{padding:7px 0;border-bottom:1px dashed var(--line)} .ing li:last-child{border:none}
   .ing b{color:var(--orange-d)}
   .ing li.have b{color:var(--green)} .ing li.miss{color:#b0563a}
-  .ing .k{font-size:12px;font-weight:500;margin-right:4px} .ing small{color:#b0563a;font-size:12px}
-  .season{font-size:11px;background:var(--green);color:#fff;border-radius:6px;padding:0 5px;margin-left:4px;vertical-align:1px}
-  .spice{font-size:12px;color:var(--muted);margin-top:8px}
-  .meta{font-size:13px;margin-top:6px;color:var(--text2)}
+  .ing .k{font-size:13px;font-weight:500;margin-right:4px} .ing small{color:#b0563a;font-size:13px}
+  .season{font-size:13px;background:var(--green);color:#fff;border-radius:6px;padding:0 5px;margin-left:4px;vertical-align:1px}
+  .spice{font-size:13px;color:var(--muted);margin-top:8px}
+  .meta{font-size:14px;margin-top:6px;color:var(--text2)}
   .steps{margin-top:12px;background:var(--card);border-radius:var(--r-m);padding:4px 14px}
   .steps summary{cursor:pointer;list-style:none;font-size:15px;font-weight:500;color:var(--orange-d);padding:9px 0}
   .steps summary::-webkit-details-marker{display:none}
   .steps ol{margin:2px 0 10px;padding-left:20px;font-size:15px} .steps li{margin:7px 0}
-  .skip{font-size:12px;color:#b0563a}
+  .skip{font-size:13px;color:#b0563a}
   .badges{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 0}
-  .badge{font-size:12px;border-radius:var(--r-xl);padding:2px 8px;font-weight:500;white-space:nowrap}
+  .badge{font-size:13px;border-radius:var(--r-xl);padding:2px 8px;font-weight:500;white-space:nowrap}
   .badge.use{background:#fff1c7;color:#9a6a00} .badge.free{background:#e3f4e6;color:#2f7d46}
   .badge.buy{background:#fff3d6;color:#a5650a} .badge.hurry{background:#ffe0e0;color:#c62828}
 
   /* ---------- 购物清单 ---------- */
   .costbox{background:var(--tint);border-radius:var(--r-s);padding:8px 10px;margin-bottom:6px;font-size:14px}
   .costbox b{color:var(--orange-d);font-size:16px}
-  .group-title{font-size:13px;font-weight:500;color:var(--orange-d);margin:12px 0 2px}
+  .group-title{font-size:14px;font-weight:500;color:var(--orange-d);margin:12px 0 2px}
   .shop label{display:flex;align-items:center;gap:10px;padding:8px 2px;font-size:15px;cursor:pointer;border-bottom:1px solid var(--line)}
   .shop input{width:20px;height:20px;accent-color:var(--orange-d);flex:none}
   .shop label.done span{text-decoration:line-through;color:#c4b5a8}
-  .shop .from{font-size:12px;color:var(--muted);margin-left:auto;text-align:right}
-  .staples{font-size:13px;color:var(--muted);background:var(--ph);border-radius:var(--r-s);padding:8px 10px;margin-top:10px}
+  .shop .from{font-size:13px;color:var(--muted);margin-left:auto;text-align:right}
+  .staples{font-size:14px;color:var(--muted);background:var(--ph);border-radius:var(--r-s);padding:8px 10px;margin-top:10px}
   .have-list{font-size:14px;color:#2f7d46;background:#eef8f0;border-radius:var(--r-s);padding:8px 10px;margin-top:10px}
   .plan ol{padding-left:22px;margin:6px 0} .plan li{margin:7px 0;font-size:15px}
   .total{font-size:15px;font-weight:700;color:var(--orange-d)}
@@ -302,9 +302,9 @@
   .card-o{border-radius:var(--r-l);color:#fff;background:var(--grad);box-shadow:0 14px 28px rgba(240,86,42,.28);position:relative;overflow:hidden}
   .card-o::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.12);right:-60px;top:-70px;pointer-events:none}
   .sum{padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-  .sum>div{position:relative;z-index:1} .sum small{font-size:12px;opacity:.88;display:block}
+  .sum>div{position:relative;z-index:1} .sum small{font-size:13px;opacity:.88;display:block}
   .sum b{font-size:26px;font-weight:700;display:block;line-height:1.25}
-  .sum .sbtn{background:var(--card);color:var(--orange-d);font-weight:500;font-size:13px;border-radius:var(--r-s);padding:9px 12px;border:none;cursor:pointer;position:relative;z-index:1;flex:none}
+  .sum .sbtn{background:var(--card);color:var(--orange-d);font-weight:500;font-size:14px;border-radius:var(--r-s);padding:9px 12px;border:none;cursor:pointer;position:relative;z-index:1;flex:none}
   .wsetup{padding:18px}
   .wsetup .chips{margin:10px 0 14px;position:relative;z-index:1}
   .wsetup .chip{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.4);color:#fff}
@@ -314,7 +314,7 @@
   .tl::before{content:"";position:absolute;left:21px;top:14px;bottom:14px;width:2px;background:repeating-linear-gradient(var(--line) 0 5px,transparent 5px 10px)}
   .wday{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;position:relative}
   .dot{width:44px;height:44px;border-radius:50%;background:var(--card);border:2px solid #f7d3b5;display:flex;flex-direction:column;align-items:center;justify-content:center;
-    font-size:11px;color:var(--muted);flex:none;z-index:1;line-height:1.15;margin-top:7px}
+    font-size:13px;color:var(--muted);flex:none;z-index:1;line-height:1.15;margin-top:7px}
   .dot b{font-size:15px;color:var(--brown)}
   .dot.today{background:var(--orange-d);border-color:var(--orange-d);color:#ffe3cc} .dot.today b{color:#fff}
   .dot.we{border-color:#ffb08a}
@@ -324,75 +324,75 @@
   .wcard>summary::-webkit-details-marker{display:none}
   .wth{width:56px;height:56px;border-radius:var(--r-s);object-fit:cover;flex:none;background:var(--ph);display:flex;align-items:center;justify-content:center;font-size:26px}
   .wcard .wn{min-width:0;flex:1} .wcard .wn b{font-size:15px;display:block}
-  .wcard .wn small{display:block;font-size:12px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wcard .wn small{display:block;font-size:13px;color:var(--muted);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .wcard .pr{font-size:14px;font-weight:500;color:#e0561f;padding-right:6px;text-align:right;flex:none}
-  .wcard .pr small{display:block;font-size:11px;font-weight:400;color:var(--muted)}
+  .wcard .pr small{display:block;font-size:13px;font-weight:400;color:var(--muted)}
   .wbody{padding:0 12px 12px;border-top:1px dashed var(--line)}
   .wdish{padding:8px 0;border-bottom:1px dashed var(--line);display:flex;gap:8px;align-items:center;cursor:pointer}
   .wdish:last-of-type{border-bottom:none}
   .wdish img,.wdish .wth{width:38px;height:38px;border-radius:var(--r-s);font-size:18px}
-  .wdish b{font-size:14px} .wdish small{display:block;font-size:12px;color:var(--muted)}
-  .wbar{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--muted);gap:8px}
+  .wdish b{font-size:14px} .wdish small{display:block;font-size:13px;color:var(--muted)}
+  .wbar{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:var(--muted);gap:8px}
 
   /* ---------- 清冰箱：食材宫格 ---------- */
   .search{background:var(--card);border-radius:var(--r-m);padding:6px 6px 6px 14px;box-shadow:var(--sh-1);display:flex;align-items:center;gap:8px}
   .search input{flex:1;min-width:0;border:none;outline:none;font-size:16px;padding:8px 0;background:none;color:var(--brown)}
   .search .plus{width:38px;height:38px;border-radius:var(--r-s);background:var(--orange-d);color:#fff;border:none;font-size:22px;font-weight:700;cursor:pointer;flex:none}
   .fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;margin-top:16px}
-  .fi{text-align:center;font-size:12px;font-weight:500;position:relative;min-width:0}
+  .fi{text-align:center;font-size:13px;font-weight:500;position:relative;min-width:0}
   .ring{width:62px;height:62px;border-radius:50%;margin:0 auto 4px;display:flex;align-items:center;justify-content:center;font-size:27px;position:relative;
     background:var(--card);border:none;cursor:pointer;padding:0;box-shadow:var(--sh-1)}
   .ring::before{content:"";position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0);
     -webkit-mask:radial-gradient(circle,transparent 30px,#000 31px);mask:radial-gradient(circle,transparent 30px,#000 31px)}
   .fi .nm{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .fi small{display:block;font-size:11px;font-weight:500;color:var(--c)}
+  .fi small{display:block;font-size:13px;font-weight:500;color:var(--c)}
   .fi .del{position:absolute;top:-4px;right:calc(50% - 38px);width:20px;height:20px;border-radius:50%;border:none;background:var(--card);color:var(--muted);
-    font-size:11px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.12);padding:0;z-index:1}
+    font-size:13px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.12);padding:0;z-index:1}
   .fempty{text-align:center;color:var(--muted);font-size:14px;padding:26px 10px;background:var(--card);border-radius:var(--r-m);margin-top:14px}
   .fempty span{font-size:40px;display:block}
   .quick{margin-top:14px}
-  .quick .chips{gap:6px} .quick .chip{padding:5px 11px;font-size:13px;min-height:34px}
-  .qlabel{font-size:12px;color:var(--muted);margin:10px 0 6px}
+  .quick .chips{gap:6px} .quick .chip{padding:5px 11px;font-size:14px;min-height:34px}
+  .qlabel{font-size:13px;color:var(--muted);margin:10px 0 6px}
   .rec{display:flex;gap:11px;align-items:center;padding:9px;margin-bottom:10px;background:var(--card);border-radius:var(--r-m);box-shadow:var(--sh-2);cursor:pointer}
   .rec .wth{width:64px;height:64px;border-radius:var(--r-s)}
   .rec .rn{min-width:0;flex:1} .rec b{font-size:15px}
-  .rec small{display:block;font-size:12px;color:var(--muted);margin:1px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rec small{display:block;font-size:13px;color:var(--muted);margin:1px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .rec .go{width:32px;height:32px;border-radius:50%;background:var(--orange-t);color:var(--orange-d);display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
   .combo{padding:16px 18px;margin-top:6px}
   .combo h3{margin:0 0 4px;font-size:17px;position:relative;z-index:1} .combo>*{position:relative;z-index:1}
   .combo .cl{display:flex;gap:8px;margin:10px 0 8px;overflow-x:auto}
-  .combo .ci{background:var(--card);color:var(--brown);border-radius:var(--r-s);padding:5px 10px 5px 5px;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;flex:none;cursor:pointer;border:none}
+  .combo .ci{background:var(--card);color:var(--brown);border-radius:var(--r-s);padding:5px 10px 5px 5px;display:flex;align-items:center;gap:7px;font-size:14px;font-weight:500;flex:none;cursor:pointer;border:none}
   .combo .ci .wth{width:32px;height:32px;border-radius:var(--r-s);font-size:16px}
-  .combo .cn{font-size:12px;opacity:.92}
+  .combo .cn{font-size:13px;opacity:.92}
 
   /* ---------- 我的：数据仪表盘 ---------- */
   .me{display:flex;align-items:center;gap:12px;padding:26px 2px 14px;position:relative}
   .av{width:56px;height:56px;border-radius:var(--r-m);background:var(--grad);color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 6px 14px rgba(240,86,42,.3)}
-  .me b{font-size:22px;font-weight:700} .me small{display:block;font-size:12px;color:var(--muted)}
+  .me b{font-size:22px;font-weight:700} .me small{display:block;font-size:13px;color:var(--muted)}
   .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:16px 8px}
-  .kpi div{text-align:center;position:relative;z-index:1} .kpi b{font-size:24px;font-weight:700;display:block;line-height:1.3} .kpi small{font-size:12px;opacity:.9}
+  .kpi div{text-align:center;position:relative;z-index:1} .kpi b{font-size:24px;font-weight:700;display:block;line-height:1.3} .kpi small{font-size:13px;opacity:.9}
   .two{display:grid;grid-template-columns:140px 1fr;gap:10px;margin-top:12px}
   .box{background:var(--card);border-radius:var(--r-m);box-shadow:var(--sh-2);padding:12px 14px}
-  .box h4{margin:0 0 8px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+  .box h4{margin:0 0 8px;font-size:14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
   .dn{width:88px;height:88px;border-radius:50%;margin:4px auto 10px;display:flex;align-items:center;justify-content:center}
-  .dn span{width:58px;height:58px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;color:var(--muted);line-height:1.2}
+  .dn span{width:58px;height:58px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;color:var(--muted);line-height:1.2}
   .dn b{font-size:16px;color:var(--brown)}
-  .box .lg{font-size:11px;color:var(--muted);display:grid;grid-template-columns:1fr 1fr;gap:2px 4px}
+  .box .lg{font-size:13px;color:var(--muted);display:grid;grid-template-columns:1fr;gap:2px;justify-content:center;padding-left:14px}
   .box .lg i{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:3px}
   .hm{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-  .hm .h{font-size:10px;color:var(--muted);text-align:center}
-  .cal{border:none;border-radius:5px;aspect-ratio:1/1;padding:0;cursor:pointer;background:var(--ph);font-size:10px;color:transparent}
+  .hm .h{font-size:12px;color:var(--muted);text-align:center}
+  .cal{border:none;border-radius:5px;aspect-ratio:1/1;padding:0;cursor:pointer;background:var(--ph);font-size:12px;color:transparent}
   .cal.lv1{background:#ffd9b8} .cal.lv2{background:#ffa866} .cal.lv3{background:#f0562a}
   .cal.today{outline:2px solid var(--brown)} .cal.sel{outline:2px solid var(--blue);color:#fff}
-  .streak{font-size:12px;color:var(--muted);margin-top:8px}
-  .caldetail{font-size:13px;background:var(--tint);border-radius:var(--r-s);padding:8px 10px;margin-top:8px}
+  .streak{font-size:13px;color:var(--muted);margin-top:8px}
+  .caldetail{font-size:14px;background:var(--tint);border-radius:var(--r-s);padding:8px 10px;margin-top:8px}
   .tr{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
   .tr:last-child{border:none}
-  .tr .n{width:22px;height:22px;border-radius:7px;background:var(--orange-t);color:var(--orange-d);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
+  .tr .n{width:22px;height:22px;border-radius:7px;background:var(--orange-t);color:var(--orange-d);font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}
   .tr .n.g{background:var(--orange-d);color:#fff}
   .tr .wth{width:34px;height:34px;border-radius:var(--r-s);font-size:16px}
   .tr .c{margin-left:auto;font-weight:500;color:#e0561f;white-space:nowrap}
-  .tips{margin:2px 0 0;padding-left:18px;font-size:13px} .tips li{margin:4px 0}
+  .tips{margin:2px 0 0;padding-left:18px;font-size:14px} .tips li{margin:4px 0}
   .ftags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
   .hist-row{font-size:14px;padding:6px 0;border-bottom:1px dashed var(--line)} .hist-row:last-child{border:none}
   .hist-row span{display:inline-block;min-width:3.2em;color:var(--muted)}
@@ -405,7 +405,7 @@
   .modal-box{background:var(--card);border-radius:var(--r-m);padding:12px;max-width:420px;width:100%;max-height:92vh;display:flex;flex-direction:column;gap:8px}
   .modal-box .img-scroll{overflow:auto;min-height:0;flex:1;border-radius:var(--r-s)}
   .modal-box img{width:100%;display:block}
-  .modal-box .hint{font-size:13px;color:var(--muted);text-align:center}
+  .modal-box .hint{font-size:14px;color:var(--muted);text-align:center}
   .modal-box .actions{display:flex;gap:8px} .modal-box .actions .btn{flex:1}
   .modal-box a.btn{text-align:center;text-decoration:none;line-height:24px}
   @media (max-width:360px){ .fgrid{grid-template-columns:repeat(3,1fr)} .two{grid-template-columns:1fr} h1{font-size:26px !important} }
@@ -434,17 +434,17 @@
   .seg{display:flex;gap:4px;padding:4px;border-radius:16px;background:var(--cream)}
   .seg button{flex:1;border:none;background:none;border-radius:12px;padding:9px 0;font-size:15px;font-weight:500;color:var(--muted);cursor:pointer;min-height:40px;
     transition:background .2s var(--ease),color .2s,box-shadow .2s}
-  .seg button small{font-size:11px;font-weight:400;margin-left:1px}
+  .seg button small{font-size:13px;font-weight:400;margin-left:1px}
   .seg button.on{background:var(--card);color:var(--orange-d);box-shadow:0 2px 8px rgba(80,40,10,.1)}
   /* 人数小胶囊（在声音按钮左边）和它的弹出框 */
   .pplbtn{position:absolute;top:14px;right:58px;z-index:3;height:36px;padding:0 12px;border-radius:999px;border:none;background:var(--cream);color:var(--text2);
-    font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:3px}
-  .pplbtn .i{width:15px;height:15px} .pplbtn b{color:var(--brown);font-size:15px} .pplbtn .caret{font-size:10px;opacity:.7}
+    font-size:14px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:3px}
+  .pplbtn .i{width:15px;height:15px} .pplbtn b{color:var(--brown);font-size:15px} .pplbtn .caret{font-size:12px;opacity:.7}
   .pplpop{position:absolute;top:56px;right:14px;left:14px;z-index:4;background:var(--card);border-radius:18px;padding:6px;box-shadow:0 12px 30px rgba(80,40,10,.22)}
   .pplpop .seg{background:var(--cream)}
   /* 口味：一排五个，选中变橙色 */
   .hflav{display:flex;gap:6px;position:relative;z-index:1}
-  .hflav button{flex:1 1 0;min-width:0;border:none;border-radius:14px;background:var(--cream);color:var(--text2);padding:8px 0 7px;font-size:13px;font-weight:500;cursor:pointer;
+  .hflav button{flex:1 1 0;min-width:0;border:none;border-radius:14px;background:var(--cream);color:var(--text2);padding:8px 0 7px;font-size:14px;font-weight:500;cursor:pointer;
     display:flex;flex-direction:column;align-items:center;gap:3px;min-height:56px;transition:background .2s var(--ease),color .2s,transform .15s}
   .hflav button:active{transform:scale(.95)}
   /* 口味图标：扁平双色，选中变成白色 */
@@ -462,14 +462,14 @@
   .hpref button:active{transform:scale(.97)}
   .hpref .pi{width:22px;height:22px;flex:none} .hpref .ok{width:16px;height:16px;flex:none;margin-left:auto;opacity:0}
   .hpref span{display:flex;flex-direction:column;line-height:1.25;min-width:0}
-  .hpref b{font-size:14px;font-weight:700;color:var(--brown)} .hpref small{font-size:11px;font-weight:400;color:var(--muted)}
+  .hpref b{font-size:14px;font-weight:700;color:var(--brown)} .hpref small{font-size:13px;font-weight:400;color:var(--muted)}
   .hpref .p-season .pi{color:#4d7a12} .hpref .p-light .pi{color:#1f7a6b}
   .hpref .p-season.on{background:#eaf6d8;border-color:#5f9418;color:#3d6410} .hpref .p-season.on b,.hpref .p-season.on small{color:#3d6410}
   .hpref .p-light.on{background:#d9f2ee;border-color:#2b9a87;color:#17665a} .hpref .p-light.on b,.hpref .p-light.on small{color:#17665a}
   .hpref button.on .ok{opacity:1}
   /* 右上角第二行：预算 · 忌口（设过的话直接显示设了什么） */
   .conds{position:absolute;top:56px;right:14px;z-index:2}
-  .cond{display:block;height:30px;padding:0 11px;border-radius:999px;border:none;background:var(--cream);color:var(--text2);font-size:12px;font-weight:500;white-space:nowrap;cursor:pointer}
+  .cond{display:block;height:30px;padding:0 11px;border-radius:999px;border:none;background:var(--cream);color:var(--text2);font-size:13px;font-weight:500;white-space:nowrap;cursor:pointer}
   .cond.set{background:var(--tint);color:var(--orange-d)}
   .sec b{font-size:18px} .sec span{color:var(--muted);font-weight:400}
   /* 灵感：上图下字 */
@@ -478,11 +478,11 @@
   .idea img{height:86px;flex:none;background-color:var(--dc,var(--ph))}
   .idea div{position:static;background:none;color:var(--brown);padding:9px 12px 11px}
   .idea strong{font-size:15px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .idea small{font-size:12px;color:var(--muted);opacity:1;margin-top:1px}
+  .idea small{font-size:13px;color:var(--muted);opacity:1;margin-top:1px}
   .ideas .idea{background-color:var(--card)}   /* 卡片底色跟主题（白色），照片主色只铺在图片上 */
   /* 底部导航：白色悬浮条，当前项橙色实心 */
   .nav{background:var(--navbg);border-radius:24px;height:64px;box-shadow:var(--sh-3)}
-  .tab{font-size:11px;padding:6px 14px;border-radius:16px;min-width:62px}
+  .tab{font-size:13px;padding:6px 14px;border-radius:16px;min-width:62px}
   .tab.active{background:var(--orange-d);color:#fff}
   .tab .i.lg{width:1.4em;height:1.4em}
   body.res .nav{display:none}
@@ -502,12 +502,12 @@
     background-image:radial-gradient(rgba(255,255,255,.38) 1.7px,transparent 2.2px),radial-gradient(rgba(255,255,255,.22) 1.7px,transparent 2.2px);
     background-size:22px 22px;background-position:0 0,11px 11px}
   .rphoto .plate{width:104px;height:104px;font-size:52px}
-  .rbadge{position:absolute;left:14px;top:14px;background:#fff;color:var(--orange-d);font-size:12px;font-weight:500;padding:4px 10px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+  .rbadge{position:absolute;left:14px;top:14px;background:#fff;color:var(--orange-d);font-size:13px;font-weight:500;padding:4px 10px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
   .rphoto .credit{position:absolute;right:10px;bottom:10px;top:auto}
   .rtxt{position:static;color:var(--brown);padding:14px 4px 0}
   .rtxt h2{font-size:30px;margin:0;text-shadow:none;line-height:1.25}
-  .rtxt p{margin:3px 0 0;font-size:13px;color:var(--muted)}
-  .rtxt .more{margin-top:10px;border:none;background:var(--tint);color:var(--orange-d);font-size:13px;font-weight:500;padding:7px 12px;border-radius:999px;cursor:pointer}
+  .rtxt p{margin:3px 0 0;font-size:14px;color:var(--muted)}
+  .rtxt .more{margin-top:10px;border:none;background:var(--tint);color:var(--orange-d);font-size:14px;font-weight:500;padding:7px 12px;border-radius:999px;cursor:pointer}
   .rtxt .more .i{width:14px;height:14px;vertical-align:-.15em}
   .rsheet{margin:14px 0 0;padding:0;background:none;border-radius:0}
   .stats{gap:8px}
@@ -522,10 +522,10 @@
   .pair.one .pa{width:36px;height:36px}
   /* 一周示例 */
   .demo{pointer-events:none;opacity:.78} .demo .tl{margin-top:0} .dsum{display:flex;gap:10px;align-items:center;padding:8px}
-  .dshop{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:20px;box-shadow:var(--sh-1);padding:13px 16px} .dshop>.i{width:22px;height:22px;color:var(--orange-d)} .dshop b{display:block;font-size:15px} .dshop small{font-size:12px;color:var(--muted)}
+  .dshop{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:20px;box-shadow:var(--sh-1);padding:13px 16px} .dshop>.i{width:22px;height:22px;color:var(--orange-d)} .dshop b{display:block;font-size:15px} .dshop small{font-size:13px;color:var(--muted)}
   /* 我的：第一次用 */
   .first{padding:20px 18px 18px} .first>b{font-size:18px;font-weight:700} .first ol{list-style:none;margin:14px 0 18px;padding:0;display:grid;gap:12px} .first li{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--text2)}
-  .first li i{font-style:normal;font-weight:700;font-size:13px;width:26px;height:26px;border-radius:50%;background:var(--tint);color:var(--orange-d);display:flex;align-items:center;justify-content:center;flex:none}
+  .first li i{font-style:normal;font-weight:700;font-size:14px;width:26px;height:26px;border-radius:50%;background:var(--tint);color:var(--orange-d);display:flex;align-items:center;justify-content:center;flex:none}
   .pb small{margin-top:0}
   .pa{width:32px;height:32px;border-radius:10px;border:none;background:var(--cream)}
   .pa .i{width:16px;height:16px}
@@ -534,7 +534,7 @@
   .sharebtn{flex:1;height:46px;border:none;border-radius:16px;background:var(--card);color:var(--brown);font-size:14px;font-weight:500;cursor:pointer;box-shadow:var(--sh-1);
     display:flex;align-items:center;justify-content:center;gap:6px}
   .sharebtn .i{color:var(--muted);width:18px;height:18px}
-  .eatnote{text-align:center;font-size:12px;color:var(--muted);margin:14px 0 0}
+  .eatnote{text-align:center;font-size:13px;color:var(--muted);margin:14px 0 0}
   .eathint{display:none !important}
   #result{padding-bottom:70px}
   .actbar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:560px;z-index:9;display:flex;gap:10px;
@@ -542,7 +542,7 @@
   .actbar button{height:54px;border:none;border-radius:18px;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .15s var(--ease)}
   .actbar button:active{transform:scale(.97)}
   .actbar .again{width:118px;flex:none;background:var(--tint);color:var(--orange-d)}
-  .actbar .eat{flex:1;color:#fff;background:linear-gradient(135deg,#ff9a4d,#f0562a);box-shadow:0 8px 18px rgba(240,86,42,.3)}
+  .actbar .eat{flex:1;color:#fff;background:var(--grad);box-shadow:0 8px 18px rgba(240,86,42,.3)}
   .actbar .eat:disabled{background:#2f9e57;box-shadow:none;opacity:1}
   .actbar .i{width:20px;height:20px}
   #result:not([hidden]) .rphoto>img{animation:heroin 1.1s var(--ease)}
@@ -578,11 +578,11 @@
   .tipsl{list-style:none;counter-reset:tp;margin:0;padding:0}
   .tipsl li{counter-increment:tp;position:relative;padding:8px 0 8px 30px;font-size:14px;line-height:1.6;border-bottom:1px dashed var(--line)}
   .tipsl li:last-child{border-bottom:none}
-  .tipsl li::before{content:counter(tp);position:absolute;left:0;top:9px;width:20px;height:20px;border-radius:50%;background:var(--tint);color:var(--orange-d);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .tipsl li::before{content:counter(tp);position:absolute;left:0;top:9px;width:20px;height:20px;border-radius:50%;background:var(--tint);color:var(--orange-d);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
   .tipsl b{display:block;color:var(--brown);font-size:14px}
   .tipsl span{color:var(--text2)}
-  .mnote{margin-top:8px;font-size:13px;line-height:1.6;color:var(--muted);background:var(--cream);border-radius:12px;padding:8px 10px}
-  .mnote b{display:block;color:var(--text2);font-size:13px}
+  .mnote{margin-top:8px;font-size:14px;line-height:1.6;color:var(--muted);background:var(--cream);border-radius:12px;padding:8px 10px}
+  .mnote b{display:block;color:var(--text2);font-size:14px}
 
   /* ================= 结果页：照片铺满顶部 + 和首页一样的浅色卡片 =================
    * 主菜照片铺满顶部，菜名压在照片上；下面是一张浅色圆角面板盖在照片上，配色和首页一致 */
@@ -598,7 +598,7 @@
   #result .rb.on{color:#ff4d6d}
   #result .rtxt{position:absolute;z-index:2;left:22px;right:22px;bottom:46px;padding:0;color:#fff;pointer-events:none}
   #result .rtxt .more{pointer-events:auto}
-  #result .kick{display:block;font-size:12px;letter-spacing:2px;color:#ffe3cc;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.7),0 0 10px rgba(0,0,0,.5)}
+  #result .kick{display:block;font-size:13px;letter-spacing:2px;color:#ffe3cc;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.7),0 0 10px rgba(0,0,0,.5)}
   #result .rtxt h2{font-size:36px;line-height:1.15;margin:2px 0 4px;text-shadow:0 2px 14px rgba(0,0,0,.35)}
   #result .rtxt p{color:rgba(255,255,255,.85)}
   #result .rtxt .more{background:#fff;color:var(--orange-d);border:none}
@@ -623,14 +623,14 @@
   .updbtn{width:100%;margin-top:10px;padding:12px;border:0;border-radius:var(--r-m);background:var(--orange,#ff7a3a);color:#fff;font:inherit;font-weight:500;cursor:pointer}
   .updbtn:disabled{opacity:.6}
   .updnew{margin-top:10px;padding:10px 12px;border-radius:14px;background:#fff4ec;color:#b4521c}
-  .updnew p{margin:4px 0 0;font-size:13px;color:inherit} .updnew small{display:block;margin-top:4px;font-size:12px;opacity:.8}
+  .updnew p{margin:4px 0 0;font-size:14px;color:inherit} .updnew small{display:block;margin-top:4px;font-size:13px;opacity:.8}
   .updmsg{margin-top:8px}
   .tab.dot{position:relative} .tab.dot::after{content:"";position:absolute;top:6px;right:calc(50% - 16px);width:8px;height:8px;border-radius:50%;background:#e5484d}
   #pageUpd{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:8px;padding:10px 10px 10px 16px;
     border-radius:16px;background:#2b2320;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px}
   #pageUpd span{flex:1} #pageUpd button{border:0;border-radius:10px;padding:7px 12px;background:var(--orange,#ff7a3a);color:#fff;font:inherit;font-weight:500}
   #pageUpd button.x{background:none;padding:6px;color:rgba(255,255,255,.7)} #pageUpd .i{width:18px;height:18px}
-  .dycap{text-align:center;font-size:12px;color:var(--muted,#8a7f78);margin:6px 0 2px}
+  .dycap{text-align:center;font-size:13px;color:var(--muted,#8a7f78);margin:6px 0 2px}
   .dyvid.on{aspect-ratio:auto;height:calc(min(100vw - 72px, 300px) * 16 / 9 + 48px)}
   .dyvid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
   .dyload{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#111;color:#fff;font-size:14px;pointer-events:none}
@@ -640,11 +640,11 @@
   .dyplay i{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;backdrop-filter:blur(6px)}
   .dyplay i .i{width:30px;height:30px;color:#fff;margin-left:4px}
   .dyplay span{position:relative} .dyplay b{display:block;font-size:16px}
-  .dyplay small{display:block;font-size:12px;opacity:.85;margin-top:2px}
+  .dyplay small{display:block;font-size:13px;opacity:.85;margin-top:2px}
   .dyplay:active i{transform:translate(-50%,-50%) scale(.92)}
   .dybtn>.i{width:28px;height:28px;flex:none;color:#fe2c55;filter:drop-shadow(2px 0 0 #25f4ee)}
   .dybtn span{flex:1;min-width:0} .dybtn b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .dybtn small{display:block;font-size:12px;color:rgba(255,255,255,.65)}
+  .dybtn small{display:block;font-size:13px;color:rgba(255,255,255,.65)}
   .dybtn em{font-style:normal;font-size:22px;color:rgba(255,255,255,.6)}
   .mbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px} .mbtns .more{margin-top:0}
   #result .rtxt .more.dy{background:#161823;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:4px;pointer-events:auto}
@@ -714,7 +714,7 @@
   /* ===== 深色模式：跟随系统 ===== */
   @media (prefers-color-scheme:dark){
     :root{
-      --cream:#17120f; --card:#241c17; --brown:#f4e8dc; --muted:#b39b86; --muted2:#b39b86; --text2:#e3d2c2;
+      --cream:#17120f; --card:#241c17; --brown:#f4e8dc; --muted:#cbb6a2; --muted2:#cbb6a2; --orange-d:#ff8f5e; --text2:#e3d2c2;
       --orange-l:#4a3324; --orange-t:#3a2618; --ph:#2f2520; --line:#3a2e26; --tint:#33241a; --page:#0f0b09;
       --navbg:rgba(36,28,23,.92);
       --sh-1:0 2px 8px rgba(0,0,0,.35); --sh-2:0 8px 22px rgba(0,0,0,.4); --sh-3:0 16px 36px rgba(0,0,0,.55);
@@ -771,7 +771,7 @@
   .rflav .on{color:var(--orange-d);font-weight:700} .rflav .on span{box-shadow:inset 0 0 0 2.5px var(--go)}
   .rpref{flex:none;display:flex;gap:12px;margin-top:clamp(10px,2vh,18px)}
   .rpref button{flex:1;height:48px;border:none;border-radius:24px;background:var(--disc);color:var(--brown);display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:500;cursor:pointer;transition:background .2s,color .2s} .rpref .i{width:20px;height:20px;color:#2f9e57} .rpref .on{background:var(--sel);color:#fff;font-weight:700} .rpref .on .i{color:#fff}
-  .nav .tab.active{background:none;color:var(--orange-d);box-shadow:none} #home .sec{margin-top:22px} .wxl{border:none;background:none;padding:10px 0;margin:-10px 0;font-size:13px;color:var(--muted);cursor:pointer}
+  .nav .tab.active{background:none;color:var(--orange-d);box-shadow:none} #home .sec{margin-top:22px} .wxl{border:none;background:none;padding:10px 0;margin:-10px 0;font-size:14px;color:var(--muted);cursor:pointer}
   .sndme{margin-left:auto;width:44px;height:44px;flex:none;border:none;border-radius:50%;background:var(--disc);color:var(--muted);display:grid;place-items:center;cursor:pointer}
   /* 停下后：中间的圆照片放大，接上结果页的大图 */
   .veil{position:fixed;inset:0;z-index:20;background:var(--g,#1d1a14);pointer-events:none} .grow{position:fixed;top:0;z-index:21;pointer-events:none} .grow img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none}
@@ -792,7 +792,7 @@
   /* 冰箱里的：外圈是新鲜度；只有快坏的才写字 */
   .fzmine .d{position:relative;background:none} .fzmine .d::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)} .fzmine .d::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--disc)} .fzmine .d>span{position:relative;z-index:1}
   .fzmine .add .d::before{background:none;border:1.5px dashed var(--muted);opacity:.55} .fzmine .add .d::after{display:none} .fzmine .add .d .i{position:relative;z-index:1}
-  .fzmine small{font-size:12px;font-weight:500;color:var(--c);margin-top:-4px} .fzmine .sel{font-weight:700;color:var(--brown)} .fzmine .sel .d{transform:scale(1.07)}
+  .fzmine small{font-size:13px;font-weight:500;color:var(--c);margin-top:-4px} .fzmine .sel{font-weight:700;color:var(--brown)} .fzmine .sel .d{transform:scale(1.07)}
   .fzedit{display:flex;align-items:center;gap:4px;margin-top:16px;padding:6px 8px 6px 18px;border-radius:28px;background:var(--disc);font-size:15px} .fzedit b{margin-right:auto;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .fzedit button{border:none;background:none;height:44px;min-width:40px;font-size:20px;color:var(--orange-d);cursor:pointer} .fzedit button:disabled{opacity:.3} .fzedit .n{min-width:68px;text-align:center;color:var(--text2)} .fzedit .x{font-size:15px;font-weight:700;padding:0 10px;margin-left:4px}
   /* 一顿清掉 */
@@ -803,12 +803,12 @@
   .fzlist{margin-top:8px} .fzrow{display:flex;align-items:center;gap:16px;width:100%;padding:12px 2px;border:none;border-bottom:1px solid var(--line);background:none;text-align:left;color:var(--brown);cursor:pointer} .fzrow:last-of-type{border-bottom:none} .fzrow:active{opacity:.6}
   .fzrow .wth{width:76px;height:76px;border-radius:16px;flex:none} .fzrow span{min-width:0;flex:1} .fzrow b{display:block;font-size:17px;font-weight:700} .fzrow small{display:block;margin-top:4px;font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .fzlist:not(.all) .xtra{display:none} .fzlist.all .fzmore{display:none} .fzmore{width:100%;height:48px;margin-top:8px;border:none;border-radius:24px;background:var(--disc);color:var(--text2);font-size:15px;font-weight:500;cursor:pointer}
-  .fznote{margin:28px 2px 0;font-size:13px;line-height:1.6;color:var(--muted)} .fznone{margin:40px 12px;text-align:center;font-size:16px;line-height:1.6;color:var(--muted)}
+  .fznote{margin:28px 2px 0;font-size:14px;line-height:1.6;color:var(--muted)} .fznone{margin:40px 12px;text-align:center;font-size:16px;line-height:1.6;color:var(--muted)}
   @media (max-height:700px){ .fzhd{padding:12px 2px 8px} .fzcats{margin:8px 2px 12px} .fzgrid{gap:12px 6px} .fzgrid button{gap:4px} .fzgrid .d{width:56px;height:56px;font-size:26px} .fzdone{margin-top:16px;height:52px} }
   @media (min-width:960px){ .fzgrid{grid-template-columns:repeat(8,1fr)} .fzcombo{max-width:560px} .fzcombo.two{justify-content:start} .fzdone{max-width:360px} }
 
   /* ===== 结果页：一张大图。整页底色 --g 取自这道菜的照片（压得很暗），深浅色模式都一样 ===== */
-  #result{--brown:#f7f4ec;--text2:#e8e2d5;--muted:rgba(247,244,236,.68);--muted2:rgba(247,244,236,.68);--line:rgba(247,244,236,.17);--card:transparent;--cream:transparent;
+  #result{--brown:#f7f4ec;--text2:#e8e2d5;--muted:rgba(247,244,236,.82);--muted2:rgba(247,244,236,.82);--line:rgba(247,244,236,.17);--card:transparent;--cream:transparent;
     --tint:rgba(247,244,236,.1);--ph:rgba(247,244,236,.09);--orange-d:#ffb98a;--sh-1:none;--sh-2:none;--sh-3:none;color:#f7f4ec;padding-bottom:104px}
   body.res,body.res .wrap{background:var(--g,#1d1a14);transition:background .6s}
   #result .rhero{height:calc(100vh - 100px);height:calc(100svh - 100px);min-height:430px;background:none}
@@ -833,7 +833,7 @@
   #result .pair:not(.one){padding-left:24px;padding-right:24px;scroll-padding:0 24px}
   #result .pair.one{margin:0;padding:0 6px 10px} #result .pair.one .pb{padding:4px 0 2px 16px}
   #result .fold{margin:0 6px;border-radius:0;border-top:1px solid var(--line)} #result .pair+.fold{margin-top:16px} #result .fold.plan{border-bottom:1px solid var(--line)}
-  #result .fold>summary{padding:18px 0} #result .fold .bi{display:none} #result .fold b{font-size:17px} #result .fold summary small{font-size:13px;margin-top:2px} #result .fold .arr{color:var(--muted)} #result .foldbody{padding:0 0 18px} #result .foldbody b{font-size:inherit;display:inline}
+  #result .fold>summary{padding:18px 0} #result .fold .bi{display:none} #result .fold b{font-size:17px} #result .fold summary small{font-size:14px;margin-top:2px} #result .fold .arr{color:var(--muted)} #result .foldbody{padding:0 0 18px} #result .foldbody b{font-size:inherit;display:inline}
   #result .btn{background:#f7f4ec;color:#1b1812} #result .shop label.done span{color:rgba(247,244,236,.45)} #result .have-list{background:rgba(120,190,110,.16);color:#bfe6ae}
   #result .sharerow{margin:18px 6px 0} #result .sharebtn{border-radius:999px;box-shadow:inset 0 0 0 1px rgba(247,244,236,.32)} #result .sharebtn .i{color:inherit}
   #result .actbar{background:var(--g,#1d1a14);border-radius:0;box-shadow:none;padding:12px 24px calc(16px + env(safe-area-inset-bottom));transition:background .6s}
@@ -842,6 +842,38 @@
   #result .actbar .eat{background:#f7f4ec;color:#1b1812;box-shadow:none} #result .actbar .eat:disabled{background:#3f9a58;color:#fff}
   @media (max-height:700px){ #result .rtxt h2{font-size:42px} #result .rtxt h2.l7{font-size:37px} #result .rtxt h2.l8{font-size:33px} #result .rlinks{margin-top:6px} }
   @media (min-width:960px){ #result .rtxt{left:32px;right:32px} .rlinks{justify-content:flex-start;gap:36px} #result .actbar{border-radius:0;bottom:0;width:100%} }
+
+  /* ===== 2026-12 可读性：浅字加深、按钮像按钮 ===== */
+  .chip.active,.btn:not(.ghost),.fzdone,.dot.today,.tr .n.g,.search .plus,.hflav button.on{background-color:#c2410c;color:#fff}
+  .sum small,.kpi small,.combo .cn,.chip small{opacity:1} .rflav button,.rpref button{font-size:15px}
+  .updbtn,#pageUpd button:not(.x){background:#c2410c}
+  .glass.edit,.sum .sbtn,.wsetup .chip.active,.wsetup .bigbtn{color:#c2410c !important}
+  .nav .tab{font-size:13px}
+  /* 顶部的条件摘要：有几样写几样，放不下才省略 */
+  .rtopbar h1{flex:none} .rtopbar>div{gap:2px} .rtopbar>div{min-width:0} .rh .pplbtn{flex:none}
+  .rh .conds{min-width:0} .rh .cond{max-width:100%;display:flex;align-items:center;gap:3px;padding:0 2px;font-size:14px;white-space:nowrap} .rh .cond.set{font-weight:600} .rh .cond>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* 主菜图上的「查看做法」 */
+  .seehow{position:absolute;left:50%;top:70%;transform:translateX(-50%);z-index:1;display:flex;align-items:center;gap:2px;padding:6px 13px;border-radius:999px;background:rgba(30,16,6,.72);color:#fff;font-size:14px;font-weight:600;line-height:1.3;white-space:nowrap;pointer-events:none;transition:opacity .2s}
+  .rh.spin .seehow{opacity:0}
+  /* 结果页的入口：带边框的小按钮 */
+  .rlinks{flex-wrap:wrap;justify-content:flex-start;gap:8px}
+  .rlinks button,.rlinks a{height:42px;padding:0 13px;border:1.5px solid rgba(247,244,236,.6);border-radius:999px;background:rgba(20,14,8,.38);font-size:14px;white-space:nowrap}
+  .rlinks button:hover,.rlinks a:hover{background:rgba(247,244,236,.16)}
+  @media (max-width:380px){ .rlinks{gap:6px} .rlinks button,.rlinks a{padding:0 10px} }
+  /* 结果页右上角：图标下面带字 */
+  #result .rbs .rb{width:auto;min-width:50px;height:50px;padding:0 4px;flex-direction:column;gap:2px;font-size:12px;font-weight:600;line-height:1.2} #result .rbs .rb .i{width:22px;height:22px}
+  #result .rbs .rb span{text-shadow:0 1px 3px rgba(0,0,0,.8)}
+  #result .rphoto .credit{font-size:12px}
+  /* 定位中：小圆圈 + 骨架 */
+  .wxl{font-size:14px} .wxl .spin1{display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--orange-d);animation:spin1 .8s linear infinite}
+  .wxl .skel{display:inline-block;width:52px;height:13px;margin-left:4px;vertical-align:-1px;border-radius:7px;background:linear-gradient(90deg,var(--line) 25%,var(--tint) 50%,var(--line) 75%);background-size:200% 100%;animation:skel 1.2s linear infinite}
+  @keyframes spin1{to{transform:rotate(360deg)}} @keyframes skel{from{background-position:200% 0}to{background-position:0 0}}
+  @media (prefers-reduced-motion:reduce){ .wxl .spin1,.wxl .skel{animation:none} }
+  /* 清冰箱 / 我的：说清楚这些数据是谁的 */
+  .mydata{display:flex;align-items:center;gap:8px;margin:0 2px 16px;font-size:14px;line-height:1.5;color:var(--muted)} .mydata .i{color:#2f9e57;width:18px;height:18px}
+  .fzempty{display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:14px 16px;border:1.5px dashed var(--muted);border-radius:20px} .fzempty>.i{width:30px;height:30px;color:var(--muted)} .fzempty b{display:block;font-size:16px} .fzempty small{display:block;font-size:14px;line-height:1.5;color:var(--muted)}
+  #fridgePage .search .plus{width:auto;padding:0 16px;border-radius:21px;font-size:15px;background:#c2410c;color:#fff}
+  .sndme{width:auto;display:flex;align-items:center;gap:6px;padding:0 14px;border-radius:22px;font-size:14px;color:var(--text2)}
 </style>
 </head>
 <body>
@@ -870,7 +902,7 @@
       <!-- 转环：中间是指针指到的那道菜，外圈 8 格；点「转」或左右拨都能转 -->
       <div class="stage"><div class="dring" id="ring">
         <svg id="wheel" class="rwheel" viewBox="-170 -170 340 340" aria-hidden="true"></svg>
-        <button class="rphotobtn" id="ringPhoto" aria-label="看这道菜的做法"><img id="ringImg" alt="" draggable="false"></button>
+        <button class="rphotobtn" id="ringPhoto" aria-label="看这道菜的做法"><img id="ringImg" alt="" draggable="false"><span class="seehow" aria-hidden="true">查看做法 ›</span></button>
         <svg class="rpin" id="ringPin" viewBox="0 0 30 36" aria-hidden="true"><path d="M15 34 5.2 17.5A11.5 11.5 0 1 1 24.8 17.5Z"/></svg>
         <button id="goBtn" class="rgo" aria-label="转一转">转</button>
       </div></div>
@@ -926,7 +958,7 @@
     <header class="phd"><div><small id="weekRange"></small><h2>这周吃什么</h2></div><button class="hchip" id="weekRedo" hidden><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg> 重排</button></header>
     <section class="card-o wsetup" id="weekSetup">
       <div style="position:relative;z-index:1"><b style="font-size:18px">排一周的菜单</b>
-      <div style="font-size:12px;opacity:.9">尽量不重样，买菜清单一起算好。人数、口味、预算、忌口沿用「吃什么」页的设置</div></div>
+      <div style="font-size:13px;opacity:.9">尽量不重样，买菜清单一起算好。人数、口味、预算、忌口沿用「吃什么」页的设置</div></div>
       <div class="chips" id="weekDaysChips">
         <button class="chip" data-v="3">3 天</button>
         <button class="chip" data-v="5">5 天</button>
@@ -941,9 +973,10 @@
   <!-- ============ 🧊 清冰箱 ============ -->
   <div id="fridgePage" class="page" hidden>
     <header class="fzhd"><h2 id="fridgeTitle">冰箱里有什么？</h2><button class="fztxt" id="fridgeClear" hidden>清空</button></header>
+    <div id="fridgeNote"></div>
     <div id="fridgeMine"></div>
     <section id="fridgePick">
-      <form id="fridgeForm" class="search"><input id="fridgeInput" aria-label="输入食材" placeholder="输入食材，如 鸡蛋 土豆" autocomplete="off" enterkeyhint="done"><button class="plus" type="submit" aria-label="添加"><svg class="i plusi" aria-hidden="true"><use href="#i-x"/></svg></button></form>
+      <form id="fridgeForm" class="search"><input id="fridgeInput" aria-label="输入食材" placeholder="输入食材，如 鸡蛋 土豆" autocomplete="off" enterkeyhint="done"><button class="plus" type="submit" >添加</button></form>
       <div class="fzcats" id="fridgeCats"></div>
       <div class="fzgrid" id="fridgeQuick"></div>
       <button class="fzdone" id="fridgeDone" hidden></button>
@@ -2537,6 +2570,70 @@ const DISH_IMG = /*IMG-DATA*/{"宫保鸡丁":["d000.webp","Steven G. Johnson","C
 "番茄肉酱意面":["d254.webp","Ivan Vighetto","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Tagliatelle_al_rag%C3%B9_(image_modified).jpg"],
 "炒年糕":["d255.webp","by jetalone (flickr)","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Korean.snacks-Tteokbokki-08.jpg"],
 "番茄米线":["d256.webp","GoToVan","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Pho_An_Nam_Restaurant_-_Beef_Brisket_Pasted_Tomato_with_Rice_Noodles_(4425948653).jpg"],
+"彩椒炒鸡丁":["d257n.webp","Gemini","AI 生成",""],
+"蘑菇炒鸡片":["d258n.webp","Gemini","AI 生成",""],
+"柠檬手撕鸡":["d259n.webp","Gemini","AI 生成",""],
+"香煎鸡胸肉":["d260n.webp","Wow_Pho","Pixabay 许可","https://pixabay.com/photos/grilled-chicken-quinoa-salad-1334632/"],
+"番茄龙利鱼":["d261n.webp","Gemini","AI 生成",""],
+"蛤蜊蒸蛋":["d262n.webp","Gemini","AI 生成",""],
+"白灼鱿鱼":["d263n.webp","Gemini","AI 生成",""],
+"芦笋炒牛肉":["d264n.webp","Gemini","AI 生成",""],
+"黄瓜炒虾仁":["d265n.webp","Gemini","AI 生成",""],
+"番茄炒虾仁":["d266n.webp","Gemini","AI 生成",""],
+"丝瓜炒虾仁":["d267n.webp","Gemini","AI 生成",""],
+"鲜虾豆腐煲":["d268n.webp","Gemini","AI 生成",""],
+"香干炒肉":["d269n.webp","Gemini","AI 生成",""],
+"木耳炒肉片":["d270n.webp","Gemini","AI 生成",""],
+"莲藕炒肉片":["d271n.webp","Gemini","AI 生成",""],
+"农家一碗香":["d272n.webp","Gemini","AI 生成",""],
+"肉末酸豆角":["d273n.webp","Gemini","AI 生成",""],
+"肉末豆腐":["d274n.webp","Gemini","AI 生成",""],
+"肉末粉丝煲":["d275n.webp","Gemini","AI 生成",""],
+"包菜炒五花肉":["d276n.webp","Gemini","AI 生成",""],
+"洋葱炒牛肉":["d277n.webp","Gemini","AI 生成",""],
+"葱爆牛肉":["d278n.webp","Gemini","AI 生成",""],
+"沙茶牛肉":["d279n.webp","Gemini","AI 生成",""],
+"咖喱土豆鸡":["d280n.webp","Gemini","AI 生成",""],
+"麻辣香锅":["d281n.webp","我乃野云鹤","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Ma_La_Xiang_Guo.jpg"],
+"夫妻肺片":["d282n.webp","ZhengZhou","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Fuqi_Feipian.jpg"],
+"红焖羊肉":["d283n.webp","Gemini","AI 生成",""],
+"手抓羊肉":["d284n.webp","Gemini","AI 生成",""],
+"红烧猪蹄":["d285n.webp","Gemini","AI 生成",""],
+"梅子排骨":["d286n.webp","RitaE","Pixabay 许可","https://pixabay.com/photos/spare-ribs-ribs-grill-bbq-7410911/"],
+"芋头蒸排骨":["d287n.webp","Gemini","AI 生成",""],
+"花雕醉鸡":["d288n.webp","Andy Li","CC0","https://commons.wikimedia.org/wiki/File:%E9%86%89%E9%9B%9E_-_%E6%9B%BE%E8%92%99%E7%89%9B%E8%81%B7%E4%BA%BA%E9%BA%B5%E8%88%96.jpg"],
+"避风塘炒虾":["d289n.webp","pasrasaa","Pixabay 许可","https://pixabay.com/photos/food-thai-cuisine-delicious-1344246/"],
+"葱姜炒蟹":["d290n.webp","Gemini","AI 生成",""],
+"小葱拌豆腐":["d291n.webp","Gemini","AI 生成",""],
+"木耳炒山药":["d292n.webp","Gemini","AI 生成",""],
+"红烧日本豆腐":["d293n.webp","豆包","AI 生成",""],
+"麻酱豇豆":["d294n.webp","豆包","AI 生成",""],
+"老虎菜":["d295n.webp","豆包","AI 生成",""],
+"素什锦":["d296n.webp","豆包","AI 生成",""],
+"蒜蓉红薯叶":["d297n.webp","豆包","AI 生成",""],
+"番茄烧茄子":["d298n.webp","豆包","AI 生成",""],
+"香菇鸡汤":["d299n.webp","豆包","AI 生成",""],
+"猪肚鸡汤":["d300n.webp","豆包","AI 生成",""],
+"虾仁豆腐羹":["d301n.webp","豆包","AI 生成",""],
+"黄瓜皮蛋汤":["d302n.webp","豆包","AI 生成",""],
+"白菜粉丝丸子汤":["d303n.webp","豆包","AI 生成",""],
+"味噌豆腐汤":["d304n.webp","Ocdp","CC0","https://commons.wikimedia.org/wiki/File:Miso_Soup_001.jpg"],
+"泡菜豆腐汤":["d305n.webp","홍대앞고깃집","Pixabay 许可","https://pixabay.com/photos/food-%EA%B9%80%EC%B9%98%EC%B0%8C%EA%B0%9C-%ED%83%95-%EA%B5%AD-kimchi-%EA%B9%80%EC%B9%98-7683985/"],
+"冬阴功汤":["d306n.webp","sharonang","Pixabay 许可","https://pixabay.com/photos/thai-curry-green-curry-curry-chili-1736806/"],
+"番茄疙瘩汤":["d307n.webp","豆包","AI 生成",""],
+"扬州炒饭":["d308n.webp","Ceeseven","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Yeung_Chow_Fried_Rice_in_Hong_Kong_Fast_Food_Shop.JPG"],
+"虾仁炒饭":["d309n.webp","BuyMeACoffee","Pixabay 许可","https://pixabay.com/photos/food-fried-rice-thai-food-6940159/"],
+"泡菜炒饭":["d310n.webp","Sharon Ang","CC0","https://commons.wikimedia.org/wiki/File:Kimchi_fried_rice.jpg"],
+"石锅拌饭":["d311n.webp","abex (a flickr user)","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Korean.food-Bibimbap-02.jpg"],
+"照烧鸡腿饭":["d312n.webp","PerfectLinks","Pixabay 许可","https://pixabay.com/photos/teriyaki-chicken-japan-cuisine-3765240/"],
+"海南鸡饭":["d313n.webp","cegoh","Pixabay 许可","https://pixabay.com/photos/chicken-rice-%E7%99%BD%E6%96%A9%E9%B8%A1-food-asian-1508984/"],
+"鸡丝凉面":["d314n.webp","豆包","AI 生成",""],
+"鲜虾云吞面":["d315n.webp","cegoh","Pixabay 许可","https://pixabay.com/photos/noodle-wanton-soup-vegetable-1014182/"],
+"新疆拌面":["d316n.webp","豆包","AI 生成",""],
+"桂林米粉":["d317n.webp","N509FZ","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Guilin_rice_noodles_in_Beijing_(20150915111711).jpg"],
+"星洲炒米粉":["d318n.webp","Andy Li","CC0","https://commons.wikimedia.org/wiki/File:Singapore_Fried_Noodles_-_Unithai_2025-05-07.jpg"],
+"泰式炒河粉":["d319n.webp","ctwtn","Pixabay 许可","https://pixabay.com/photos/pad-thai-thai-food-thailand-4034040/"],
+"生滚鱼片粥":["d320n.webp","豆包","AI 生成",""],
 "剩饭泡饭":["d257.webp","Alpha from Melbourne, Australia","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:Spring_Vegetable_and_Rice_Minestrone_Soup_(2903961824).jpg"],
 "煎饭团":["d258.jpg","豆包","AI 生成",""],
 "鸡蛋煎馒头片":["d259.jpg","豆包","AI 生成",""],
@@ -2717,6 +2814,11 @@ function fetchWithTimeout(url, ms=8000){
   const ctrl = new AbortController(); const h = setTimeout(()=>ctrl.abort(), ms);
   return fetch(url,{signal:ctrl.signal}).finally(()=>clearTimeout(h));
 }
+/* 地名繁转简：定位和城市搜索接口会繁简混着返回 */
+const T2S_T = '內勻弔戶冊朮氾丟亙伕伋兇吋汙汍汎佇佔佈兌別刪呎吳呂吶囪壯夾妝抆決沖沒災禿見貝車迆並亞來併侖兒兩劻協卹姍妳屆岡彿拋東歿況爭狀玨秈糾羋臥軋長門俠侶係侷兗冑剎剋則勁卻奐姪姦帥彥恆柵枴洶洩為牴祇紂紅紀紉紇約紆耑苧觔計訂訃貞負軍軌郃閂韋頁風飛倣倖倆們倀個倫倉凍剛剝員娛孫宮峽島峴師庫徑恥悅挾捍時晉書氣涇浬浹烏狹狽玆珮畝皰砲祕祐紡紗紋純紐紕級紜納紙紛脅脈芻荊茲衹記訐討訌訕訊託訓訖豈財貢軒軔迺迴釘針釗釙閃陣陝陘隻飢馬鬥偺偽偉偵側務動區參啞問唸啣國堅堊執夠婁婦專將屜屝崢崙崗帶帳張強彫從徠悽悵捲掃掛捫掄掙採捨敗啟敘斬晝晞勗桿棄梔條梟殺毬氫涼淺淵淒淚淪淨牽猙現產畢異眾硃絆絃統紹紼絀細紳組終紲紱缽習脣脫脩莢莖莊莧處術袞覓規訪訝訣訥許設訟訛訢販責貫貨貪貧軛軟這連逕釵釦釣釧釩閉陳陸陰頂頃魚鳥鹵麥傢備傑傖傘凱剴創勞勝勛喪單喲喚喬喫圍堯場報堝壺媧尋嵐幀幃幾廁廂廄復惡悶愜惻惱揀揮換揚揹棗棟棧棲欽殘殼氬湧湊減渦湯測渾渙無猶琺甦畫痙痠發盜睏硯稈稅筆筍絞結絨絕絲絡給絢絳肅腎脹華菴著萊萇虛視註詠評詞証詁詔詛詐詆訴診訶貯貼貳貽賁費賀貴買貶貿貸軻軸軼週進郵鄉鈔鈕鈣鈉鈞鈍鈐鈑閔閏開閑間閒閎隊階陽隄雲韌項順須飪飯飩飲飭馮馭黃亂傭債傳僅傾傷傯僇剷勦勢勣匯嗎嗇嗚嗆園圓塗塊塢塒塋奧媽媼幹廈弒彙徬愛慄慍愾愴愷損搶搖搗搆暉暈暘會業極楊楨楓歲毀溝滅溼溫準滄煙煩煉煬煥爺獅瑯琿當痲痺痳盞睞睪睜祿萬稜稟節筧粵經絹綁綏絛義羨聖腸腳腫腦葷葦葉萵虜號蛻蜆補裝裡裊詫該詳試詩詰誇詼詣誠話誅詭詢詮詬賊資賈賄貲賃賂賅跡較載軾輊農運遊達違過鄒鈷鉗鈸鈽鉀鈾鉛鉋鉤鉑鈴鉉鉍鉅鈹鈿鉚閘隕雋電預頑頓頊頒頌飼飴飽飾馳馱馴鳩僥僕僑僱劃匱厭嘗嘔嘆嘍嘖嗶團圖塵墊塹壽夢奪奩嫗寧實寢對屢嶄嶇幣幗彆徹慇態慣慟慚慘摟摑摻暢榮槓構槍榦槃氳滾漬漢滿滯漸漲漣滬漁滲滌滷熒爾犖獄瑤瑣瑪瘧瘍瘋瘓盡監碩禎禍種稱窪窩箋箏箇箄綻綰綜綽綾綠緊綴網綱綺綢綿綵綸維緒緇綬罰聞臺與蒞蓋蓀蒼蝕製誦誌語誣認誡誤說誥誨誘誑誚貍賓賑賒趙趕跼輔輒輕輓遠遜遙遞鉸銀銅銘銖鉻銓銜銨銑閡閨閩閣閥閤際頗領颯颱餃餅餌餉駁骯鳴鳶鳳麼齊億儀價儂儈儉儅凜劇劉劍劊厲嘮嘩噓噴嘯嘰墳墜墮嫻嬋嫵嬌嬈寬審寫層幟廢廚廟廝廣廠彈慶慮憂慼慫憐憫憚憤憮摯撲撈撐撥撓撫撚撢撳敵數暫暱樣槨樁樞標樓槳樂樅樑歐歎殤毆漿潑潔澆潛潰潤澗潯潟熱犛獎瑩瘡皚皺盤瞇確碼穀窯窮範締練緯緻緘緬緝編緣線緞緩綞緙緲緹罵罷膠膚蓮蔭蔣蔔蔥蔆蝦蝸衛衝複誼諒談諄誕請諸課諉諂調誰論諍誶誹諛豎豬賠賞賦賤賬賭賢賣賜質賡踫踐踡輝輛輟輩輦輪輜輞輥適遷鄰鄭鄧醃鋅銻銷鋪銬鋤鋁銳銼鋒鋇鋰銲閭閱鞏頡頜颳養餓餒餘駝駐駟駛駑駕駒駙髮鬧魷魯鴆鴉麩齒儘儔儐儕冪劑噹噸噥噯墾壇奮嬝學導彊憲憑憊懍憶戰擁擋撻據擄擇撿擔撾曆曉曄曇暸樸樺橫樹橢橋機橈歷澱濃澤濁澠熾燉燐燒燈燙燜燄獨璣甌瘺盧瞞磚磧禦積穎穌窺簑築篤篩縊縑縈縛縣縞縝縉縐膩興艙蕩蕭蕪螞螢褲親覦諦諺諫諱謀諜諧諮諾謁謂諷諭諳諶諼貓賴踴輻輯輸輳辦選遲遼遺鄴錠錶鋸錳錯錢鋼錫錄錚錐錦錕錮錙閻隨險霑靜靦頰頸頻頷頭頹頤館餞餛餡餚駭駢駱鬨鮑鴕鴣鴦鴨鴛龍龜優償儲勵嚀嚇壓壎嬰嬪嬤尷屨嶼嶺嶽嶸幫彌應懇戲擊擠擰擬擱斂斃曖檔檢檜櫛檣殮氈濘濱濟濛濤濫澀濕濰營燦燭燬燴牆獰獲環璦癆療盪瞭矯磯禪簍篠糞糢糝縮績繆縷縲繃縫總縱繅縴縹繈縵縯聲聰聯聳膿膽臉膾臨舉艱薑薔薊虧螻蟈褻褸覬謎謗謙講謊謠謝謄謐賺賽購賻趨轄輾轂轅輿還邁醞醜鍍鎂錨鍵鍊鍥鍋錘鍾鍬鍛鍰鍔闊闋闌闈闆隱隸雖韓顆颶餵騁駿鮮鮫鮪鮭鴻鴿點齋叢嚕嚮壙壘嬸懣擴擲擾攆擺擻擷斷檳櫃檻檸檯歟歸殯瀉瀋濾瀆濺瀏燼燾獷獵甕癘瞼礎禮穡穢竄竅簫簞簣簡糧織繕繞繚繡繒罈翹職聶臍臏舊薩藍薺薦蟯蟬蟲覲觴謨謹謬謫豐贅蹣蹤蹕軀轉轍邇醫醬釐鎔鎊鎖鎢鎳鎮鎬鎰鎘鎗闔闖闐闕離雜雙雛雞霤鞦額顏題顎顓颺餾餿餽騎鬆魎鯊鯉鯽鯀鵑鵝鵠鼕嚥壞壟壢寵龐廬懲懷懶攏曠櫥櫝櫚櫓瀟瀨瀝瀕瀘爍牘犢獸獺璽瓊疇癟癡矇礙禱穫穩簾簽簷繫繭繹繩繪羅繳臘藝藪藥藷蟻蠅襠襖譜識證譚譎譏譙贈贊蹺轔轎辭邊鏡鏑鏟鏃鏈鏜鏝鏢鏍鏘鏤鏗鏨關隴難霧韜韻類願顛颼饅饉騖騙鬍鯨鯧鯖鯛鶉鵡鵲鵪鵬麗勸嚨嚶嚴孃寶懸懺攔攙朧櫬瀾瀰瀲爐獻瓏癢癥礦礪礬礫竇競籌籃糰辮繽繼罌臚艦藹藺蘆蘋蘇蘊蠔襤覺觸議譯譟譫贏贍躉釋鐘鐃鏽闡飄饒饑騫騰騷鰓鰍鹹麵黨齟齣齡儷儸囁囀囂屬懼懾攝攜斕櫻欄櫺殲爛犧瓖瓔癩矓籐纏續蘗蘭蘚蠣蠟襪襬覽譴護譽贓躊躍躋轟辯鐮鐳鐵鐺鐸鐲鐫闢響顧顥饗驅驃驀騾髏鰭鰥鶯鶴鷂齜齦齧儼儻囈囉孿巔巒彎攤權歡灑灘玀疊癮癬籠籟聾聽臟襲襯讀贖贗躑躓轡酈鑄鑑鑒霽韃韁顫驕驍髒鬚鱉鰱鰾鰻鷓鷗鼴齬齪龔囌巖戀攣攪曬瓚竊籤籥纓纖纔蘿蠱變邐邏鑣鑠鑤靨顯饜驚驛驗體鱔鱗鱖鷥黴囑壩攬癱癲羈蠶讓讒讖艷贛釀靂靈靄韆顰驟鬢魘鱟鷹鷺鹼鹽鼇齷齲廳欖灣籬籮蠻觀躡釁鑲鑰顱饞髖黌灤矚讚鑷韉驢驥纜讜躪釅鑽鑾鑼鱷鱸黷豔鑿鸚驪鬱鸛鸞籲';
+const T2S_S = '内匀吊户册术泛丢亘夫汲凶寸污丸泛伫占布兑别删尺吴吕呐囱壮夹妆擦决冲没灾秃见贝车迤并亚来并仑儿两匡协恤姗你届冈佛抛东殁况争状珏籼纠芈卧轧长门侠侣系局兖胄刹克则劲却奂侄奸帅彦恒栅拐汹泄为抵只纣红纪纫纥约纡端苎筋计订讣贞负军轨合闩韦页风飞仿幸俩们伥个伦仓冻刚剥员娱孙宫峡岛岘师库径耻悦挟扞时晋书气泾里浃乌狭狈兹佩亩疱炮秘佑纺纱纹纯纽纰级纭纳纸纷胁脉刍荆兹只记讦讨讧讪讯托训讫岂财贡轩轫乃回钉针钊钋闪阵陕陉只饥马斗咱伪伟侦侧务动区参哑问念衔国坚垩执够娄妇专将屉扉峥仑岗带帐张强雕从徕凄怅卷扫挂扪抡挣采舍败启叙斩昼曦勖杆弃栀条枭杀球氢凉浅渊凄泪沦净牵狰现产毕异众朱绊弦统绍绋绌细绅组终绁绂钵习唇脱修荚茎庄苋处术衮觅规访讶诀讷许设讼讹欣贩责贯货贪贫轭软这连迳钗扣钓钏钒闭陈陆阴顶顷鱼鸟卤麦家备杰伧伞凯剀创劳胜勋丧单哟唤乔吃围尧场报埚壶娲寻岚帧帏几厕厢厩复恶闷惬恻恼拣挥换扬背枣栋栈栖钦残壳氩涌凑减涡汤测浑涣无犹珐苏画痉酸发盗困砚秆税笔笋绞结绒绝丝络给绚绦肃肾胀华庵着莱苌虚视注咏评词证诂诏诅诈诋诉诊诃贮贴贰贻贲费贺贵买贬贸贷轲轴轶周进邮乡钞钮钙钠钧钝钤钣闵闰开闲间闲闳队阶阳堤云韧项顺须饪饭饨饮饬冯驭黄乱佣债传仅倾伤偬戮铲剿势积汇吗啬呜呛园圆涂块坞埘茔奥妈媪干厦弑汇旁爱栗愠忾怆恺损抢摇捣构晖晕阳会业极杨桢枫岁毁沟灭湿温准沧烟烦炼炀焕爷狮琅珲当麻痹麻盏睐睾睁禄万棱禀节笕粤经绢绑绥绦义羡圣肠脚肿脑荤苇叶莴虏号蜕蚬补装里袅诧该详试诗诘夸诙诣诚话诛诡询诠诟贼资贾贿赀赁赂赅迹较载轼轾农运游达违过邹钴钳钹钸钾铀铅刨钩铂铃铉铋钜铍钿铆闸陨隽电预顽顿顼颁颂饲饴饱饰驰驮驯鸠侥仆侨雇划匮厌尝呕叹喽啧哔团图尘垫堑寿梦夺奁妪宁实寝对屡崭岖币帼别彻殷态惯恸惭惨搂掴掺畅荣杠构枪干盘氲滚渍汉满滞渐涨涟沪渔渗涤卤荧尔荦狱瑶琐玛疟疡疯痪尽监硕祯祸种称洼窝笺筝个箅绽绾综绰绫绿紧缀网纲绮绸绵彩纶维绪缁绶罚闻台与莅盖荪苍蚀制诵志语诬认诫误说诰诲诱诳诮狸宾赈赊赵赶局辅辄轻挽远逊遥递铰银铜铭铢铬铨衔铵铣阂闺闽阁阀合际颇领飒台饺饼饵饷驳肮鸣鸢凤麽齐亿仪价侬侩俭当凛剧刘剑刽厉唠哗嘘喷啸叽坟坠堕娴婵妩娇娆宽审写层帜废厨庙厮广厂弹庆虑忧戚怂怜悯惮愤怃挚扑捞撑拨挠抚捻掸揿敌数暂昵样椁桩枢标楼桨乐枞梁欧叹殇殴浆泼洁浇潜溃润涧浔泻热犁奖莹疮皑皱盘眯确码谷窑穷范缔练纬致缄缅缉编缘线缎缓缍缂缈缇骂罢胶肤莲荫蒋卜葱菱虾蜗卫冲复谊谅谈谆诞请诸课诿谄调谁论诤谇诽谀竖猪赔赏赋贱账赌贤卖赐质赓碰践蜷辉辆辍辈辇轮辎辋辊适迁邻郑邓腌锌锑销铺铐锄铝锐锉锋钡锂焊闾阅巩颉颌刮养饿馁余驼驻驷驶驽驾驹驸发闹鱿鲁鸩鸦麸齿尽俦傧侪幂剂当吨哝嗳垦坛奋袅学导强宪凭惫檩忆战拥挡挞据掳择捡担挝历晓晔昙了朴桦横树椭桥机桡历淀浓泽浊渑炽炖磷烧灯烫焖焰独玑瓯瘘卢瞒砖碛御积颖稣窥蓑筑笃筛缢缣萦缚县缟缜缙绉腻兴舱荡萧芜蚂萤裤亲觎谛谚谏讳谋谍谐谘诺谒谓讽谕谙谌谖猫赖踊辐辑输辏办选迟辽遗邺锭表锯锰错钱钢锡录铮锥锦锟锢锱阎随险沾静腼颊颈频颔头颓颐馆饯馄馅肴骇骈骆哄鲍鸵鸪鸯鸭鸳龙龟优偿储励咛吓压埙婴嫔嬷尴屦屿岭岳嵘帮弥应恳戏击挤拧拟搁敛毙暧档检桧栉樯殓毡泞滨济蒙涛滥涩湿潍营灿烛毁烩墙狞获环瑷痨疗荡了矫矶禅篓筱粪馍糁缩绩缪缕缧绷缝总纵缫纤缥襁缦演声聪联耸脓胆脸脍临举艰姜蔷蓟亏蝼蝈亵褛觊谜谤谦讲谎谣谢誊谧赚赛购赙趋辖辗毂辕舆还迈酝丑镀镁锚键链锲锅锤锺锹锻锾锷阔阕阑闱板隐隶虽韩颗飓喂骋骏鲜鲛鲔鲑鸿鸽点斋丛噜向圹垒婶懑扩掷扰撵摆擞撷断槟柜槛柠台欤归殡泻渖滤渎溅浏烬焘犷猎瓮疠睑础礼穑秽窜窍箫箪篑简粮织缮绕缭绣缯坛翘职聂脐膑旧萨蓝荠荐蛲蝉虫觐觞谟谨谬谪丰赘蹒踪跸躯转辙迩医酱厘熔镑锁钨镍镇镐镒镉枪阖闯阗阙离杂双雏鸡溜秋额颜题颚颛扬馏馊馈骑松魉鲨鲤鲫鲧鹃鹅鹄冬咽坏垄坜宠庞庐惩怀懒拢旷橱椟榈橹潇濑沥濒泸烁牍犊兽獭玺琼畴瘪痴蒙碍祷获稳帘签檐系茧绎绳绘罗缴腊艺薮药薯蚁蝇裆袄谱识证谭谲讥谯赠赞跷辚轿辞边镜镝铲镞链镗镘镖镙锵镂铿錾关陇难雾韬韵类愿颠飕馒馑骛骗胡鲸鲳鲭鲷鹑鹉鹊鹌鹏丽劝咙嘤严娘宝悬忏拦搀胧榇澜弥潋炉献珑痒症矿砺矾砾窦竞筹篮团辫缤继罂胪舰蔼蔺芦苹苏蕴蚝褴觉触议译噪谵赢赡趸释钟铙锈阐飘饶饥骞腾骚鳃鳅咸面党龃出龄俪罗嗫啭嚣属惧慑摄携斓樱栏棂歼烂牺镶璎癞胧藤缠续蘖兰藓蛎蜡袜摆览谴护誉赃踌跃跻轰辩镰镭铁铛铎镯镌辟响顾颢飨驱骠蓦骡髅鳍鳏莺鹤鹞龇龈啮俨傥呓罗孪巅峦弯摊权欢洒滩猡叠瘾癣笼籁聋听脏袭衬读赎赝踯踬辔郦铸监鉴霁鞑缰颤骄骁脏须鳖鲢鳔鳗鹧鸥鼹龉龊龚苏岩恋挛搅晒瓒窃签龠缨纤才萝蛊变逦逻镳铄刨靥显餍惊驿验体鳝鳞鳜鸶霉嘱坝揽瘫癫羁蚕让谗谶艳赣酿雳灵霭千颦骤鬓魇鲎鹰鹭硷盐鳌龌龋厅榄湾篱箩蛮观蹑衅镶钥颅馋髋黉滦瞩赞镊鞯驴骥缆谠躏酽钻銮锣鳄鲈黩艳凿鹦骊郁鹳鸾吁';
+const toHans = t => String(t||'').split(' or ')[0].replace(/[\u4e00-\u9fff]/g, ch=>{ const i = T2S_T.indexOf(ch); return i<0 ? ch : T2S_S[i]; });
+const cityName = t => toHans(t).replace(/(都会区|大区)$/, '');
 /* 手动选的城市（定位不了时用）：{name, lat, lon, cc} 存在本机 */
 const CITY_KEY = 'chifan-city';
 let manualCity = null;
@@ -2735,7 +2837,7 @@ async function loadWeather(lat, lon){
   renderStatus();
 }
 function useCity(c){
-  manualCity = c; env.city = c.name;
+  manualCity = c; env.city = cityName(c.name);
   try{ localStorage.setItem(CITY_KEY, JSON.stringify(c)); }catch(e){}
   const rc = ccToRegion(c.cc);
   if(rc && rc!==env.region){ env.region = rc; env.regionByGPS = true; saveSettings(); onRegionChange(); }
@@ -2743,11 +2845,11 @@ function useCity(c){
 }
 function initWeather(){
   guessHemiByTimezone(); computeSeason(); renderStatus(); renderIdeas();
-  if(manualCity){ env.city = manualCity.name; loadWeather(manualCity.lat, manualCity.lon); return; }
+  if(manualCity){ env.city = cityName(manualCity.name); loadWeather(manualCity.lat, manualCity.lon); return; }
   if(!navigator.geolocation){ env.failReason='浏览器不支持定位'; renderStatus(); return; }
   navigator.geolocation.getCurrentPosition(async pos=>{
     const {latitude:lat, longitude:lon} = pos.coords;
-    env.hemi = lat<0 ? '南' : '北'; env.hemiGuess=false; computeSeason();
+    env.hemi = lat<0 ? '南' : '北'; env.hemiGuess=false; env.cityWait = true; computeSeason();
     try{
       // Open-Meteo：免费、无需 API Key
       const r = await fetchWithTimeout(`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(3)}&longitude=${lon.toFixed(3)}&current=temperature_2m,weather_code&timezone=auto`);
@@ -2761,12 +2863,12 @@ function initWeather(){
     renderStatus();
     // 城市名（可选，免费无需 Key；不想用可以删掉这一段）
     try{
-      const r2 = await fetchWithTimeout(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=zh`, 6000);
-      const g = await r2.json(); env.city = g.city || g.locality || g.principalSubdivision || '';
+      const r2 = await fetchWithTimeout(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=zh-Hans`, 6000);
+      const g = await r2.json(); env.city = cityName(g.city || g.principalSubdivision || g.locality);
       const rc = ccToRegion(g.countryCode);                 // 定位到的国家 → 货币和价格水平
       if(rc){ const changed = rc!==env.region; env.region = rc; env.regionByGPS = true; saveSettings(); if(changed) onRegionChange(); else renderRegion(); }
-      renderStatus();
     }catch(e){}
+    env.cityWait = false; renderStatus();
   }, err=>{
     env.failReason = err.code===1 ? '你没有允许定位' : '定位失败'; renderStatus();
   }, {timeout:12000, maximumAge:30*60*1000});
@@ -2782,7 +2884,10 @@ function renderStatus(){
   }
   $('seasonVeg').textContent = `当季蔬菜：${SEASONAL_VEG[env.season].slice(0,10).join('、')}…`;
   // 页头右上角的小天气卡；点开就是「调整条件」面板，里面有详细说明
-  $('wxChip').textContent = env.weather ? `${env.icon} ${Math.round(env.temp)}° ${env.city||env.cond} ›` : `${env.season}季推荐 · ${env.failReason?'选城市 ›':'定位中'}`;
+  const wait = !env.weather && !env.failReason;                 // 还在等定位或天气
+  $('wxChip').setAttribute('aria-busy', wait || !!env.cityWait);
+  $('wxChip').innerHTML = env.weather ? `${env.icon} ${Math.round(env.temp)}°${env.cityWait && !env.city ? '<span class="skel" aria-label="正在查城市"></span>' : ` ${esc(env.city||env.cond)} ›`}`
+    : wait ? `<span class="spin1" aria-hidden="true"></span>${manualCity||env.cityWait ? '正在取天气…' : '正在定位…'}` : `${env.season}季推荐 · 选城市 ›`;
   $('wxChip').title = env.weather ? '天气和季节' : '点这里选城市';
 }
 
@@ -3137,7 +3242,7 @@ function dishDetail(d, ingHTML, badges='', pf=1){
  * App 里优先打开抖音 App，没装就用浏览器打开抖音网页版 */
 /* 抖音高赞教程：热门菜提前在抖音按「最多点赞」挑好一条（2026-12），菜详情里小窗口直接播放
  * 用抖音官方的嵌入播放器 open.douyin.com/player/video；点了才加载，不点不耗流量 */
-const DY_VIDS = {"番茄炒蛋":["6969493355952737566","273.9万"],"宫保鸡丁":["7170983687046106405","62.6万"],"鱼香肉丝":["6919429141607517455","184.8万"],"麻婆豆腐":["7071206735993752836","135.9万"],"红烧肉":["7057849800288374029","240.3万"],"糖醋排骨":["6935342343792921887","257.2万"],"红烧排骨":["6868570323764186376","195.4万"],"可乐鸡翅":["6650702201146608903","317.8万"],"回锅肉":["6916318472385465614","100.8万"],"青椒肉丝":["7075609508495494430","234.5万"],"酸辣土豆丝":["7345794197078756608","190.8万"],"地三鲜":["7270475285676559650","92.5万"],"水煮鱼":["7103455325155527973","75.7万"],"水煮肉片":["6952357457834315039","271.5万"],"辣椒炒肉":["7097513323259825412","167.6万"],"辣子鸡":["7067494907707018508","212.9万"],"蒜蓉西兰花":["7396234002270555442","10.5万"],"红烧茄子":["7099372088447749389","120.9万"],"鱼香茄子":["7065613332799130918","272.2万"],"清蒸鲈鱼":["7022528052970327309","59.9万"],"黄焖鸡":["7084799804785626381","144.7万"],"大盘鸡":["6887879805878963469","77.9万"],"京酱肉丝":["7566563295579098411","89.9万"],"锅包肉":["7057350513599220995","147.1万"],"糖醋里脊":["7216269701293378876","100.5万"],"番茄蛋汤":["7111662474688040226","76.1万"],"蛋炒饭":["6943418564812541192","218.7万"],"酸菜鱼":["7073060206359416098","108.5万"],"手撕包菜":["7478969000605535524","90.3万"],"白切鸡":["6914186843265273095","206.5万"],"小炒黄牛肉":["7001039580300463374","20.5万"],"孜然牛肉":["6868932889111694604","110.1万"],"酱爆鸡丁":["7076395522776436005","25.2万"],"蒜蓉粉丝蒸虾":["7669750577206660402","28.5万"],"香煎鸡腿排":["7628903622705519973","12.9万"],"肉末蒸蛋":["7075902583008808223","21.7万"],"黑椒牛柳":["7228869893188308281","22.6万"],"口水鸡":["6842983386450005259","130.5万"],"椒盐虾":["7549485317071768891","111.1万"],"干煎带鱼":["7212615994554977570","4.7万"],"蚝油牛肉":["6851115842684341517","104.1万"],"金汤肥牛":["6993520007544196360","15.4万"],"照烧鸡腿":["7257447638088305957","146.8万"],"滑蛋虾仁":["6936451799276719360","53.7万"],"咕咾肉":["7493107523961064761","98.7万"],"蒜泥白肉":["7089719123948653861","111.6万"],"啤酒鸭":["6850101796254403843","133.5万"],"干锅鸡":["7007595014599560456","12.7万"],"干锅虾":["7596680945357977722","82.2万"],"红烧狮子头":["7009626235315719437","56.3万"],"孜然烤羊排":["7055219196682161444","28.8万"],"红烧黄鱼":["7186120884233588007","25.0万"],"油焖大虾":["6656002359723920643","253.4万"],"梅菜扣肉":["7054481326509952286","110.0万"],"番茄牛腩":["6864859244928240904","105.8万"],"蒜蓉蒸扇贝":["7002805733771267343","14.2万"],"蒜蓉菠菜":["7029615697433021709","5.9万"],"剁椒鱼头":["7092195574924971277","185.7万"],"干煸四季豆":["7560616112053292351","6.7万"],"拍黄瓜":["7208517649842670885","188.6万"],"老醋木耳":["6892956373282327819","3.1万"],"白灼菜心":["7655132532912729509","35.3万"],"蒜蓉油麦菜":["7325779666919263522","20.6万"],"蚝油生菜":["6947608385378389278","18.9万"],"干锅花菜":["7117225339243285768","233.4万"],"虎皮青椒":["6822571459685158155","133.5万"],"醋溜白菜":["7167597074412735758","13.0万"],"清炒山药":["7545770069180108075","4.3万"],"凉拌海带丝":["7403287824394407183","13.4万"],"蒜蓉空心菜":["7642905381773491813","14.0万"],"清炒丝瓜":["6987204293648600351","12.8万"],"酸辣藕丁":["7584700693065796913","55.6万"],"凉拌苦瓜":["7121627212305927431","26.8万"],"蒜蓉粉丝蒸娃娃菜":["7072211907406597410","2.4万"],"清炒荷兰豆":["6780299032238525704","6.6万"],"油焖春笋":["7047041024144805151","5.7万"],"醋溜绿豆芽":["7569473707753322724","21.5万"],"家常豆腐":["7613688190746389098","97.9万"],"皮蛋豆腐":["7122757044913851661","22.8万"],"清炒西葫芦":["7039156882874862860","12.4万"],"白灼虾":["6941605917481831711","101.2万"],"葱爆羊肉":["7166859354153487646","55.0万"],"白灼秋葵":["7003249854017228043","111.3万"],"清炒芦笋":["7348464163603172649","5.7万"],"香菇油菜":["7058974453568490783","111.1万"],"清蒸南瓜":["7514274313592229171","2469"],"剁椒金针菇":["6575107292058881287","2.8万"],"椒盐杏鲍菇":["6839263077322460424","1.5万"],"姜汁芥蓝":["7051041268696141093","1861"],"凉拌莴笋丝":["6821447187189255435","32.2万"],"蒜蓉茼蒿":["7563264675291417898","36.4万"],"葱油芋艿":["7128311161413471499","1.3万"],"凉拌腐竹":["6971238892024384799","10.4万"],"木须肉":["6901528282995477768","69.7万"],"韭菜炒鸡蛋":["7207735504811445559","35.4万"],"土豆烧牛肉":["7560992433819946281","2.5万"],"蒜苗炒腊肉":["6999187896158686495","27.5万"],"芹菜炒牛肉":["7490163679309106432","7.5万"],"西兰花炒虾仁":["7396981941410598144","6.5万"],"荷兰豆炒腊肠":["7460457954962050363","4.8万"],"蚂蚁上树":["6652147686759763214","146.2万"],"肉末茄子":["7576566002663912379","41.7万"],"虾皮冬瓜":["7288254323090296083","7602"],"丝瓜炒蛋":["7542474888612318514","4.8万"],"苦瓜炒蛋":["7087371379904957709","4.2万"],"豇豆炒肉末":["7691886038483335857","2094"],"莴笋炒肉片":["7166564570868223245","11.3万"],"白菜猪肉炖粉条":["7710810185723399459","1.9万"],"香菇滑鸡":["7691244782824611930","23.9万"],"冬笋炒肉片":["7076029224598949159","5070"],"紫菜蛋花汤":["7602164813603532682","283.0万"],"冬瓜排骨汤":["7531037627479248166","11.0万"],"玉米排骨汤":["7060017638860262663","22.9万"],"莲藕排骨汤":["7023606463260118302","9.0万"],"酸辣汤":["6987680562047716644","126.9万"],"菠菜豆腐汤":["7490530514349133068","1.4万"],"冬瓜丸子汤":["7216631487347658023","5.3万"],"萝卜牛腩汤":["7286337009776413991","3.4万"],"丝瓜蛋汤":["7549776718358203684","5.3万"],"鲫鱼豆腐汤":["7074157913333435680","132.2万"],"山药鸡汤":["6934203644887715080","268"],"羊肉萝卜汤":["7492358640972729626","28.1万"],"花甲丝瓜汤":["7658095681172704553","2127"],"海带豆腐汤":["7537641741152374056","7934"],"金针菇肥牛汤":["7209583884386716980","26.0万"],"榨菜肉丝汤":["7257351296750079292","6.1万"],"罗宋汤":["7534380914067967283","45.1万"],"白菜豆腐汤":["7694208815356979121","249.8万"],"荠菜豆腐羹":["7042576709744413966","1.5万"],"腌笃鲜":["7631821623477226767","14.6万"],"菌菇汤":["7529471701730921787","19.9万"],"南瓜浓汤":["7036286721100746023","1.6万"],"青椒肉丝盖饭":["7706481118459071763","8.5万"],"红烧牛肉面":["6992959184497069351","63.4万"],"葱油拌面":["7708710712856070777","289.3万"],"麻婆豆腐饭":["6972133776138767616","1898"],"炸酱面":["6963459926135983395","117.8万"],"咖喱鸡肉饭":["7011299110015765791","16.0万"],"卤肉饭":["7083806613101874468","191.7万"],"腊肠煲仔饭":["6625410415171996931","3.2万"],"四川凉面":["6820820122974899467","18.5万"],"干炒牛河":["7612371577120644517","19.2万"],"雪菜肉丝面":["7217760786729438521","9.0万"],"皮蛋瘦肉粥":["6947630785876757793","208.6万"],"蛋包饭":["6803596866962525454","578.1万"],"滑蛋牛肉饭":["7569198142571152251","7.3万"],"阳春面":["6789923841511525639","179.1万"],"酸豆角肉末饭":["7412187088046591269","3.3万"],"番茄肥牛饭":["7645195028985433370","10.2万"],"蒜香排骨":["7003578538557312268","77.4万"],"粉蒸排骨":["7057429032568196382","28.8万"],"豉汁蒸排骨":["6993534299819609383","22.4万"],"红烧鸡块":["6870417407077403908","48.9万"],"三杯鸡":["7118296624538930432","17.3万"],"柠檬鸡翅":["6561350271308401923","5.9万"],"奥尔良烤翅":["7004442842290556172","51.3万"],"茄汁大虾":["7054859887146208519","60.4万"],"糖醋带鱼":["6649236407271296269","193.2万"],"清蒸鳕鱼":["7024356721208331551","4.6万"],"香煎三文鱼":["6828899306376793356","35.3万"],"爆炒鱿鱼":["6634711074799095048","9.3万"],"辣炒花甲":["6553204960476007687","70.7万"],"牙签牛肉":["7213660963906604300","29.0万"],"子姜炒鸭":["7123110356808994088","5.3万"],"水煮牛肉":["6999948422161665317","71.6万"],"凉拌鸡丝":["7114136279255731493","4.3万"],"卤牛肉":["6804726513045490948","29.1万"],"宫保虾球":["7449564737412615484","19.6万"],"煎猪排":["7703499203573571471","7.4万"],"椒麻鸡":["7547746040423845180","55.7万"],"小鸡炖蘑菇":["7000615908150398215","72.7万"],"香辣蟹":["6872622515877874947","34.7万"],"毛血旺":["6945437518670155021","172.0万"],"东坡肉":["6761317416556334340","80.6万"],"松鼠鳜鱼":["6918287802094456072","7.2万"],"盐焗鸡":["6966143928991010048","110.0万"],"蜜汁叉烧":["6841109505091063052","61.8万"],"清蒸大闸蟹":["7581415995220544818","18.3万"],"干锅牛蛙":["7094202475678371079","20.6万"],"烤鱼":["7545570509175491892","273.3万"],"清炒豆苗":["7459235933779496242","6299"],"花生拌菠菜":["7096663811163163918","405"],"糖拌西红柿":["6672605994851306756","55.2万"],"蒜蓉蒸茄子":["7098296373086309670","14.9万"],"香煎豆腐":["6953895957062847785","105.8万"],"凉拌金针菇":["7182513884857748775","11.6万"],"红烧冬瓜":["7523515044057222457","12.6万"],"拔丝地瓜":["7151688877118377257","114.9万"],"上汤娃娃菜":["7583950457056283931","53.2万"],"西芹百合":["7002464104321387790","1.3万"],"桂花糖藕":["7424086834965236992","19.3万"],"雪菜毛豆":["7253639505763224865","6098"],"盐水毛豆":["7121923103298522399","9.3万"],"腐乳空心菜":["7714271983835434282","2.4万"],"素炒三丝":["7569877208614750905","7.7万"],"凉拌豆干":["7500145532100545849","5776"],"咸蛋黄焗南瓜":["7626961167155580160","3.0万"],"芦蒿炒香干":["7084154893069585675","4135"],"清炒萝卜丝":["7413291685284793636","5942"],"番茄花菜":["7247804250338774284","6.2万"],"清炒蒜薹":["7603307285172272569","163"],"干锅土豆片":["7641173818345921370","20.7万"],"清炒藕片":["7689428089638109929","8.8万"],"松仁玉米":["6939786638067289381","11.3万"],"蚝油香菇":["6749435482947603715","27.2万"],"香椿炒鸡蛋":["7623605761209421082","25.3万"],"洋葱炒蛋":["7085627880855686430","27.7万"],"蒜薹炒肉":["7606560787331614138","22.6万"],"炸茄盒":["7314495059020254490","14.0万"],"客家酿豆腐":["7669349634934849353","5.7万"],"苦瓜酿肉":["6964592649923792131","16.4万"],"黄瓜炒肉片":["7221348422962515257","4778"],"西葫芦炒蛋":["7489007786735586560","20.3万"],"豆角土豆炖排骨":["7671129372547419407","1.0万"],"番茄鸡蛋面":["7064122863657307405","91.3万"],"酸辣粉":["6790638027707321600","170.8万"],"杏鲍菇炒肉":["7095647905662520612","50.4万"],"菠菜炒鸡蛋":["7234543412429491511","20.0万"],"芥蓝炒牛肉":["7081540607772020004","2.8万"],"炸藕盒":["7119807664216952071","123.9万"],"春笋炒肉":["7353249437122039090","5.0万"],"豌豆炒虾仁":["7254884975965736207","1.4万"],"蛋饺":["6909435229706947855","49.2万"],"尖椒炒蛋":["7674459079704313791","3922"],"土豆烧鸡块":["6674371254461517060","5.2万"],"芹菜香干炒肉丝":["7558433271164865851","2520"],"花菜炒腊肉":["7326125160262667556","1858"],"西湖牛肉羹":["7625499990677143787","41.2万"],"黄豆猪蹄汤":["7168764022991424775","15.0万"],"酸萝卜老鸭汤":["7175064495251787048","3.0万"],"鱼头豆腐汤":["7563132367997586714","8.7万"],"绿豆汤":["7106853668149923113","29.3万"],"番茄豆腐汤":["7013647184369421576","3.4万"],"冬瓜海带汤":["7611132820295217728","2.3万"],"萝卜丝虾皮汤":["6925248786126146823","1.4万"],"胡辣汤":["7595249835498835226","66.6万"],"海带排骨汤":["7534691680822955321","1.3万"],"番茄鱼片汤":["6975433856505761039","1.4万"],"青菜肉片汤":["7418171042796932371","281"],"酱油炒饭":["6997693510984011023","137.7万"],"菠萝炒饭":["7075320435985960203","92.7万"],"豆角焖面":["7668127457585510265","82.5万"],"油泼面":["6998084388441394439","61.1万"],"担担面":["7596995167165435162","28.4万"],"重庆小面":["6791264648638369039","128.0万"],"热干面":["6816963639367552260","61.7万"],"鸡蛋炒面":["7352852602624757033","7.8万"],"鸭血粉丝汤":["7114204105249230094","2.0万"],"南瓜小米粥":["7168090063362886926","2.6万"],"香菇鸡肉粥":["7590960552434025317","4.1万"],"荠菜馄饨":["7066001404862778661","7355"],"猪肉白菜饺子":["7315354597617437964","10.9万"],"韭菜盒子":["7113890105969921295","100.8万"],"葱油饼":["7064392718931234051","26.8万"],"番茄肉酱意面":["7617293797298815099","41.3万"],"炒年糕":["6906026892088888584","32.8万"],"番茄米线":["7277859863303114043","1.5万"],"剩饭泡饭":["7707957818003173732","3.0万"],"煎饭团":["6862680064606113035","64.0万"],"鸡蛋煎馒头片":["7372705676809866537","2562"],"饺子抱蛋":["6626272075373874446","34.2万"],"剩菜炒饭":["7592878881804208228","2.7万"],"剩菜烩面":["7714231100448591142","2.2万"],"红烧肉焖土豆":["7709484091116753984","4.5万"]};
+const DY_VIDS = {"番茄炒蛋":["6969493355952737566","273.9万"],"宫保鸡丁":["7170983687046106405","62.6万"],"鱼香肉丝":["6919429141607517455","184.8万"],"麻婆豆腐":["7071206735993752836","135.9万"],"红烧肉":["7057849800288374029","240.3万"],"糖醋排骨":["6935342343792921887","257.2万"],"红烧排骨":["6868570323764186376","195.4万"],"可乐鸡翅":["6650702201146608903","317.8万"],"回锅肉":["6916318472385465614","100.8万"],"青椒肉丝":["7075609508495494430","234.5万"],"酸辣土豆丝":["7345794197078756608","190.8万"],"地三鲜":["7270475285676559650","92.5万"],"水煮鱼":["7103455325155527973","75.7万"],"水煮肉片":["6952357457834315039","271.5万"],"辣椒炒肉":["7097513323259825412","167.6万"],"辣子鸡":["7067494907707018508","212.9万"],"蒜蓉西兰花":["7396234002270555442","10.5万"],"红烧茄子":["7099372088447749389","120.9万"],"鱼香茄子":["7065613332799130918","272.2万"],"清蒸鲈鱼":["7022528052970327309","59.9万"],"黄焖鸡":["7084799804785626381","144.7万"],"大盘鸡":["6887879805878963469","77.9万"],"京酱肉丝":["7566563295579098411","89.9万"],"锅包肉":["7057350513599220995","147.1万"],"糖醋里脊":["7216269701293378876","100.5万"],"番茄蛋汤":["7111662474688040226","76.1万"],"蛋炒饭":["6943418564812541192","218.7万"],"酸菜鱼":["7073060206359416098","108.5万"],"手撕包菜":["7478969000605535524","90.3万"],"白切鸡":["6914186843265273095","206.5万"],"小炒黄牛肉":["7001039580300463374","20.5万"],"孜然牛肉":["6868932889111694604","110.1万"],"酱爆鸡丁":["7076395522776436005","25.2万"],"蒜蓉粉丝蒸虾":["7669750577206660402","28.5万"],"香煎鸡腿排":["7628903622705519973","12.9万"],"肉末蒸蛋":["7075902583008808223","21.7万"],"黑椒牛柳":["7228869893188308281","22.6万"],"口水鸡":["6842983386450005259","130.5万"],"椒盐虾":["7549485317071768891","111.1万"],"干煎带鱼":["7212615994554977570","4.7万"],"蚝油牛肉":["6851115842684341517","104.1万"],"金汤肥牛":["6993520007544196360","15.4万"],"照烧鸡腿":["7257447638088305957","146.8万"],"滑蛋虾仁":["6936451799276719360","53.7万"],"咕咾肉":["7493107523961064761","98.7万"],"蒜泥白肉":["7089719123948653861","111.6万"],"啤酒鸭":["6850101796254403843","133.5万"],"干锅鸡":["7007595014599560456","12.7万"],"干锅虾":["7596680945357977722","82.2万"],"红烧狮子头":["7009626235315719437","56.3万"],"孜然烤羊排":["7055219196682161444","28.8万"],"红烧黄鱼":["7186120884233588007","25.0万"],"油焖大虾":["6656002359723920643","253.4万"],"梅菜扣肉":["7054481326509952286","110.0万"],"番茄牛腩":["6864859244928240904","105.8万"],"蒜蓉蒸扇贝":["7002805733771267343","14.2万"],"蒜蓉菠菜":["7029615697433021709","5.9万"],"剁椒鱼头":["7092195574924971277","185.7万"],"干煸四季豆":["7560616112053292351","6.7万"],"拍黄瓜":["7208517649842670885","188.6万"],"老醋木耳":["6892956373282327819","3.1万"],"白灼菜心":["7655132532912729509","35.3万"],"蒜蓉油麦菜":["7325779666919263522","20.6万"],"蚝油生菜":["6947608385378389278","18.9万"],"干锅花菜":["7117225339243285768","233.4万"],"虎皮青椒":["6822571459685158155","133.5万"],"醋溜白菜":["7167597074412735758","13.0万"],"清炒山药":["7545770069180108075","4.3万"],"凉拌海带丝":["7403287824394407183","13.4万"],"蒜蓉空心菜":["7642905381773491813","14.0万"],"清炒丝瓜":["6987204293648600351","12.8万"],"酸辣藕丁":["7584700693065796913","55.6万"],"凉拌苦瓜":["7121627212305927431","26.8万"],"蒜蓉粉丝蒸娃娃菜":["7072211907406597410","2.4万"],"清炒荷兰豆":["6780299032238525704","6.6万"],"油焖春笋":["7047041024144805151","5.7万"],"醋溜绿豆芽":["7569473707753322724","21.5万"],"家常豆腐":["7613688190746389098","97.9万"],"皮蛋豆腐":["7122757044913851661","22.8万"],"清炒西葫芦":["7039156882874862860","12.4万"],"白灼虾":["6941605917481831711","101.2万"],"葱爆羊肉":["7166859354153487646","55.0万"],"白灼秋葵":["7003249854017228043","111.3万"],"清炒芦笋":["7348464163603172649","5.7万"],"香菇油菜":["7058974453568490783","111.1万"],"清蒸南瓜":["7514274313592229171","2469"],"剁椒金针菇":["6575107292058881287","2.8万"],"椒盐杏鲍菇":["6839263077322460424","1.5万"],"姜汁芥蓝":["7051041268696141093","1861"],"凉拌莴笋丝":["6821447187189255435","32.2万"],"蒜蓉茼蒿":["7563264675291417898","36.4万"],"葱油芋艿":["7128311161413471499","1.3万"],"凉拌腐竹":["6971238892024384799","10.4万"],"木须肉":["6901528282995477768","69.7万"],"韭菜炒鸡蛋":["7207735504811445559","35.4万"],"土豆烧牛肉":["7560992433819946281","2.5万"],"蒜苗炒腊肉":["6999187896158686495","27.5万"],"芹菜炒牛肉":["7490163679309106432","7.5万"],"西兰花炒虾仁":["7396981941410598144","6.5万"],"荷兰豆炒腊肠":["7460457954962050363","4.8万"],"蚂蚁上树":["6652147686759763214","146.2万"],"肉末茄子":["7576566002663912379","41.7万"],"虾皮冬瓜":["7288254323090296083","7602"],"丝瓜炒蛋":["7542474888612318514","4.8万"],"苦瓜炒蛋":["7087371379904957709","4.2万"],"豇豆炒肉末":["7691886038483335857","2094"],"莴笋炒肉片":["7166564570868223245","11.3万"],"白菜猪肉炖粉条":["7710810185723399459","1.9万"],"香菇滑鸡":["7691244782824611930","23.9万"],"冬笋炒肉片":["7076029224598949159","5070"],"紫菜蛋花汤":["7602164813603532682","283.0万"],"冬瓜排骨汤":["7531037627479248166","11.0万"],"玉米排骨汤":["7060017638860262663","22.9万"],"莲藕排骨汤":["7023606463260118302","9.0万"],"酸辣汤":["6987680562047716644","126.9万"],"菠菜豆腐汤":["7490530514349133068","1.4万"],"冬瓜丸子汤":["7216631487347658023","5.3万"],"萝卜牛腩汤":["7286337009776413991","3.4万"],"丝瓜蛋汤":["7549776718358203684","5.3万"],"鲫鱼豆腐汤":["7074157913333435680","132.2万"],"山药鸡汤":["6934203644887715080","268"],"羊肉萝卜汤":["7492358640972729626","28.1万"],"花甲丝瓜汤":["7658095681172704553","2127"],"海带豆腐汤":["7537641741152374056","7934"],"金针菇肥牛汤":["7209583884386716980","26.0万"],"榨菜肉丝汤":["7257351296750079292","6.1万"],"罗宋汤":["7534380914067967283","45.1万"],"白菜豆腐汤":["7694208815356979121","249.8万"],"荠菜豆腐羹":["7042576709744413966","1.5万"],"腌笃鲜":["7631821623477226767","14.6万"],"菌菇汤":["7529471701730921787","19.9万"],"南瓜浓汤":["7036286721100746023","1.6万"],"青椒肉丝盖饭":["7706481118459071763","8.5万"],"红烧牛肉面":["6992959184497069351","63.4万"],"葱油拌面":["7708710712856070777","289.3万"],"麻婆豆腐饭":["6972133776138767616","1898"],"炸酱面":["6963459926135983395","117.8万"],"咖喱鸡肉饭":["7011299110015765791","16.0万"],"卤肉饭":["7083806613101874468","191.7万"],"腊肠煲仔饭":["6625410415171996931","3.2万"],"四川凉面":["6820820122974899467","18.5万"],"干炒牛河":["7612371577120644517","19.2万"],"雪菜肉丝面":["7217760786729438521","9.0万"],"皮蛋瘦肉粥":["6947630785876757793","208.6万"],"蛋包饭":["6803596866962525454","578.1万"],"滑蛋牛肉饭":["7569198142571152251","7.3万"],"阳春面":["6789923841511525639","179.1万"],"酸豆角肉末饭":["7412187088046591269","3.3万"],"番茄肥牛饭":["7645195028985433370","10.2万"],"蒜香排骨":["7003578538557312268","77.4万"],"粉蒸排骨":["7057429032568196382","28.8万"],"豉汁蒸排骨":["6993534299819609383","22.4万"],"红烧鸡块":["6870417407077403908","48.9万"],"三杯鸡":["7118296624538930432","17.3万"],"柠檬鸡翅":["6561350271308401923","5.9万"],"奥尔良烤翅":["7004442842290556172","51.3万"],"茄汁大虾":["7054859887146208519","60.4万"],"糖醋带鱼":["6649236407271296269","193.2万"],"清蒸鳕鱼":["7024356721208331551","4.6万"],"香煎三文鱼":["6828899306376793356","35.3万"],"爆炒鱿鱼":["6634711074799095048","9.3万"],"辣炒花甲":["6553204960476007687","70.7万"],"牙签牛肉":["7213660963906604300","29.0万"],"子姜炒鸭":["7123110356808994088","5.3万"],"水煮牛肉":["6999948422161665317","71.6万"],"凉拌鸡丝":["7114136279255731493","4.3万"],"卤牛肉":["6804726513045490948","29.1万"],"宫保虾球":["7449564737412615484","19.6万"],"煎猪排":["7703499203573571471","7.4万"],"椒麻鸡":["7547746040423845180","55.7万"],"小鸡炖蘑菇":["7000615908150398215","72.7万"],"香辣蟹":["6872622515877874947","34.7万"],"毛血旺":["6945437518670155021","172.0万"],"东坡肉":["6761317416556334340","80.6万"],"松鼠鳜鱼":["6918287802094456072","7.2万"],"盐焗鸡":["6966143928991010048","110.0万"],"蜜汁叉烧":["6841109505091063052","61.8万"],"清蒸大闸蟹":["7581415995220544818","18.3万"],"干锅牛蛙":["7094202475678371079","20.6万"],"烤鱼":["7545570509175491892","273.3万"],"清炒豆苗":["7459235933779496242","6299"],"花生拌菠菜":["7096663811163163918","405"],"糖拌西红柿":["6672605994851306756","55.2万"],"蒜蓉蒸茄子":["7098296373086309670","14.9万"],"香煎豆腐":["6953895957062847785","105.8万"],"凉拌金针菇":["7182513884857748775","11.6万"],"红烧冬瓜":["7523515044057222457","12.6万"],"拔丝地瓜":["7151688877118377257","114.9万"],"上汤娃娃菜":["7583950457056283931","53.2万"],"西芹百合":["7002464104321387790","1.3万"],"桂花糖藕":["7424086834965236992","19.3万"],"雪菜毛豆":["7253639505763224865","6098"],"盐水毛豆":["7121923103298522399","9.3万"],"腐乳空心菜":["7714271983835434282","2.4万"],"素炒三丝":["7569877208614750905","7.7万"],"凉拌豆干":["7500145532100545849","5776"],"咸蛋黄焗南瓜":["7626961167155580160","3.0万"],"芦蒿炒香干":["7084154893069585675","4135"],"清炒萝卜丝":["7413291685284793636","5942"],"番茄花菜":["7247804250338774284","6.2万"],"清炒蒜薹":["7603307285172272569","163"],"干锅土豆片":["7641173818345921370","20.7万"],"清炒藕片":["7689428089638109929","8.8万"],"松仁玉米":["6939786638067289381","11.3万"],"蚝油香菇":["6749435482947603715","27.2万"],"香椿炒鸡蛋":["7623605761209421082","25.3万"],"洋葱炒蛋":["7085627880855686430","27.7万"],"蒜薹炒肉":["7606560787331614138","22.6万"],"炸茄盒":["7314495059020254490","14.0万"],"客家酿豆腐":["7669349634934849353","5.7万"],"苦瓜酿肉":["6964592649923792131","16.4万"],"黄瓜炒肉片":["7221348422962515257","4778"],"西葫芦炒蛋":["7489007786735586560","20.3万"],"豆角土豆炖排骨":["7671129372547419407","1.0万"],"番茄鸡蛋面":["7064122863657307405","91.3万"],"酸辣粉":["6790638027707321600","170.8万"],"杏鲍菇炒肉":["7095647905662520612","50.4万"],"菠菜炒鸡蛋":["7234543412429491511","20.0万"],"芥蓝炒牛肉":["7081540607772020004","2.8万"],"炸藕盒":["7119807664216952071","123.9万"],"春笋炒肉":["7353249437122039090","5.0万"],"豌豆炒虾仁":["7254884975965736207","1.4万"],"蛋饺":["6909435229706947855","49.2万"],"尖椒炒蛋":["7674459079704313791","3922"],"土豆烧鸡块":["6674371254461517060","5.2万"],"芹菜香干炒肉丝":["7558433271164865851","2520"],"花菜炒腊肉":["7326125160262667556","1858"],"西湖牛肉羹":["7625499990677143787","41.2万"],"黄豆猪蹄汤":["7168764022991424775","15.0万"],"酸萝卜老鸭汤":["7175064495251787048","3.0万"],"鱼头豆腐汤":["7563132367997586714","8.7万"],"绿豆汤":["7106853668149923113","29.3万"],"番茄豆腐汤":["7013647184369421576","3.4万"],"冬瓜海带汤":["7611132820295217728","2.3万"],"萝卜丝虾皮汤":["6925248786126146823","1.4万"],"胡辣汤":["7595249835498835226","66.6万"],"海带排骨汤":["7534691680822955321","1.3万"],"番茄鱼片汤":["6975433856505761039","1.4万"],"青菜肉片汤":["7418171042796932371","281"],"酱油炒饭":["6997693510984011023","137.7万"],"菠萝炒饭":["7075320435985960203","92.7万"],"豆角焖面":["7668127457585510265","82.5万"],"油泼面":["6998084388441394439","61.1万"],"担担面":["7596995167165435162","28.4万"],"重庆小面":["6791264648638369039","128.0万"],"热干面":["6816963639367552260","61.7万"],"鸡蛋炒面":["7352852602624757033","7.8万"],"鸭血粉丝汤":["7114204105249230094","2.0万"],"南瓜小米粥":["7168090063362886926","2.6万"],"香菇鸡肉粥":["7590960552434025317","4.1万"],"荠菜馄饨":["7066001404862778661","7355"],"猪肉白菜饺子":["7315354597617437964","10.9万"],"韭菜盒子":["7113890105969921295","100.8万"],"葱油饼":["7064392718931234051","26.8万"],"番茄肉酱意面":["7617293797298815099","41.3万"],"炒年糕":["6906026892088888584","32.8万"],"番茄米线":["7277859863303114043","1.5万"],"剩饭泡饭":["7707957818003173732","3.0万"],"煎饭团":["6862680064606113035","64.0万"],"鸡蛋煎馒头片":["7372705676809866537","2562"],"饺子抱蛋":["6626272075373874446","34.2万"],"剩菜炒饭":["7592878881804208228","2.7万"],"剩菜烩面":["7714231100448591142","2.2万"],"红烧肉焖土豆":["7709484091116753984","4.5万"],"彩椒炒鸡丁":["6666614408451542286","3693"],"蘑菇炒鸡片":["7221827838339484986","1.7万"],"柠檬手撕鸡":["6809939378169711885","160.4万"],"香煎鸡胸肉":["7460468338355997992","10.7万"],"番茄龙利鱼":["7057117317171383565","8.4万"],"蛤蜊蒸蛋":["7591091938511557056","17.4万"],"白灼鱿鱼":["6969889836903779620","2.3万"],"芦笋炒牛肉":["7379906439675907365","2.7万"],"黄瓜炒虾仁":["7064023366881119519","17.0万"],"番茄炒虾仁":["7031382965959658760","3.1万"],"丝瓜炒虾仁":["6822879954011786508","9.7万"],"鲜虾豆腐煲":["7032948386622049572","12.4万"],"香干炒肉":["6822548498194418956","68.5万"],"木耳炒肉片":["7151679932626717965","5.6万"],"扬州炒饭":["7485961918218308900","180.6万"],"莲藕炒肉片":["7584623715854470463","3.9万"],"农家一碗香":["7511642163886001443","111.8万"],"肉末酸豆角":["7115295164872150285","27.5万"],"肉末豆腐":["7644014724991995171","61.8万"],"肉末粉丝煲":["6805111707397000462","4.1万"],"包菜炒五花肉":["7562480339092999459","1.7万"],"洋葱炒牛肉":["6816239396589784332","39.6万"],"葱爆牛肉":["7121292423719963935","32.4万"],"沙茶牛肉":["7260409406691577128","5.6万"],"咖喱土豆鸡":["7054414841896881440","7.7万"],"麻辣香锅":["7487881250221395240","216.1万"],"夫妻肺片":["6692840336512896269","43.8万"],"红焖羊肉":["7434347599538163002","12.7万"],"手抓羊肉":["6782750816764792077","104.9万"],"红烧猪蹄":["6996967801290329378","33.3万"],"梅子排骨":["7255227511146138891","128.0万"],"芋头蒸排骨":["6985807623312526628","39.5万"],"花雕醉鸡":["6704500341401980163","9728"],"避风塘炒虾":["7324278724894002482","7.1万"],"葱姜炒蟹":["6979799567126514983","34.1万"],"小葱拌豆腐":["7244011902219685176","3.1万"],"木耳炒山药":["7297151304076479778","18.4万"],"红烧日本豆腐":["7109674612522306831","13.8万"],"老虎菜":["7421833149530885402","34.3万"],"猪肚鸡汤":["6834696045117590788","47.2万"],"冬阴功汤":["7685024824011799286","7.2万"],"石锅拌饭":["7432292489987378444","32.4万"],"泰式炒河粉":["7657607711039906213","1.1万"],"海南鸡饭":["7374734316447829286","3.2万"],"泡菜炒饭":["7170620090629590308","12.1万"],"虾仁炒饭":["7438556600039738665","13.8万"],"照烧鸡腿饭":["6989532063191928105","78.0万"],"鸡丝凉面":["7637813786049144177","11.0万"],"鲜虾云吞面":["7304648173190974720","3535"],"新疆拌面":["7441147835073957177","5.7万"],"桂林米粉":["7580307505659324657","10.8万"],"星洲炒米粉":["7095658903211380008","1.6万"],"生滚鱼片粥":["7387739261203680549","6039"],"麻酱豇豆":["6979416113130048807","3.4万"],"素什锦":["7030364457922596109","7.2万"],"蒜蓉红薯叶":["7102983439934164237","8777"],"番茄烧茄子":["7628928623211726522","6.3万"],"香菇鸡汤":["7209988296846462267","6.3万"],"虾仁豆腐羹":["7517245494277770536","2.4万"],"黄瓜皮蛋汤":["7630729672501867702","17.7万"],"白菜粉丝丸子汤":["7107023296515804424","658"],"味噌豆腐汤":["7585183546996084005","1970"],"泡菜豆腐汤":["7613947468035656613","16.8万"],"番茄疙瘩汤":["7674199607471284130","4.6万"]};
 function dyVideo(d){
   const v = DY_VIDS[d.name]; if(!v) return '';
   // 打开菜详情就直接放好抖音播放器，点一下播放键就能看
@@ -3145,7 +3250,7 @@ function dyVideo(d){
   return `<div class="dyvid on"><div class="dyload">${ICO('play')}<span>抖音视频加载中…</span></div><iframe src="https://open.douyin.com/player/video?vid=${v[0]}&autoplay=0&width=100vw&height=100vh"
     onload="const l=this.parentNode.querySelector('.dyload'); if(l) setTimeout(()=>l.remove(), 2500)"
     allow="autoplay; fullscreen" allowfullscreen referrerpolicy="unsafe-url" title="「${esc(d.name)}」抖音高赞教程"></iframe></div>
-    <div class="dycap">抖音高赞教程 · ${v[1]} 赞 · 「${esc(d.name)}」点赞最多的一条</div>`;
+    <div class="dycap">抖音教程 · ${v[1]} 赞</div>`;
 }
 // 抖音播放器默认固定 324px 宽，窗口不一样宽时右边会留黑边。
 // 链接里加 width=100vw&height=100vh，播放器就铺满小窗口：上面视频按 9:16，下面 48px 是它自带的「去抖音」条
@@ -3163,10 +3268,10 @@ document.addEventListener('click', e=>{
   const a = e.target.closest('a[data-dy]'); if(!a) return;
   if(window.Android && Android.openDouyin){ e.preventDefault(); Android.openDouyin(a.dataset.dy + ' 做法'); }
 });
-function openDish(html){ $('dishBody').innerHTML = html; const dn = $('dishBody').querySelector('h3'); if(dn) Track.ev('看菜谱', {菜:dn.textContent}); $('dishSheet').hidden = false; fitDy($('dishBody')); $('dishSheet').querySelector('.sheet').scrollTop = 0; }
+function openDish(html){ $('dishBody').innerHTML = html; setTimeout(syncURL, 0); const dn = $('dishBody').querySelector('h3'); if(dn) Track.ev('看菜谱', {菜:dn.textContent}); $('dishSheet').hidden = false; fitDy($('dishBody')); $('dishSheet').querySelector('.sheet').scrollTop = 0; }
 /* 小缩略图：有照片用照片，没有就用类型图标 */
 /* 每张菜照片的主色：照片没出来前先铺这个颜色 */
-const DISH_COLOR = /*COLOR-DATA*/{"宫保鸡丁":"#af772a","辣子鸡":"#ac7147","小炒黄牛肉":"#914d1c","回锅肉":"#a59989","糖醋里脊":"#9f7563","白灼虾":"#bc6e4c","葱爆羊肉":"#97725b","孜然牛肉":"#b19650","酱爆鸡丁":"#9c6f3a","蒜蓉粉丝蒸虾":"#ad8268","肉末蒸蛋":"#876f55","香煎鸡腿排":"#9a7a6e","黑椒牛柳":"#9a7e4a","水煮肉片":"#79513c","口水鸡":"#945c33","椒盐虾":"#a48c74","白切鸡":"#b7a474","蚝油牛肉":"#816846","金汤肥牛":"#987d4e","京酱肉丝":"#a96e42","照烧鸡腿":"#b7895d","咕咾肉":"#a16033","蒜泥白肉":"#3a271f","红烧肉":"#d3ab99","可乐鸡翅":"#918875","糖醋排骨":"#936d57","清蒸鲈鱼":"#be977a","啤酒鸭":"#5a483d","水煮鱼":"#9c8d7a","酸菜鱼":"#857e73","干锅鸡":"#7c6035","干锅虾":"#987e69","红烧狮子头":"#686464","红烧黄鱼":"#6a583b","油焖大虾":"#9a6b51","梅菜扣肉":"#b09b8a","黄焖鸡":"#787567","大盘鸡":"#766351","蒜蓉蒸扇贝":"#ae9472","剁椒鱼头":"#9f8e7d","蒜蓉西兰花":"#a15832","酸辣土豆丝":"#7d7b73","蒜蓉菠菜":"#73745c","麻婆豆腐":"#7c604b","地三鲜":"#7a7149","鱼香茄子":"#866252","干煸四季豆":"#9f955e","拍黄瓜":"#88806a","老醋木耳":"#6b746a","蒜蓉油麦菜":"#998e73","蚝油生菜":"#81917a","红烧茄子":"#ad9454","虎皮青椒":"#ba9075","凉拌海带丝":"#cbd5cb","蒜蓉空心菜":"#a2a69b","凉拌苦瓜":"#66541e","清炒荷兰豆":"#726125","家常豆腐":"#a08557","皮蛋豆腐":"#b6a784","清炒西葫芦":"#8f8440","清炒芦笋":"#6e7471","香菇油菜":"#887245","白灼秋葵":"#9e9170","姜汁芥蓝":"#a09d77","凉拌腐竹":"#625f53","番茄炒蛋":"#8a7476","青椒肉丝":"#b29f7d","鱼香肉丝":"#ad8769","木须肉":"#90795c","韭菜炒鸡蛋":"#938255","土豆烧牛肉":"#c3a05e","蒜苗炒腊肉":"#776c69","芹菜炒牛肉":"#aaa882","西兰花炒虾仁":"#97815b","蚂蚁上树":"#926f4c","肉末茄子":"#846b59","苦瓜炒蛋":"#816e54","香菇滑鸡":"#785841","番茄蛋汤":"#6c5741","萝卜牛腩汤":"#84673e","酸辣汤":"#a46c31","菠菜豆腐汤":"#929584","冬瓜丸子汤":"#a49379","山药鸡汤":"#807463","海带豆腐汤":"#8b7968","榨菜肉丝汤":"#85786d","罗宋汤":"#82544a","荠菜豆腐羹":"#71756b","腌笃鲜":"#aaa49c","菌菇汤":"#a7a597","南瓜浓汤":"#de953b","番茄鸡蛋面":"#cd9357","蛋炒饭":"#6b6357","红烧牛肉面":"#9d957b","葱油拌面":"#8d836a","麻婆豆腐饭":"#907258","酸辣粉":"#a48e7a","炸酱面":"#b6aa96","咖喱鸡肉饭":"#ab946c","卤肉饭":"#896542","腊肠煲仔饭":"#785841","四川凉面":"#ad987d","干炒牛河":"#a49679","雪菜肉丝面":"#7f7663","皮蛋瘦肉粥":"#c8bdb2","蛋包饭":"#c6a073","阳春面":"#808277","蒜香排骨":"#795941","豉汁蒸排骨":"#a78463","红烧鸡块":"#92797b","三杯鸡":"#b3aba5","柠檬鸡翅":"#8f7b74","奥尔良烤翅":"#ad5e19","香煎三文鱼":"#c2b0a0","爆炒鱿鱼":"#a07e6d","辣炒花甲":"#9a8270","牙签牛肉":"#a37049","辣椒炒肉":"#c6bdac","锅包肉":"#9c7b64","红烧排骨":"#cbb27e","水煮牛肉":"#79513c","凉拌鸡丝":"#6f5b3c","卤牛肉":"#a97c49","宫保虾球":"#9a7852","煎猪排":"#9d8668","椒麻鸡":"#776546","香辣蟹":"#8f613b","毛血旺":"#b57e5b","东坡肉":"#ad6f52","松鼠鳜鱼":"#cba698","盐焗鸡":"#806c55","蜜汁叉烧":"#cd9965","清蒸大闸蟹":"#9e896c","干锅牛蛙":"#6e5d41","烤鱼":"#796950","清炒豆苗":"#677054","糖拌西红柿":"#9a5f55","蒜蓉蒸茄子":"#8d7151","香煎豆腐":"#756b5b","凉拌金针菇":"#c27b43","红烧冬瓜":"#9b703c","拔丝地瓜":"#736f59","上汤娃娃菜":"#bc6a34","西芹百合":"#ab9578","盐水毛豆":"#667553","腐乳空心菜":"#699564","素炒三丝":"#7f613f","清炒蒜薹":"#a2a293","清炒藕片":"#c19864","松仁玉米":"#b49d63","蒜薹炒肉":"#b09d51","客家酿豆腐":"#af9476","苦瓜酿肉":"#979484","黄瓜炒肉片":"#946d4f","西葫芦炒蛋":"#615142","豆角土豆炖排骨":"#95865e","炸藕盒":"#b88448","豌豆炒虾仁":"#836750","蛋饺":"#ad9f72","西湖牛肉羹":"#949486","绿豆汤":"#9f874e","番茄豆腐汤":"#866155","胡辣汤":"#b57c33","番茄鱼片汤":"#726455","酱油炒饭":"#48493a","菠萝炒饭":"#8c8177","油泼面":"#b1a897","担担面":"#917457","重庆小面":"#563b1b","热干面":"#684f2d","鸡蛋炒面":"#71614b","鸭血粉丝汤":"#95583c","荠菜馄饨":"#a5a58e","猪肉白菜饺子":"#796766","韭菜盒子":"#d3c8b8","葱油饼":"#765b49","番茄肉酱意面":"#a38e74","炒年糕":"#bc864e","番茄米线":"#805631","剩饭泡饭":"#d0ceb7","剩菜炒饭":"#979072","剩菜烩面":"#947454"}/*END-COLOR-DATA*/;
+const DISH_COLOR = /*COLOR-DATA*/{"宫保鸡丁":"#af772a","辣子鸡":"#ac7147","小炒黄牛肉":"#914d1c","回锅肉":"#a59989","糖醋里脊":"#9f7563","白灼虾":"#bc6e4c","葱爆羊肉":"#97725b","孜然牛肉":"#b19650","酱爆鸡丁":"#9c6f3a","蒜蓉粉丝蒸虾":"#ad8268","肉末蒸蛋":"#876f55","香煎鸡腿排":"#9a7a6e","黑椒牛柳":"#9a7e4a","水煮肉片":"#79513c","口水鸡":"#945c33","椒盐虾":"#a48c74","白切鸡":"#b7a474","蚝油牛肉":"#816846","金汤肥牛":"#987d4e","京酱肉丝":"#a96e42","照烧鸡腿":"#b7895d","咕咾肉":"#a16033","蒜泥白肉":"#3a271f","红烧肉":"#d3ab99","可乐鸡翅":"#918875","糖醋排骨":"#936d57","清蒸鲈鱼":"#be977a","啤酒鸭":"#5a483d","水煮鱼":"#9c8d7a","酸菜鱼":"#857e73","干锅鸡":"#7c6035","干锅虾":"#987e69","红烧狮子头":"#686464","红烧黄鱼":"#6a583b","油焖大虾":"#9a6b51","梅菜扣肉":"#b09b8a","黄焖鸡":"#787567","大盘鸡":"#766351","蒜蓉蒸扇贝":"#ae9472","剁椒鱼头":"#9f8e7d","蒜蓉西兰花":"#a15832","酸辣土豆丝":"#7d7b73","蒜蓉菠菜":"#73745c","麻婆豆腐":"#7c604b","地三鲜":"#7a7149","鱼香茄子":"#866252","干煸四季豆":"#9f955e","拍黄瓜":"#88806a","老醋木耳":"#6b746a","蒜蓉油麦菜":"#998e73","蚝油生菜":"#81917a","红烧茄子":"#ad9454","虎皮青椒":"#ba9075","凉拌海带丝":"#cbd5cb","蒜蓉空心菜":"#a2a69b","凉拌苦瓜":"#66541e","清炒荷兰豆":"#726125","家常豆腐":"#a08557","皮蛋豆腐":"#b6a784","清炒西葫芦":"#8f8440","清炒芦笋":"#6e7471","香菇油菜":"#887245","白灼秋葵":"#9e9170","姜汁芥蓝":"#a09d77","凉拌腐竹":"#625f53","番茄炒蛋":"#8a7476","青椒肉丝":"#b29f7d","鱼香肉丝":"#ad8769","木须肉":"#90795c","韭菜炒鸡蛋":"#938255","土豆烧牛肉":"#c3a05e","蒜苗炒腊肉":"#776c69","芹菜炒牛肉":"#aaa882","西兰花炒虾仁":"#97815b","蚂蚁上树":"#926f4c","肉末茄子":"#846b59","苦瓜炒蛋":"#816e54","香菇滑鸡":"#785841","番茄蛋汤":"#6c5741","萝卜牛腩汤":"#84673e","酸辣汤":"#a46c31","菠菜豆腐汤":"#929584","冬瓜丸子汤":"#a49379","山药鸡汤":"#807463","海带豆腐汤":"#8b7968","榨菜肉丝汤":"#85786d","罗宋汤":"#82544a","荠菜豆腐羹":"#71756b","腌笃鲜":"#aaa49c","菌菇汤":"#a7a597","南瓜浓汤":"#de953b","番茄鸡蛋面":"#cd9357","蛋炒饭":"#6b6357","红烧牛肉面":"#9d957b","葱油拌面":"#8d836a","麻婆豆腐饭":"#907258","酸辣粉":"#a48e7a","炸酱面":"#b6aa96","咖喱鸡肉饭":"#ab946c","卤肉饭":"#896542","腊肠煲仔饭":"#785841","四川凉面":"#ad987d","干炒牛河":"#a49679","雪菜肉丝面":"#7f7663","皮蛋瘦肉粥":"#c8bdb2","蛋包饭":"#c6a073","阳春面":"#808277","蒜香排骨":"#795941","豉汁蒸排骨":"#a78463","红烧鸡块":"#92797b","三杯鸡":"#b3aba5","柠檬鸡翅":"#8f7b74","奥尔良烤翅":"#ad5e19","香煎三文鱼":"#c2b0a0","爆炒鱿鱼":"#a07e6d","辣炒花甲":"#9a8270","牙签牛肉":"#a37049","辣椒炒肉":"#c6bdac","锅包肉":"#9c7b64","红烧排骨":"#cbb27e","水煮牛肉":"#79513c","凉拌鸡丝":"#6f5b3c","卤牛肉":"#a97c49","宫保虾球":"#9a7852","煎猪排":"#9d8668","椒麻鸡":"#776546","香辣蟹":"#8f613b","毛血旺":"#b57e5b","东坡肉":"#ad6f52","松鼠鳜鱼":"#cba698","盐焗鸡":"#806c55","蜜汁叉烧":"#cd9965","清蒸大闸蟹":"#9e896c","干锅牛蛙":"#6e5d41","烤鱼":"#796950","清炒豆苗":"#677054","糖拌西红柿":"#9a5f55","蒜蓉蒸茄子":"#8d7151","香煎豆腐":"#756b5b","凉拌金针菇":"#c27b43","红烧冬瓜":"#9b703c","拔丝地瓜":"#736f59","上汤娃娃菜":"#bc6a34","西芹百合":"#ab9578","盐水毛豆":"#667553","腐乳空心菜":"#699564","素炒三丝":"#7f613f","清炒蒜薹":"#a2a293","清炒藕片":"#c19864","松仁玉米":"#b49d63","蒜薹炒肉":"#b09d51","客家酿豆腐":"#af9476","苦瓜酿肉":"#979484","黄瓜炒肉片":"#946d4f","西葫芦炒蛋":"#615142","豆角土豆炖排骨":"#95865e","炸藕盒":"#b88448","豌豆炒虾仁":"#836750","蛋饺":"#ad9f72","西湖牛肉羹":"#949486","绿豆汤":"#9f874e","番茄豆腐汤":"#866155","胡辣汤":"#b57c33","番茄鱼片汤":"#726455","酱油炒饭":"#48493a","菠萝炒饭":"#8c8177","油泼面":"#b1a897","担担面":"#917457","重庆小面":"#563b1b","热干面":"#684f2d","鸡蛋炒面":"#71614b","鸭血粉丝汤":"#95583c","荠菜馄饨":"#a5a58e","猪肉白菜饺子":"#796766","韭菜盒子":"#d3c8b8","葱油饼":"#765b49","番茄肉酱意面":"#a38e74","炒年糕":"#bc864e","番茄米线":"#805631","剩饭泡饭":"#d0ceb7","剩菜炒饭":"#979072","剩菜烩面":"#947454","干煎带鱼":"#9e7451","滑蛋虾仁":"#a3865f","孜然烤羊排":"#a2823a","番茄牛腩":"#945947","手撕包菜":"#94805e","白灼菜心":"#847655","干锅花菜":"#6f5744","醋溜白菜":"#917a60","清炒山药":"#a18a73","清炒丝瓜":"#96906e","酸辣藕丁":"#d1c190","蒜蓉粉丝蒸娃娃菜":"#967f60","油焖春笋":"#8a6b51","醋溜绿豆芽":"#95836d","清蒸南瓜":"#a3622e","剁椒金针菇":"#947159","椒盐杏鲍菇":"#8c6d50","凉拌莴笋丝":"#9a8a69","蒜蓉茼蒿":"#877d5f","葱油芋艿":"#968569","荷兰豆炒腊肠":"#95856d","虾皮冬瓜":"#a08b6c","丝瓜炒蛋":"#9c8d6c","豇豆炒肉末":"#93936b","莴笋炒肉片":"#a68876","白菜猪肉炖粉条":"#7c6952","冬笋炒肉片":"#9e866e","紫菜蛋花汤":"#805410","冬瓜排骨汤":"#988670","玉米排骨汤":"#a08865","莲藕排骨汤":"#866b57","丝瓜蛋汤":"#92876e","鲫鱼豆腐汤":"#5c4f32","羊肉萝卜汤":"#887662","花甲丝瓜汤":"#85725d","金针菇肥牛汤":"#8a704e","白菜豆腐汤":"#9a876e","青椒肉丝盖饭":"#8e7960","滑蛋牛肉饭":"#9e876d","酸豆角肉末饭":"#b7a182","番茄肥牛饭":"#8b6851","粉蒸排骨":"#8f7057","茄汁大虾":"#a46843","糖醋带鱼":"#ae8569","清蒸鳕鱼":"#332c1a","子姜炒鸭":"#a5601e","小鸡炖蘑菇":"#9e7b57","花生拌菠菜":"#605646","桂花糖藕":"#80695d","雪菜毛豆":"#9e8037","凉拌豆干":"#7f7056","咸蛋黄焗南瓜":"#8d7252","芦蒿炒香干":"#515747","清炒萝卜丝":"#8e8274","番茄花菜":"#a8714e","干锅土豆片":"#b7893d","蚝油香菇":"#757753","香椿炒鸡蛋":"#704e26","洋葱炒蛋":"#93816a","炸茄盒":"#866e5c","杏鲍菇炒肉":"#8e785d","菠菜炒鸡蛋":"#928567","芥蓝炒牛肉":"#836d5a","春笋炒肉":"#ad9370","尖椒炒蛋":"#837255","土豆烧鸡块":"#9c6248","芹菜香干炒肉丝":"#6e6050","花菜炒腊肉":"#84705b","黄豆猪蹄汤":"#76624a","酸萝卜老鸭汤":"#7a6853","鱼头豆腐汤":"#76695d","冬瓜海带汤":"#7e755f","萝卜丝虾皮汤":"#8c8070","海带排骨汤":"#8c735c","青菜肉片汤":"#817152","豆角焖面":"#5e4426","南瓜小米粥":"#b37f34","香菇鸡肉粥":"#dcc181","彩椒炒鸡丁":"#a18766","蘑菇炒鸡片":"#9b8668","柠檬手撕鸡":"#978268","香煎鸡胸肉":"#99815e","番茄龙利鱼":"#8a664d","蛤蜊蒸蛋":"#9e886a","白灼鱿鱼":"#9f8a75","芦笋炒牛肉":"#937c62","黄瓜炒虾仁":"#9d8d73","番茄炒虾仁":"#a27b61","丝瓜炒虾仁":"#97866a","鲜虾豆腐煲":"#7a624d","香干炒肉":"#87725f","木耳炒肉片":"#8c7259","莲藕炒肉片":"#a18c73","农家一碗香":"#715b40","肉末酸豆角":"#836951","肉末豆腐":"#988163","肉末粉丝煲":"#725d4b","包菜炒五花肉":"#988163","洋葱炒牛肉":"#957e6a","葱爆牛肉":"#876d53","沙茶牛肉":"#95826a","咖喱土豆鸡":"#8d7256","麻辣香锅":"#67562f","夫妻肺片":"#675242","红焖羊肉":"#7e634d","手抓羊肉":"#8e7a67","红烧猪蹄":"#8d6e5a","梅子排骨":"#9b6b54","芋头蒸排骨":"#8f7764","花雕醉鸡":"#a2947c","避风塘炒虾":"#a77948","葱姜炒蟹":"#8e7258","小葱拌豆腐":"#9f937b","木耳炒山药":"#9a8872","红烧日本豆腐":"#7f6c52","麻酱豇豆":"#7c6d57","老虎菜":"#7a6b51","素什锦":"#836e5b","蒜蓉红薯叶":"#70664f","番茄烧茄子":"#765d4a","香菇鸡汤":"#775b47","猪肚鸡汤":"#6a594e","虾仁豆腐羹":"#7e6b5b","黄瓜皮蛋汤":"#7d7764","白菜粉丝丸子汤":"#847b61","味噌豆腐汤":"#c7b1a6","泡菜豆腐汤":"#755032","冬阴功汤":"#bb9570","番茄疙瘩汤":"#816243","扬州炒饭":"#b09966","虾仁炒饭":"#c1b598","泡菜炒饭":"#9d612e","石锅拌饭":"#867749","照烧鸡腿饭":"#7c583f","海南鸡饭":"#b4a990","鸡丝凉面":"#9a8165","鲜虾云吞面":"#8e7a5c","新疆拌面":"#826c5d","桂林米粉":"#bcb6a1","星洲炒米粉":"#aa906e","泰式炒河粉":"#a28c6e","生滚鱼片粥":"#918074","煎饭团":"#8c6c50","鸡蛋煎馒头片":"#846b4b","饺子抱蛋":"#c28d4a","剩鸡肉拌黄瓜":"#78603c","红烧肉焖土豆":"#5a4c2a"}/*END-COLOR-DATA*/;
 const DC = n => DISH_COLOR[n] || 'var(--ph)';
 document.addEventListener('load', e=>{ if(e.target.classList && e.target.classList.contains('dimg')) e.target.classList.add('ld'); }, true);
 /* 线条图标 */
@@ -3284,9 +3389,9 @@ function render(animateIdx){   // animateIdx: 'all' 全部翻转；数字 只翻
   // 顶部：返回 / 收藏 / 不想看 / 换一道；下面是主菜的圆角照片卡
   $('rhero').className = `rhero ${anim?'fadein':''}`;
   $('rhero').innerHTML = `<div class="rtop"><button class="rb back" id="backBtn" aria-label="返回">${ICO('back')}</button><div class="rbs">
-      <button class="rb ${fav?'on':''}" data-act="fav" data-i="${mi}" title="收藏" aria-label="收藏">${HEART(fav)}</button>
-      <button class="rb" data-act="block" data-i="${mi}" title="不想再看到这道菜" aria-label="不想再看到">${ICO('ban')}</button>
-      <button class="rb" data-i="${mi}" title="换一道主菜" aria-label="换一道">${ICO('refresh')}</button></div></div>
+      <button class="rb ${fav?'on':''}" data-act="fav" data-i="${mi}" title="收藏" aria-label="收藏">${HEART(fav)}<span>收藏</span></button>
+      <button class="rb" data-act="block" data-i="${mi}" title="不想再看到这道菜" aria-label="不想再看到">${ICO('ban')}<span>不想看</span></button>
+      <button class="rb" data-i="${mi}" title="换一道主菜" aria-label="换一道">${ICO('refresh')}<span>换一道</span></button></div></div>
     <div class="rphoto ${im?'':'none t-'+m.type}" style="--dc:${DC(m.name)}" data-open="${mi}">${im?`<img class="dimg" src="img/${im[0]}" alt="${m.name}" onerror="this.parentNode.classList.add('none','t-${m.type}');this.replaceWith(Object.assign(document.createElement('span'),{className:'plate',textContent:'${TYPE_ICON[m.type]}'}))">`:`<span class="plate">${TYPE_ICON[m.type]}</span>`}
       <span class="rbadge">今日主菜${m.big?' · 大菜':''}</span>
       ${!im ? '' : im[3] ? `<a class="credit" href="${im[3]}" target="_blank" rel="noopener">${ICO('camera')} ${esc(im[1]||'佚名')} · ${esc(im[2])}</a>`
@@ -3409,7 +3514,7 @@ const Track = {
     s.onload = () => { const q = this.q; this.q = []; q.forEach(a=>this.send(a)); };
     s.onerror = () => { this.q = []; };                        // 没网或被拦：不影响使用
     document.head.appendChild(s);
-    this.page('吃什么');
+    this.page(PAGE_NAME[pageNow()]);
   },
   send(a){ try{ const p = window.umami && umami.track(...a); p && p.catch && p.catch(()=>{}); }catch(e){} },
   push(...a){ if(!this.on()) return; window.umami ? this.send(a) : this.q.length<30 && this.q.push(a); },
@@ -3477,7 +3582,7 @@ const Sound = {
   },
   render(){
     const b = $('sndBtn'); if(!b) return;
-    b.innerHTML = ICO(this.on ? 'vol' : 'mute');
+    b.innerHTML = ICO(this.on ? 'vol' : 'mute') + `<span>声音${this.on ? '开' : '关'}</span>`;
     b.setAttribute('aria-label', this.on ? '转盘声音：开（点一下静音）' : '转盘声音：关（点一下打开）');
   }
 };
@@ -3564,7 +3669,7 @@ function showResult(on){
   document.body.classList.toggle('res', on);   // 结果页：底部导航换成「再转 / 就吃这套」
   try{ window.Android && Android.setDarkStatusIcons && Android.setDarkStatusIcons(!on && !matchMedia('(prefers-color-scheme: dark)').matches); }catch(e){}   // 结果页是深色大图，用浅色状态栏图标
   $('shopFold').open = false;
-  window.scrollTo({top:0}); setTimeout(updEatHint, 60);
+  window.scrollTo({top:0}); setTimeout(updEatHint, 60); syncURL();
 }
 
 function swapDish(i){
@@ -3593,14 +3698,14 @@ function syncChips(){
   set('budgetChips', v=>v===state.budget);
   renderConds();
 }
-/* 人数下面的小按钮：没设过写「预算 · 忌口」，设了一项就写那一项，设了几项写「已设 N 项」；点开是面板 */
+/* 人数下面的小按钮：没设过写「预算 · 忌口」，设过就直接写设了什么（最多两样，多的写 +N）；点开是面板 */
 const LEVEL_SHOW = {简单:'简单快手', 中等:'家常中等', 挑战:'想挑战'};
 function renderConds(){
   const b = region().b, m = money;
   const bud = ({经济:`${m(b[0])} 以下`, 普通:`${m(b[0])}–${m(b[1]).replace(region().sym,'')}`, 丰富:`${m(b[1])}–${m(b[2]).replace(region().sym,'')}`})[state.budget];
   const bits = [...(bud ? [`预算 ${bud}`] : []), ...(LEVEL_SHOW[state.level] ? [LEVEL_SHOW[state.level]] : []), ...(store.avoid.length ? [`忌口 ${store.avoid.length} 样`] : [])];
-  const txt = !bits.length ? '预算 · 忌口' : bits.length===1 ? bits[0].replace(/^预算 /, "") : `已设 ${bits.length} 项`;
-  $('conds').innerHTML = `<button class="cond ${bits.length?'set':''}" id="condEdit" aria-label="预算、难度、忌口${bits.length?`：${bits.join('，')}`:''}">${txt} ›</button>`;
+  const show = bits.map(t=>t.replace(/^预算 /, '').replace(' 以下', '以下')), more = show.length>2 ? `+${show.length-2} ` : '', txt = !bits.length ? '预算 · 忌口' : show.slice(0,2).join(' · ');
+  $('conds').innerHTML = `<button class="cond ${bits.length?'set':''}" id="condEdit" aria-label="预算、难度、忌口${bits.length?`：${bits.join('，')}`:''}" title="${bits.join(' · ')||'设置预算、难度、忌口'}"><span>${txt}</span> ${more}›</button>`;
 }
 /* 今天的灵感：按季节、天气、收藏挑几道有照片的菜，点开直接看做法 */
 function renderIdeas(){
@@ -3644,15 +3749,15 @@ $('cityForm').addEventListener('submit', async e=>{
     const list = (d.results || []).filter(c=>{ const k = c.name+'|'+(c.admin1||'')+'|'+(c.country||''); return !seen.has(k) && seen.add(k); });
     state.cityList = list;
     $('cityRes').innerHTML = list.length
-      ? list.map((c,i)=>`<button data-ci="${i}">${esc(c.name)}<small>${esc([c.admin1, c.country].filter(Boolean).join(' · '))}</small></button>`).join('')
+      ? list.map((c,i)=>`<button data-ci="${i}">${esc(toHans(c.name))}<small>${esc([c.admin1, c.country].map(toHans).filter(Boolean).join(' · '))}</small></button>`).join('')
       : '<div class="cityhint">没找到，换个写法试试（中文或英文都行）</div>';
   }catch(err){ $('cityRes').innerHTML = '<div class="cityhint">网络连不上，稍后再试</div>'; }
 });
 $('cityRes').addEventListener('click', e=>{
   const b = e.target.closest('[data-ci]'); if(!b) return;
   const c = state.cityList[+b.dataset.ci];
-  useCity({name:c.name, lat:c.latitude, lon:c.longitude, cc:c.country_code});
-  $('citySheet').hidden = true; toast(`已切到 ${c.name}，按那里的天气推荐`);
+  useCity({name:cityName(c.name), lat:c.latitude, lon:c.longitude, cc:c.country_code});
+  $('citySheet').hidden = true; toast(`已切到 ${cityName(c.name)}，按那里的天气推荐`);
 });
 $('cityGps').addEventListener('click', ()=>{
   manualCity = null; try{ localStorage.removeItem(CITY_KEY); }catch(e){}
@@ -3660,9 +3765,9 @@ $('cityGps').addEventListener('click', ()=>{
   $('citySheet').hidden = true; initWeather();
 });
 $('condDone').addEventListener('click', ()=>{ $('condSheet').hidden = true; renderIdeas(); refreshRing(); });
-$('dishClose').addEventListener('click', ()=>{ $('dishSheet').hidden = true; });
-['condSheet','dishSheet'].forEach(id=>$(id).addEventListener('click', e=>{ if(e.target.id===id){ $(id).hidden = true; if(id==='condSheet'){ renderIdeas(); refreshRing(); } } }));
-document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ $('condSheet').hidden = true; $('dishSheet').hidden = true; } });
+$('dishClose').addEventListener('click', ()=>{ $('dishSheet').hidden = true; syncURL(); });
+['condSheet','dishSheet'].forEach(id=>$(id).addEventListener('click', e=>{ if(e.target.id===id){ $(id).hidden = true; if(id==='condSheet'){ renderIdeas(); refreshRing(); } else syncURL(); } }));
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ $('condSheet').hidden = true; $('dishSheet').hidden = true; syncURL(); } });
 /* 预算按钮：金额跟着地区的货币变 */
 function renderBudgetChips(){
   const b = region().b, m = money;
@@ -3732,7 +3837,7 @@ $('result').addEventListener('click', e=>{
   if(b.dataset.act==='fav'){
     const on = !store.favs.includes(d.name);
     store.favs = on ? [...store.favs, d.name] : store.favs.filter(n=>n!==d.name);
-    b.classList.toggle('on', on); b.innerHTML = HEART(on);
+    b.classList.toggle('on', on); b.innerHTML = HEART(on) + (b.classList.contains('rb') ? '<span>收藏</span>' : '');
     saveSettings(); renderMyList();
     toast(on ? `收藏了「${d.name}」，以后更容易转到它` : `取消收藏「${d.name}」`);
   }else if(b.dataset.act==='block'){
@@ -3989,10 +4094,10 @@ function renderStats(){
   const sub = firstDay ? `记录第 ${daysAgo(firstDay)+1} 天${flv.length?` · 口味偏好：${flv.slice(0,2).map(([f])=>FLV_NAME[f]||f).join('、')}`:''}` : '还没有记录，抽到喜欢的点「就吃这套」就会记下';
 
   const fresh = !store.history.length;      // 还没记过：不摆一堆 0，只放一张引导卡
-  let html = `<div class="me"><div class="av">${ICO('user')}</div><div><b>我的饭桌</b><small>${fresh?'记下吃过的，越用越懂你':sub}</small></div><button class="sndme" id="sndBtn" aria-label="${Sound.on?'转盘声音：开（点一下静音）':'转盘声音：关（点一下打开）'}">${ICO(Sound.on?'vol':'mute')}</button></div>`;
+  let html = `<div class="me"><div class="av">${ICO('user')}</div><div><b>我的饭桌</b><small>${fresh?'记下吃过的，越用越懂你':sub}</small></div><button class="sndme" id="sndBtn" aria-label="${Sound.on?'转盘声音：开（点一下静音）':'转盘声音：关（点一下打开）'}">${ICO(Sound.on?'vol':'mute')}<span>声音${Sound.on?'开':'关'}</span></button></div>`;
   if(fresh) html += `<section class="box first"><b>从第一顿开始</b><ol><li><i>1</i>转一下，看看今天吃什么</li><li><i>2</i>喜欢就点「就吃这套」</li><li><i>3</i>回到这里看打卡日历、口味偏好和花费</li></ol>
     <button class="bigbtn" id="firstGo">${ICO('dice')} 去转第一顿</button></section>`;
-  else html += `<section class="card-o kpi"><div><b>${hist30.length}</b><small>近 30 天下厨天数</small></div>
+  else html += `<p class="mydata">${ICO('check')}<span>按你点过「就吃这套」的 ${store.history.length} 天算的，只记在这台设备上</span></p><section class="card-o kpi"><div><b>${hist30.length}</b><small>近30天下厨</small></div>
       <div><b>${counts.size}</b><small>不同的菜</small></div><div><b>${hist30.length?money(perMeal):'—'}</b><small>平均每人每餐</small></div></section>`;
 
   // 环形图：吃了哪些类型
@@ -4243,20 +4348,80 @@ $('weekResult').addEventListener('change', e=>{
 
 /* 顶部切换页面 */
 const PAGES = ['drawPage','weekPage','fridgePage','statsPage'];
+const PAGE_NAME = {drawPage:'吃什么', weekPage:'一周', fridgePage:'清冰箱', statsPage:'我的'};
+const pageNow = () => PAGES.find(p=>!$(p).hidden) || 'drawPage';
+function goPage(id){
+  document.querySelectorAll('.tab').forEach(t=>{ const on = t.dataset.page===id; t.classList.toggle('active', on); on ? t.setAttribute('aria-current','page') : t.removeAttribute('aria-current'); });
+  PAGES.forEach(p=>{ $(p).hidden = p!==id; });
+  document.body.classList.toggle('res', id==='drawPage' && !$('result').hidden);
+  // 切回来时，清冰箱里新填的食材会反映到购物清单的「冰箱里已有」
+  if(id==='drawPage' && state.current && !$('result').hidden) renderShopFold();
+  if(id==='weekPage' && state.week) $('weekShop').innerHTML = shopListHTML(weekAllItems(), state.weekChecked);
+  if(id==='weekPage') renderWeekDemo();
+  if(id==='statsPage') renderStats();
+  window.scrollTo({top:0});
+}
 $('nav').addEventListener('click', e=>{
   const b = e.target.closest('.tab'); if(!b) return;
   // 已经在「吃什么」页又点一次：从结果页回到转盘
   if(b.dataset.page==='drawPage' && !$('drawPage').hidden && !$('result').hidden){ showResult(false); return; }
-  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active', t===b));
-  PAGES.forEach(p=>{ $(p).hidden = p!==b.dataset.page; });
-  Track.page({drawPage:'吃什么', weekPage:'一周', fridgePage:'清冰箱', statsPage:'我的'}[b.dataset.page]);
-  // 切回来时，清冰箱里新填的食材会反映到购物清单的「冰箱里已有」
-  if(b.dataset.page==='drawPage' && state.current && !$('result').hidden) renderShopFold();
-  if(b.dataset.page==='weekPage' && state.week) $('weekShop').innerHTML = shopListHTML(weekAllItems(), state.weekChecked);
-  if(b.dataset.page==='weekPage') renderWeekDemo();
-  if(b.dataset.page==='statsPage') renderStats();
-  window.scrollTo({top:0});
+  goPage(b.dataset.page); Track.page(PAGE_NAME[b.dataset.page]); syncURL();
 });
+
+/* ---------- 网址跟着页面走 ----------
+ * #/ 转盘　#/menu 转到的这套菜　#/week 一周　#/fridge 清冰箱　#/me 我的；后面再接 /菜名 = 打开着这道菜的做法
+ * 刷新、后退、把网址发给别人都能回到同一页。安卓 App 里没有地址栏，返回键也由 App 自己管，所以不改网址。 */
+const ROUTE = {weekPage:'week', fridgePage:'fridge', statsPage:'me'};
+const routeOn = !window.Android && location.protocol.startsWith('http');
+const hashNow = () => { try{ return decodeURIComponent(location.hash) || '#/'; }catch(e){ return '#/'; } };
+function wantHash(){
+  const p = pageNow(), dish = !$('dishSheet').hidden && $('dishBody').querySelector('h3');
+  return '#/' + [p==='drawPage' ? ($('result').hidden ? '' : 'menu') : ROUTE[p], dish ? dish.textContent.trim() : ''].filter(Boolean).join('/');
+}
+let routing = false;
+function syncURL(){
+  if(!routeOn || routing) return;
+  const want = wantHash(), now = hashNow(); if(want===now) return;
+  // 关掉做法、从结果页返回：等于按一次后退，不再多堆一条历史
+  if(history.state && history.state.from===want && now.length>want.length) history.back();
+  else history.pushState({from:now}, '', want);
+}
+function applyRoute(){
+  if(!routeOn) return;
+  const seg = hashNow().replace(/^#\/?/, '').split('/').filter(Boolean), menu = seg[0]==='menu' && !!state.current;
+  const page = Object.keys(ROUTE).find(k=>ROUTE[k]===seg[0]) || 'drawPage';
+  const d = DISH_BY_NAME.get(seg[0]==='menu' || ROUTE[page] ? seg[1] : seg[0]);
+  routing = true;
+  try{
+    if(pageNow()!==page) goPage(page);
+    if(page==='drawPage' && $('result').hidden===menu){ showResult.inVT = true; try{ showResult(menu); } finally{ showResult.inVT = false; } }
+    const open = !$('dishSheet').hidden && $('dishBody').querySelector('h3');
+    if(!d) $('dishSheet').hidden = true;
+    else if(!open || open.textContent.trim()!==d.name) openDish(dishDetail(d));
+  } finally{ routing = false; }
+  if(wantHash()!==hashNow()) history.replaceState(history.state, '', wantHash());   // 网址不认识、或那套菜已经没了：改成实际所在的页
+}
+/* 转到的菜和排好的一周：刷新后还在（只存在这个标签页里，关掉就没了） */
+const KEEP_KEY = 'chifan-keep';
+const packSet = x => ({notes:x.notes, items:x.items.map(i=>({slot:i.slot, n:i.dish.name}))});
+const openSet = x => { const items = x.items.map(i=>({slot:i.slot, dish:DISH_BY_NAME.get(i.n)})); return items.length && items.every(i=>i.dish) ? {notes:x.notes||[], items} : null; };
+function keepState(){
+  try{ sessionStorage.setItem(KEEP_KEY, JSON.stringify({day:todayStr(), cur:state.current && packSet(state.current), chk:[...state.checked], ate:$('eatBtn').disabled,
+    week:state.week && state.week.days.map(x=>({dt:+x.dt, set:packSet(x.set)})), wchk:[...state.weekChecked]})); }catch(e){}
+}
+function restoreState(){
+  let k; try{ k = JSON.parse(sessionStorage.getItem(KEEP_KEY)); }catch(e){} if(!k || k.day!==todayStr()) return;
+  try{
+    const c = k.cur && openSet(k.cur);
+    if(c){ state.current = c; state.checked = new Set(k.chk); render(-1); if(k.ate){ $('eatBtn').disabled = true; $('eatBtn').innerHTML = ICO('check')+' 已记下'; } }
+    const days = (k.week||[]).map(x=>({dt:new Date(x.dt), set:x.set.items.length ? openSet(x.set) : {notes:x.set.notes, items:[]}}));
+    if(days.length && days.every(x=>x.set)){ state.week = {days}; state.weekChecked = new Set(k.wchk); renderWeek(-1); }
+  }catch(e){ state.current = null; state.week = null; }
+}
+addEventListener('pagehide', keepState);
+addEventListener('popstate', ()=>{ const p = pageNow(); applyRoute(); if(pageNow()!==p) Track.page(PAGE_NAME[pageNow()]); });
+/* 只有图标的按钮：鼠标停上去显示它是干什么的 */
+document.addEventListener('mouseover', e=>{ const b = e.target.closest && e.target.closest('button[aria-label]:not([title])'); if(b) b.title = b.getAttribute('aria-label'); });
 
 /* =====================================================================
  * 11. 清冰箱：输入家里有的食材 / 剩菜，找出能做的菜
@@ -4359,6 +4524,8 @@ function renderFridgeInput(){
   if(!state.fridge.includes(fridgeUI.sel)) fridgeUI.sel = '';
   $('fridgeTitle').textContent = pick ? '冰箱里有什么？' : '清冰箱';
   $('fridgeClear').hidden = !n; $('fridgePick').hidden = !pick; $('fridgeMine').hidden = pick; $('fridgeResult').hidden = pick;
+  $('fridgeNote').innerHTML = n ? `<p class="mydata">${ICO('check')}<span>你存的 ${n} 样，只记在这台设备上</span></p>`
+    : `<div class="fzempty">${ICO('fridge')}<div><b>冰箱还是空的</b><small>下面是常见食材，家里有哪样就点哪样</small></div></div>`;
   if(pick){
     $('fridgeCats').innerHTML = Object.entries(FRIDGE_CAT).map(([k,t])=>`<button data-cat="${k}" class="${k===fridgeUI.cat?'on':''}" aria-pressed="${k===fridgeUI.cat}">${t}</button>`).join('');
     const list = FRIDGE_QUICK[fridgeUI.cat], cutAt = !fridgeUI.all && list.length>12 ? 11 : list.length;
@@ -4497,6 +4664,7 @@ renderFridgeInput();
 buildWheel(wheelLabels());
 
 $('footer').innerHTML = `吃了么？· 菜品库共 ${DISHES.filter(d=>!d.leftover).length} 道菜 + ${DISHES.filter(d=>d.leftover).length} 道剩菜改造<br>菜品照片来自 Wikimedia Commons、Flickr（经 Openverse）、Pixabay 等免费授权图库，部分为 AI 生成（已标注），点开菜品可看作者和授权 · 天气来自 Open-Meteo`;
+restoreState(); applyRoute();
 initWeather();
 
 // 发布成网站后注册离线缓存（没网也能打开）；本地文件或安卓 App 里会自动跳过
