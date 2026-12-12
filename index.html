@@ -2697,14 +2697,21 @@ function pickForSlot(slot, chosen, notes, extraExclude=[]){
     if(pool.length < SOFT_MIN && lv.recent) add(ok({...lv, recent:0}), 0.6);
     if(pool.length < SOFT_MIN && lv.pref) add(ok(lv, nearPrefs), 0.5);
     if(pool.length < SOFT_MIN && lv.big) add(ok({...lv, big:0}), 0.4);
+    // 条件选得太多，只剩一两道：先放宽口味（这套里已经有一道符合的才放），再放宽当季（低脂、难度、忌口不动），抽到时说明一声
+    const loose = new Map(), addLoose = (arr, why) => { for(const d of arr) if(!names.has(d.name)) loose.set(d.name, why); add(arr, 0.5); };
+    if(pool.length < ROTATE_MIN && lv.req && slot.req && chosen.some(d=>d.flavors.includes(slot.req))) addLoose(ok({...lv, req:0, recent:0}), FLAVOR_LABEL[slot.req]);
+    if(pool.length < ROTATE_MIN && lv.pref && state.prefs.has('当季')) addLoose(ok({...lv, recent:0}, d=>!state.prefs.has('低卡') || isLowCal(d)), '当季');
     const tn = slot.type==='饭面' ? '饭面' : slot.type+'菜';
     if(!lv.req && slot.req) notes.add(`符合「${FLAVOR_LABEL[slot.req]}」的${tn}不够了，这一道适当放宽了口味条件`);
     if(!lv.hard && slot.hard) notes.add(`有挑战的${tn}不够了，这一道换成了家常做法`);
     if(!lv.pref && state.prefs.size) notes.add(`「${[...state.prefs].map(prefName).join('」「')}」的${tn}不够了，这一道放宽了条件`);
     if(!lv.diff) notes.add(`「${LEVELS[state.level].label}」的${tn}不够了，这一道稍微难一点`);
     if(!lv.noSpicy) notes.add('清淡的菜不够，这次放进了一道带辣的菜');
-    // 权重 = 分数的 1.5 次方（原来是平方，高分的几道菜占得太多）× 最近抽到过的降权
-    return weightedPick(pool, ([d,f])=>{ const s=score(d, chosen); return Math.pow(s, 1.5) * f * fatigue(d.name); })[0];
+    // 轮着来：符合条件的菜里，最近出现过的那一大半先歇着，从剩下的里面挑
+    const rest = restSet(pool.map(([d])=>d.name)), open = pool.filter(([d])=>!rest.has(d.name));
+    const got = weightedPick(open, ([d,f])=>score(d, chosen) * f * fatigue(d.name))[0];
+    if(loose.has(got.name)) notes.add(`为了不老是重复，「${got.name}」放宽了「${loose.get(got.name)}」`);
+    return got;
   }
   return null;
 }
@@ -2714,7 +2721,18 @@ function nearPrefs(d){
   if(state.prefs.has('低卡') && d.kcal > LOWCAL_MAX[d.type]*1.35) return false;
   return true;
 }
-const SOFT_MIN = 8;
+const SOFT_MIN = 8, ROTATE_MIN = 6;      // 少于 ROTATE_MIN 道就轮不开，再放宽口味或当季
+
+/* 出现过的菜按先后排队（最近的在最后），记在本机。每次挑菜，符合条件的菜里最近出现过的 REST_SHARE 先不参加，
+ * 所以条件再窄，也要等其它菜大多轮过一遍，同一道才会再来 */
+const SEQ_KEY = 'chifan-seq', REST_SHARE = 0.7;
+let seenSeq = [];
+try{ const a = JSON.parse(localStorage.getItem(SEQ_KEY)); if(Array.isArray(a)) seenSeq = a; }catch(e){}
+function restSet(names){
+  if(state.dow!==null) return new Set();                       // 排一周菜单有自己的不重复规则
+  const inPool = new Set(names);
+  return new Set(seenSeq.filter(n=>inPool.has(n)).slice(-Math.floor(names.length*REST_SHARE) || Infinity));
+}
 
 /* 最近几天抽到过（不管吃没吃）的菜，暂时少出现。记在本机，关掉 App 再打开也记得 */
 const SHOWN_KEY = 'chifan-shown';
@@ -2730,23 +2748,30 @@ function markShown(names){
   const t = todayStr(new Date()), now = dayNum(t);
   for(const n of names) shown[n] = t;
   for(const n in shown) if(now - dayNum(shown[n]) > 10) delete shown[n];   // 只记最近 10 天
-  try{ localStorage.setItem(SHOWN_KEY, JSON.stringify(shown)); }catch(e){}
+  const now2 = new Set(names); seenSeq = [...seenSeq.filter(n=>!now2.has(n)), ...now2];
+  try{ localStorage.setItem(SHOWN_KEY, JSON.stringify(shown)); localStorage.setItem(SEQ_KEY, JSON.stringify(seenSeq)); }catch(e){}
 }
 
 /* 生成一整套菜；选了预算的话多抽几次，挑落在预算范围里的（实在没有就挑最接近的） */
 function generateSet(){
   if(state.budget==='不限') return generateSetOnce();
   const [lo, hi] = budgetRange();
-  let best = null, bestGap = Infinity;
+  const tries = [];
   for(let k=0; k<30; k++){
     const set = generateSetOnce();
     if(!set.items.length) return set;
     const ds = set.items.map(i=>i.dish);
     const c = setCost(ds, ds.every(d=>d.type!=='饭面'));
     const gap = c>hi ? c-hi : c<lo ? lo-c : 0;
-    if(gap===0) return set;
-    if(gap < bestGap){ best = set; bestGap = gap; }
+    const main = (set.items.find(i=>i.dish.big) || set.items[0]).dish.name;
+    tries.push({set, gap, seen: state.dow===null ? seenSeq.indexOf(main) : -1});      // seen：主菜越久没出现，数字越小
+    if(gap===0 && tries[k].seen<0) return set;
   }
+  // 价钱差不多的几套里，挑主菜最久没出现的（只挑最便宜的，会天天是同一道）
+  const bestGap = Math.min(...tries.map(t=>t.gap));
+  const near = tries.filter(t=>t.gap <= (bestGap ? bestGap + (isFinite(hi)?hi:lo)*0.15 : 0)).sort((a,b)=>a.seen-b.seen || a.gap-b.gap);
+  const best = near[0].set;
+  if(!near[0].gap) return best;
   best.notes.push(`按「${budgetLabel()}」的预算实在凑不齐，这一套是最接近的`);
   return best;
 }
